@@ -50,4 +50,10 @@ execFileSync('node', ['scripts/search-index.mjs', `--dir=${outDir}`], {
   stdio: 'inherit',
 });
 
+if (mode === 'production') {
+  fs.rmSync('./dist', { recursive: true, force: true });
+  fs.cpSync(outDir, './dist', { recursive: true });
+  console.log('[build] Mirrored ./dist-production -> ./dist for zero-config Cloudflare Pages default.');
+}
+
 console.log(`[build] Completed ${mode} build at ${outDir}`);
