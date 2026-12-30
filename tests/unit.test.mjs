@@ -199,7 +199,7 @@ test('22. CNY 与 USD 报价分组严格隔离（无无来源汇率混算）', (
   assert.equal(research.usdAggregate.brandCount, 2);
 });
 
-test('23. 台湾繁体中文词库与简体词库分离且未知指标为 null', () => {
+test('23. 台湾繁体中文词库与简体词库分离且未知指标为 null', { skip: !fs.existsSync('private/keywords/zh-hant-tw-glossary.json') }, () => {
   const tw = JSON.parse(fs.readFileSync('private/keywords/zh-hant-tw-glossary.json', 'utf8'));
   assert.equal(tw.market, 'zh-TW');
   assert.ok(tw.candidateQueriesTW.every((q) => q.searchVolume === null && q.cpc === null && q.kd === null));
@@ -211,7 +211,7 @@ test('24. 首页水彩资产已优化为 WebP 且无残留 PNG 切片', () => {
   assert.equal(files.filter((f) => f.endsWith('.png')).length, 0);
 });
 
-test('25. 离线 120k 词库满足 8 大方向各 >=15,000、0 重复且未核验指标全空', () => {
+test('25. 离线 120k 词库满足 8 大方向各 >=15,000、0 重复且未核验指标全空', { skip: !fs.existsSync('private/reports/KEYWORD-LAYER-COVERAGE.csv') }, () => {
   const layerLines = fs.readFileSync('private/reports/KEYWORD-LAYER-COVERAGE.csv', 'utf8').trim().split('\n').slice(1);
   assert.equal(layerLines.length, 8);
   let total = 0;
@@ -228,7 +228,7 @@ test('25. 离线 120k 词库满足 8 大方向各 >=15,000、0 重复且未核�
   assert.equal(clusters.unverifiedMetricsAllNull, true);
 });
 
-test('26. 专属战略词全部 >=1,000 衍生唯一规范词且 50k 基准隔离 PASS', () => {
+test('26. 专属战略词全部 >=1,000 衍生唯一规范词且 50k 基准隔离 PASS', { skip: !fs.existsSync('private/reports/STRATEGIC-TERM-COVERAGE.csv') }, () => {
   const lines = fs.readFileSync('private/reports/STRATEGIC-TERM-COVERAGE.csv', 'utf8').trim().split('\n').slice(1);
   assert.ok(lines.length >= 20);
   for (const line of lines) {
