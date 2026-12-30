@@ -1,0 +1,1104 @@
+{
+  "updatedAt": "2026-12-30",
+  "algorithm": "sha256-unique-prose + cjk-5gram-jaccard",
+  "thresholdHighSimilarity": 0.8,
+  "totalPages": 156,
+  "crossPageDuplicateParagraphsCount": 0,
+  "crossPageDuplicateParagraphs": [],
+  "highSimPairsCount": 0,
+  "highSimPairs": [],
+  "pages": [
+    {
+      "pageId": "PAGE-HOME",
+      "url": "/",
+      "bodySha256": "88adad84e35056389784d60e7665a76ef75d56d1626bd28c90839f7a633fb0c0",
+      "effectiveHan": 273,
+      "uniqueParagraphs": 30
+    },
+    {
+      "pageId": "PAGE-404-HTML",
+      "url": "/404.html",
+      "bodySha256": "3b8e6aa64a40a613c00c5e72378f3af8447427eb62aac37226229cfe8f0c8f3d",
+      "effectiveHan": 39,
+      "uniqueParagraphs": 1
+    },
+    {
+      "pageId": "PAGE-ABOUT",
+      "url": "/about/",
+      "bodySha256": "c6e617a11724856755d8edd5e56cebcdf2019707dbfe754087fe2eedee6087a1",
+      "effectiveHan": 333,
+      "uniqueParagraphs": 9
+    },
+    {
+      "pageId": "PAGE-AIRPORT",
+      "url": "/airport/",
+      "bodySha256": "8e9e48f8a02dffc51e03c8563eecd4fd4ddb476e547f19e4d8a6b9c79c49a40c",
+      "effectiveHan": 2498,
+      "uniqueParagraphs": 30
+    },
+    {
+      "pageId": "PAGE-BILLING",
+      "url": "/billing/",
+      "bodySha256": "ea6bf2c3a7dc4266bb935691cda65a69200989e50d9ec234ebe06d20089e283f",
+      "effectiveHan": 2369,
+      "uniqueParagraphs": 33
+    },
+    {
+      "pageId": "PAGE-BRANDS",
+      "url": "/brands/",
+      "bodySha256": "3c8dc03c83ffdffa71016ada85ba31ce9daa43aed8a2a49c3a06931b11fe10d0",
+      "effectiveHan": 929,
+      "uniqueParagraphs": 17
+    },
+    {
+      "pageId": "PAGE-BRANDS-GUANGSUYUN",
+      "url": "/brands/guangsuyun/",
+      "bodySha256": "3ec84b5f6edc25f3e7f3089e3b74d9c426678f3b400d5844d8c47668d76b8213",
+      "effectiveHan": 758,
+      "uniqueParagraphs": 26
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-002",
+      "url": "/brands/jc-002/",
+      "bodySha256": "85f7de73594cceee74e7b183b12bb5fa61eaf4b515f1cf85705c27a8471e4796",
+      "effectiveHan": 568,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-003",
+      "url": "/brands/jc-003/",
+      "bodySha256": "7bedafa6f747ebada822e6c2f87874c8d08cceba56855df80fbfb8e9f08ad553",
+      "effectiveHan": 535,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-004",
+      "url": "/brands/jc-004/",
+      "bodySha256": "6b98036ab7b0044c9c006073cce922e5a40986d2d1682771a2c193e09ec8dfc1",
+      "effectiveHan": 532,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-005",
+      "url": "/brands/jc-005/",
+      "bodySha256": "b46720ed2b6c61237347f71d98d22d9cd7981439e9e1600653ad8d47f09d5d8c",
+      "effectiveHan": 543,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-006",
+      "url": "/brands/jc-006/",
+      "bodySha256": "047c9ec90f48e3ab3d2d6f4772dd1fb4edbbbb79caef16ced93bf537b42e42fe",
+      "effectiveHan": 546,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-007",
+      "url": "/brands/jc-007/",
+      "bodySha256": "d9ee3f92f2fd3d032d8ef205847389dd6997ca73c1a40c290967696382e952c0",
+      "effectiveHan": 623,
+      "uniqueParagraphs": 13
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-008",
+      "url": "/brands/jc-008/",
+      "bodySha256": "f01d2e468f465be1a3669926a0207b5e41247393bc3c8604a756963344880e73",
+      "effectiveHan": 506,
+      "uniqueParagraphs": 13
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-009",
+      "url": "/brands/jc-009/",
+      "bodySha256": "ef8a3cc5205e7851ba1280fd0dc4c33942ba6e72a799ebf7f6d0bad50fbb8753",
+      "effectiveHan": 490,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-010",
+      "url": "/brands/jc-010/",
+      "bodySha256": "b9b39a0496d800e6d09993c86dc0ec3111da56e4d614480db9c5a609da7249d6",
+      "effectiveHan": 505,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-011",
+      "url": "/brands/jc-011/",
+      "bodySha256": "775266a255cc64ce4fdb696a7bbfc4f28c1576d06fcfd28e1b7d8fa025717908",
+      "effectiveHan": 570,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-012",
+      "url": "/brands/jc-012/",
+      "bodySha256": "d764e742b2bd1c868d319c024bee9c975246511ae4928665a1694b65034efff1",
+      "effectiveHan": 569,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-013",
+      "url": "/brands/jc-013/",
+      "bodySha256": "5e27420a086a0cfeaa89bad35f63fe20a51bf5e2797fae833d4018950eac763f",
+      "effectiveHan": 470,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-014",
+      "url": "/brands/jc-014/",
+      "bodySha256": "94235ef87f177133cefa443b14138167fa988b4da86e9c8ce42f50c045d8a909",
+      "effectiveHan": 495,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-015",
+      "url": "/brands/jc-015/",
+      "bodySha256": "30275ee8b6982bc6cd071a85ee03b1b208c772ca59255be55e1700721ea73e19",
+      "effectiveHan": 488,
+      "uniqueParagraphs": 13
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-016",
+      "url": "/brands/jc-016/",
+      "bodySha256": "be88cc3062a2642cffa08e6946dda0afe846d51587785657728c3ea1706cd600",
+      "effectiveHan": 480,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-017",
+      "url": "/brands/jc-017/",
+      "bodySha256": "84c4ab3a288ca554910cf6258c8feed42d60772cbc7039f18ab0b14343ea64d0",
+      "effectiveHan": 566,
+      "uniqueParagraphs": 13
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-018",
+      "url": "/brands/jc-018/",
+      "bodySha256": "58e634f6b77c39748874e3527a862c5fb570899a2806b2e5cf341a755af9528c",
+      "effectiveHan": 467,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-019",
+      "url": "/brands/jc-019/",
+      "bodySha256": "e4d0fc1cea2d4871253feb3021e1c835b907b8beae6a0c4f3c87e9b9c25d5331",
+      "effectiveHan": 480,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-020",
+      "url": "/brands/jc-020/",
+      "bodySha256": "bacc19b5738ebe0ff20326c9f7f21a87819ef96a83056a1557f5cc304d841692",
+      "effectiveHan": 571,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-021",
+      "url": "/brands/jc-021/",
+      "bodySha256": "dc260b7073ad03c4fad37e8b41f7a134627428f9fa59f57820407d98ca45a83c",
+      "effectiveHan": 551,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-022",
+      "url": "/brands/jc-022/",
+      "bodySha256": "d560c44a7cb91fc86d095b48062e166a29f16741bee4346c204c5e4ee85d4a23",
+      "effectiveHan": 576,
+      "uniqueParagraphs": 13
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-023",
+      "url": "/brands/jc-023/",
+      "bodySha256": "b0fab3dcce7f1e63b065945e25d5f687d4cf9357515dc795c133d318aff5f3f6",
+      "effectiveHan": 516,
+      "uniqueParagraphs": 13
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-024",
+      "url": "/brands/jc-024/",
+      "bodySha256": "6a66da9027d07cf1edccc1f670987695dd527d6d96a1b8f7d0bf001a527a3b67",
+      "effectiveHan": 528,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-025",
+      "url": "/brands/jc-025/",
+      "bodySha256": "e1bee5abe49cbd5ce94da5d964113488b0c9ffd8a7ba35af0479814526cdd764",
+      "effectiveHan": 594,
+      "uniqueParagraphs": 13
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-026",
+      "url": "/brands/jc-026/",
+      "bodySha256": "9104ed8c84f0888afbc6488098096bc881bc411ebd0dfbd07cce133a59fe2853",
+      "effectiveHan": 539,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-027",
+      "url": "/brands/jc-027/",
+      "bodySha256": "158086f275a83e37bb7a4ef4f7a5b4392994105ed7ed16b49054030665df74dc",
+      "effectiveHan": 526,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-028",
+      "url": "/brands/jc-028/",
+      "bodySha256": "de8e89dc92c68fd3bd17aae3be17923d77e28782c6cb22afcb9928a4f77308d3",
+      "effectiveHan": 560,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-029",
+      "url": "/brands/jc-029/",
+      "bodySha256": "9e0150716513f34f23f1dcf9d6f2b3cbfc085915b4760124e0316f5576f002eb",
+      "effectiveHan": 557,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-030",
+      "url": "/brands/jc-030/",
+      "bodySha256": "10b197aa2652843f607bb930782f08c78b798f3eefb3867063bd197a7d6a2a11",
+      "effectiveHan": 592,
+      "uniqueParagraphs": 13
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-031",
+      "url": "/brands/jc-031/",
+      "bodySha256": "55da590daab0daa2e865b3d3d339cefedf267d86285d5e76bf815be6aeb00935",
+      "effectiveHan": 583,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-032",
+      "url": "/brands/jc-032/",
+      "bodySha256": "503bc9dfc7a5805923c1998d8a19685731ec538d8f50bc0b24179151a67578c3",
+      "effectiveHan": 541,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-033",
+      "url": "/brands/jc-033/",
+      "bodySha256": "c6b7e0b485c6fa616490d311ed6fce8306e945cd20f277fcb706af050a1493d9",
+      "effectiveHan": 519,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-034",
+      "url": "/brands/jc-034/",
+      "bodySha256": "518eb5e322069b0402a19e877e69c495bd6e2694f1b49f8159c4aca562474d06",
+      "effectiveHan": 488,
+      "uniqueParagraphs": 12
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-035",
+      "url": "/brands/jc-035/",
+      "bodySha256": "1788f671f4fc9887b7bc81cd406ba6d6f323fe4f9a0a8170bbedac8ebe908468",
+      "effectiveHan": 396,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-036",
+      "url": "/brands/jc-036/",
+      "bodySha256": "f793f10b130f636625d62e97c2f84d02a2ae64c8869f5e239cabdba3bbad7278",
+      "effectiveHan": 394,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-037",
+      "url": "/brands/jc-037/",
+      "bodySha256": "091830df78933f48fa0b0eaf40a0eb734b7b9d36d9568d6fb9d9385e04891a5d",
+      "effectiveHan": 379,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-038",
+      "url": "/brands/jc-038/",
+      "bodySha256": "64073c1d83c6f4233c83701115bd752e454ed89936737d32b24bee161042caf2",
+      "effectiveHan": 319,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-039",
+      "url": "/brands/jc-039/",
+      "bodySha256": "046b5588640b4b1b5ff36064a16a5c2bebfccad909ebf7fad3943dc117389cf1",
+      "effectiveHan": 313,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-040",
+      "url": "/brands/jc-040/",
+      "bodySha256": "6d26cac2e23862c40833d11a12018d8fae8b0f55956e927fa2250ed4f3d3f626",
+      "effectiveHan": 454,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-041",
+      "url": "/brands/jc-041/",
+      "bodySha256": "70d8e4aed34583ca03f8a9ab4ab7484d18af9ed0d2cba9c0d91e386aa6c48761",
+      "effectiveHan": 381,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-042",
+      "url": "/brands/jc-042/",
+      "bodySha256": "02f0001e4c4c980e20826e2090780fb777cb1f140001aa6c544ce7f7ea7ca9df",
+      "effectiveHan": 409,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-043",
+      "url": "/brands/jc-043/",
+      "bodySha256": "2a4f826c821f0fdc74491dbb88d8c06c79a42bde263b6da8a8d8078911c18a46",
+      "effectiveHan": 314,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-044",
+      "url": "/brands/jc-044/",
+      "bodySha256": "e4f71f74b4856e4a9c4b9f1d81e519a0ebdd7211bcb1e56bae0cb6f2bf0f7184",
+      "effectiveHan": 370,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-045",
+      "url": "/brands/jc-045/",
+      "bodySha256": "bbc60603d432ba917798f3998439959466686c5c058749cf6f7be62f1044dda6",
+      "effectiveHan": 429,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-046",
+      "url": "/brands/jc-046/",
+      "bodySha256": "eeeaf12a6b8503a9d25a3106bb490ea2b9f15ed32db73e008153031a02fb9b56",
+      "effectiveHan": 378,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-047",
+      "url": "/brands/jc-047/",
+      "bodySha256": "d33775d16cbabb1e36d3f536c107c4dcb236f83732980333b9e85cfe4c4bd69d",
+      "effectiveHan": 400,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-048",
+      "url": "/brands/jc-048/",
+      "bodySha256": "effa6414e91486a46b087b48ee527b994ec74ed523cb98d106b6bed1e65b1553",
+      "effectiveHan": 379,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-049",
+      "url": "/brands/jc-049/",
+      "bodySha256": "26d48ec0008be861ed0168a6dd6bf2a88a6ba84a542e0887dbf000fa8e081ac9",
+      "effectiveHan": 335,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-050",
+      "url": "/brands/jc-050/",
+      "bodySha256": "0384394ea7bb1fd38446c26200c4b8bb237607fa8d1df1f96d8e9edd68feeb04",
+      "effectiveHan": 400,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-051",
+      "url": "/brands/jc-051/",
+      "bodySha256": "dd9ffbc21d8990a4f2600be86b1dc187ffc705734dab165f343beaf973167551",
+      "effectiveHan": 373,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-052",
+      "url": "/brands/jc-052/",
+      "bodySha256": "369c82bf96a910e2a232793db82fee767d448702688dfef24bdc278e72d695c5",
+      "effectiveHan": 316,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-053",
+      "url": "/brands/jc-053/",
+      "bodySha256": "66f00379369359b097c776a2030b418738d3863c23bc0ebb574c4c10e5e2af82",
+      "effectiveHan": 339,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-054",
+      "url": "/brands/jc-054/",
+      "bodySha256": "0a2d828aabb8fa5222e2b59372ea26c295d90df5dba53d4c7d4825292f84e69b",
+      "effectiveHan": 417,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-055",
+      "url": "/brands/jc-055/",
+      "bodySha256": "01a8576a00e3004a0e09741e48ffb3b73762016d0f24bf16c700dd0206b3b38e",
+      "effectiveHan": 322,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-056",
+      "url": "/brands/jc-056/",
+      "bodySha256": "7429f813f1c08fdbfb7c90bc27df021983f52be5353c003daede7c963127e7c2",
+      "effectiveHan": 327,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-057",
+      "url": "/brands/jc-057/",
+      "bodySha256": "d37564a0e5bdcb87408555f230a86e81cdbac97d141ebacb4397b2c1cf1cd126",
+      "effectiveHan": 360,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-058",
+      "url": "/brands/jc-058/",
+      "bodySha256": "61d1ccab230add57e84c00d0b2c446964f1e8ddfc32f4926910ffd1cc4d4ecb5",
+      "effectiveHan": 401,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-059",
+      "url": "/brands/jc-059/",
+      "bodySha256": "c30cce81201b60defa82fe3d3426e49191b8b96262c63a03137826428a42f019",
+      "effectiveHan": 381,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-060",
+      "url": "/brands/jc-060/",
+      "bodySha256": "e929fd5aff9b751bc3ab37e88293b8e1325640b4a9805c63cdb41fc2c90faa89",
+      "effectiveHan": 310,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-061",
+      "url": "/brands/jc-061/",
+      "bodySha256": "b066fd67093fe51afd43cfb9bf0d63dd616b1b581cb35610334c963f37f3e4e9",
+      "effectiveHan": 351,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-062",
+      "url": "/brands/jc-062/",
+      "bodySha256": "3ef97a10a6f70d52cc6ef0a16ab155f5da31e3d9b29d85f434a966d529444715",
+      "effectiveHan": 323,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-063",
+      "url": "/brands/jc-063/",
+      "bodySha256": "6b11e67580dc3ab4bc27bf048a2c4025ef211187929d77fdee42f417899a7acc",
+      "effectiveHan": 397,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-064",
+      "url": "/brands/jc-064/",
+      "bodySha256": "30bfdd53dcaa2317df6de9f2fe42679a4721e976bfcbb0153a24e106f747a2ea",
+      "effectiveHan": 409,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-065",
+      "url": "/brands/jc-065/",
+      "bodySha256": "c5c20c04e9da7ac3d84b14575bf77d9ca3eabd9d47f4529bd0451d11d89105be",
+      "effectiveHan": 363,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-066",
+      "url": "/brands/jc-066/",
+      "bodySha256": "2c56585f899caa5dd63a76f67bcf44d8ee1f6865492dd1693b28ff1d8845e965",
+      "effectiveHan": 306,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-067",
+      "url": "/brands/jc-067/",
+      "bodySha256": "f26da9143c6ad597ade0fa7d008bbe61809394f1fb53042b7e39a46071d763d8",
+      "effectiveHan": 330,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-068",
+      "url": "/brands/jc-068/",
+      "bodySha256": "460a79ff7c0bd23e34aeeaa2fcfdd2bfe99d5f80db93ceb2603c861bd9b1ddcb",
+      "effectiveHan": 445,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-069",
+      "url": "/brands/jc-069/",
+      "bodySha256": "353290b1c5de6f71e37f3934e9d6f623ce7693c1e87af90880ddb6390aa438a8",
+      "effectiveHan": 370,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-070",
+      "url": "/brands/jc-070/",
+      "bodySha256": "33a116ab1919612f62ca32790f6e8eca8a568f373c121abaa65b97c3736585b5",
+      "effectiveHan": 413,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-071",
+      "url": "/brands/jc-071/",
+      "bodySha256": "17d290d50b53f9f2dae4b09530d2fea68a9f2af7a98cbf0beaf7c2f6df58f20e",
+      "effectiveHan": 335,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-072",
+      "url": "/brands/jc-072/",
+      "bodySha256": "6776c73e582926e663be05c2a73311c3fc582e28d05861dc31af3a78934e1b2c",
+      "effectiveHan": 372,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-073",
+      "url": "/brands/jc-073/",
+      "bodySha256": "b73a052fce964da145eded5901057209375b5b9e0b08897d4867244fa5c5bc31",
+      "effectiveHan": 293,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-074",
+      "url": "/brands/jc-074/",
+      "bodySha256": "767966551eec438d31b3b53fe1ed84ba9bef2e656aae647ac51e14313551ec56",
+      "effectiveHan": 314,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-075",
+      "url": "/brands/jc-075/",
+      "bodySha256": "2f40003c2f1f52d351d2ad88c8f8dfb92eb363a6ef5ba4092b61a5a91887a71c",
+      "effectiveHan": 386,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-076",
+      "url": "/brands/jc-076/",
+      "bodySha256": "7dea8ea7e91d253cf7a6e80ccf86d469ce3faeaae22aa4978c66e4639ae44ec7",
+      "effectiveHan": 347,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-077",
+      "url": "/brands/jc-077/",
+      "bodySha256": "3d92b868d7d5654898fccc9ab0f81236a9f99767829d44a89c0036b7b13909bf",
+      "effectiveHan": 402,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-078",
+      "url": "/brands/jc-078/",
+      "bodySha256": "3b422c51c0f86c9b6d00df76bdeb7041d98a5e3bb5a3271c30bee39edb328e33",
+      "effectiveHan": 388,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-079",
+      "url": "/brands/jc-079/",
+      "bodySha256": "92e3e5735434ed8e277c087a39ceff326a50f52d4190b8e3301ad21968861dd4",
+      "effectiveHan": 356,
+      "uniqueParagraphs": 11
+    },
+    {
+      "pageId": "PAGE-CLIENTS",
+      "url": "/clients/",
+      "bodySha256": "3d9aa1526be676c3e9bb216b5541d8b64b14755196fce508ca21d4f645586548",
+      "effectiveHan": 2522,
+      "uniqueParagraphs": 33
+    },
+    {
+      "pageId": "PAGE-CLIENTS-ANDROID",
+      "url": "/clients/android/",
+      "bodySha256": "07684a4d227aec3a7a2b2b84039f2aff66857aa954d0161a67dc9d0fd1827621",
+      "effectiveHan": 1028,
+      "uniqueParagraphs": 22
+    },
+    {
+      "pageId": "PAGE-CLIENTS-CLASH-META-FOR-ANDROID",
+      "url": "/clients/clash-meta-for-android/",
+      "bodySha256": "dd05ccb3de38acb7e61c0fdb5e2d306562445fe8a37ed17a60409573c0a87eba",
+      "effectiveHan": 405,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-CLASH-MI",
+      "url": "/clients/clash-mi/",
+      "bodySha256": "fed0dd9d57446490e29b486ec37ca73fda8ce387a8e2001ce235794e3e950542",
+      "effectiveHan": 400,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-CLASH-NYANPASU",
+      "url": "/clients/clash-nyanpasu/",
+      "bodySha256": "9d067645f8ebc3f141b581355cb86c6a9c5e08a49f1755b4cc68f7c8ccba8743",
+      "effectiveHan": 413,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-CLASH-PARTY",
+      "url": "/clients/clash-party/",
+      "bodySha256": "659bab070c7827fccde0cfedcad61e8f35844761ebb1702df3ff7c7f7a603be7",
+      "effectiveHan": 409,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-CLASH-VERGE-REV",
+      "url": "/clients/clash-verge-rev/",
+      "bodySha256": "fd8862ca5f5939668bd86190b035171d9c4a58567d6fff1b459006fac4bcd730",
+      "effectiveHan": 415,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-FLCLASH",
+      "url": "/clients/flclash/",
+      "bodySha256": "bcee3dc3ca2e5b27ced8b193f7d8ce423726c33ee1daf5d1e93db24e0a20ead0",
+      "effectiveHan": 409,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-HIDDIFY",
+      "url": "/clients/hiddify/",
+      "bodySha256": "3f3a98ca1a64fc7aa5756ff3b1d122b1cdd4f165eb5ae337328c7ffa019fdd18",
+      "effectiveHan": 410,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-HOMEPROXY",
+      "url": "/clients/homeproxy/",
+      "bodySha256": "3cc47ff8da6f96773fa7ecbaf9284c69b688b307951d0819a2f3817d80f8f34b",
+      "effectiveHan": 403,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-IOS",
+      "url": "/clients/ios/",
+      "bodySha256": "0e2a1ac91e34b90d3bc49a3d6f4424910aecc7ab419159366307250fe8d12263",
+      "effectiveHan": 1010,
+      "uniqueParagraphs": 26
+    },
+    {
+      "pageId": "PAGE-CLIENTS-KARING",
+      "url": "/clients/karing/",
+      "bodySha256": "3ae0ebc3d468f5186670b56707205704aaad4ed92931a3d5df1ea19c2b076c6d",
+      "effectiveHan": 391,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-LINUX",
+      "url": "/clients/linux/",
+      "bodySha256": "115040c3351931b99f38174aa1eaffd2e4b4cf0117d4daa48805a865c84cbf8d",
+      "effectiveHan": 961,
+      "uniqueParagraphs": 20
+    },
+    {
+      "pageId": "PAGE-CLIENTS-MACOS",
+      "url": "/clients/macos/",
+      "bodySha256": "3f0fef8d04e102161e7d33193fdf151d1131d7e50cd8d62826230b1f385450eb",
+      "effectiveHan": 945,
+      "uniqueParagraphs": 22
+    },
+    {
+      "pageId": "PAGE-CLIENTS-NEKOBOX-ANDROID",
+      "url": "/clients/nekobox-android/",
+      "bodySha256": "fac9122ae8f03c2cd2d14e3ca8f433d061f88b9671575ee2dc142e193d1fe628",
+      "effectiveHan": 427,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-NIKKI",
+      "url": "/clients/nikki/",
+      "bodySha256": "6416906d964e29a8d561edef36dcacfb17d2a4de249517e15607f6ce1593aa5a",
+      "effectiveHan": 411,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-ONECLICK",
+      "url": "/clients/oneclick/",
+      "bodySha256": "e448367ee5fc27bf3e0d3dc1be322962226209a4a22f9d2fcfffba97a9ee6e03",
+      "effectiveHan": 400,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-OPENCLASH",
+      "url": "/clients/openclash/",
+      "bodySha256": "610ba49817911c1d35648633f2f17da859496b69e1dc6128b84fe98db9733ad3",
+      "effectiveHan": 396,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-OPENWRT",
+      "url": "/clients/openwrt/",
+      "bodySha256": "7cb8cf1ad18a6a424e4dd348cbd83a561bba06276abd6169c3bb5a649051565d",
+      "effectiveHan": 978,
+      "uniqueParagraphs": 20
+    },
+    {
+      "pageId": "PAGE-CLIENTS-PASSWALL2",
+      "url": "/clients/passwall2/",
+      "bodySha256": "627c2a4a280f7f70c9c140fedf35015baab10af71a4cf5765bd208674d574404",
+      "effectiveHan": 394,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-POTATSO",
+      "url": "/clients/potatso/",
+      "bodySha256": "8a57ef0158d95c70533e3bdf5f1d9384d8db55757d3643c4993de303c28b5176",
+      "effectiveHan": 411,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-QUANTUMULT-X",
+      "url": "/clients/quantumult-x/",
+      "bodySha256": "0976fa35a96206b71f2cbd91e4d277139d36766028f0aca4d4964ae4be6989f3",
+      "effectiveHan": 411,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SHADOWROCKET",
+      "url": "/clients/shadowrocket/",
+      "bodySha256": "ede9e904c5e368bf438754081838dc5c7b7cf4f628ee209a735eed7c1f6941f3",
+      "effectiveHan": 420,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SING-BOX-ANDROID",
+      "url": "/clients/sing-box-android/",
+      "bodySha256": "7edc6210739275da5d6555b569d2ad11101d642d0987c06a504bb66a892abe3e",
+      "effectiveHan": 396,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SING-BOX-DESKTOP",
+      "url": "/clients/sing-box-desktop/",
+      "bodySha256": "41d8515222c892c28c0053c01dfa06f4062c951e963ced4e66912402978c8bad",
+      "effectiveHan": 408,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SING-BOX-IOS",
+      "url": "/clients/sing-box-ios/",
+      "bodySha256": "f7ecacc4081c64c620123d13d23217e67fc90d6732398c0f7144ee729728d687",
+      "effectiveHan": 408,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SING-BOX-MACOS",
+      "url": "/clients/sing-box-macos/",
+      "bodySha256": "10ccc6b490bfae4845bc65d4c1740ba7208485cd831727fe5ff6da772576688c",
+      "effectiveHan": 399,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-STASH",
+      "url": "/clients/stash/",
+      "bodySha256": "e8dcacbeafd6b25b44e5db0dbed82021773ce08fe1e8c33234501caa3f3f2d04",
+      "effectiveHan": 408,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-STREISAND",
+      "url": "/clients/streisand/",
+      "bodySha256": "ed2524fdf6327e249c8a7f4d015ec65f73e15149e334dd2ab57d9a8815aa423c",
+      "effectiveHan": 408,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SURGE-IOS",
+      "url": "/clients/surge-ios/",
+      "bodySha256": "5ec70e1d8de0b1c51248237446c2c3ace7f401ed5f5d8487c4f29bb163996ef0",
+      "effectiveHan": 413,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SURGE-MAC",
+      "url": "/clients/surge-mac/",
+      "bodySha256": "d2e769352116fbbd0650aed571101489a60cd7aa5ed2ac5cc1c0f5f66da263f6",
+      "effectiveHan": 421,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-V2RAYA",
+      "url": "/clients/v2raya/",
+      "bodySha256": "679e9eaa2d9a241f904bf6ec28ae78d8174f4f01acd874bbd32b1fb9408b23c3",
+      "effectiveHan": 404,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-V2RAYN",
+      "url": "/clients/v2rayn/",
+      "bodySha256": "baad3fcf27345490be7db2495574de266da6ba8f0c5faa0c065567ea807367bf",
+      "effectiveHan": 413,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-V2RAYNG",
+      "url": "/clients/v2rayng/",
+      "bodySha256": "37ef564e2042fa4859126f844abf233cdb522af438aa2930e28e1ccc1b7d9f91",
+      "effectiveHan": 407,
+      "uniqueParagraphs": 10
+    },
+    {
+      "pageId": "PAGE-CLIENTS-WINDOWS",
+      "url": "/clients/windows/",
+      "bodySha256": "5076009dfa638e6cc8475e74ae317fd4de4a682b5ff44bcfedc0dedfd0757354",
+      "effectiveHan": 960,
+      "uniqueParagraphs": 22
+    },
+    {
+      "pageId": "PAGE-CONTACT",
+      "url": "/contact/",
+      "bodySha256": "2aeefc63b55587323fb1635de62d2aab2c0d45d9066ac02937d73078d0b84e93",
+      "effectiveHan": 148,
+      "uniqueParagraphs": 8
+    },
+    {
+      "pageId": "PAGE-DISCLOSURE",
+      "url": "/disclosure/",
+      "bodySha256": "2504d672d96c3b15f43b4f37d34ad249efee8517fbd0dcfe0ecd12ad0beb7120",
+      "effectiveHan": 217,
+      "uniqueParagraphs": 9
+    },
+    {
+      "pageId": "PAGE-FREE-VS-PAID",
+      "url": "/free-vs-paid/",
+      "bodySha256": "e47e8e970e904a4f1113fc48d77221b5c0572ca5765ef2823c12e5d496e633a5",
+      "effectiveHan": 2518,
+      "uniqueParagraphs": 35
+    },
+    {
+      "pageId": "PAGE-GUIDE-HOW-TO-CHOOSE-VPN",
+      "url": "/guide/how-to-choose-vpn/",
+      "bodySha256": "28d83e2f55dd201f02a6c3ef91bd85f210907dacf8fd457b4aafa9125b041b7d",
+      "effectiveHan": 12017,
+      "uniqueParagraphs": 72
+    },
+    {
+      "pageId": "PAGE-HELP-CONNECT",
+      "url": "/help/connect/",
+      "bodySha256": "9789a3bacc19815a3fb58c820c8f87c1f9425bd5bdf6fb363310353ad8a57a55",
+      "effectiveHan": 1290,
+      "uniqueParagraphs": 18
+    },
+    {
+      "pageId": "PAGE-HELP-IMPORT-SUBSCRIPTION",
+      "url": "/help/import-subscription/",
+      "bodySha256": "113232d8bb4de77871a8c0a624f6dd23f770aee8a2ed70541652886e585d09ef",
+      "effectiveHan": 1227,
+      "uniqueParagraphs": 18
+    },
+    {
+      "pageId": "PAGE-LEARN-AUDIT",
+      "url": "/learn/audit/",
+      "bodySha256": "d468a14d48f7fd6ba22d70343402dceb263b8a8da0d38b4bd60fe34f0e367915",
+      "effectiveHan": 1127,
+      "uniqueParagraphs": 18
+    },
+    {
+      "pageId": "PAGE-LEARN-BANDWIDTH-MULTIPLIER",
+      "url": "/learn/bandwidth-multiplier/",
+      "bodySha256": "70cb2a91a3efb56b33402e9c15b9a1599e8a3c727ff2e463aecf0e64aea740e4",
+      "effectiveHan": 1346,
+      "uniqueParagraphs": 21
+    },
+    {
+      "pageId": "PAGE-LEARN-DNS-LEAK",
+      "url": "/learn/dns-leak/",
+      "bodySha256": "98ae58cb57ccd4ace4d47e030f5e97a23a8a9b7f6094cb5760fff1e038b161fe",
+      "effectiveHan": 1441,
+      "uniqueParagraphs": 21
+    },
+    {
+      "pageId": "PAGE-LEARN-PRIVACY",
+      "url": "/learn/privacy/",
+      "bodySha256": "9b8c32cf2e7646c789ca99adc1b63b207d952842efcdbaa81e1b51fc204d5650",
+      "effectiveHan": 1224,
+      "uniqueParagraphs": 20
+    },
+    {
+      "pageId": "PAGE-LEARN-PROTOCOLS",
+      "url": "/learn/protocols/",
+      "bodySha256": "009c979fefc328a8baa68f737e651375754eb1e908c188a62a2fd13f4f7ed0c9",
+      "effectiveHan": 1473,
+      "uniqueParagraphs": 18
+    },
+    {
+      "pageId": "PAGE-LEARN-PROXY",
+      "url": "/learn/proxy/",
+      "bodySha256": "04ea3f710b3e38e50c55bebdb81ab6f5d9c32eb8f13a3f11f39264afd323ca34",
+      "effectiveHan": 2566,
+      "uniqueParagraphs": 27
+    },
+    {
+      "pageId": "PAGE-LEARN-SPEED",
+      "url": "/learn/speed/",
+      "bodySha256": "7847187fbf7c29971fc087522da60538f5a0287285bd31d64f01edfb41c71486",
+      "effectiveHan": 1183,
+      "uniqueParagraphs": 21
+    },
+    {
+      "pageId": "PAGE-LEARN-SPLIT",
+      "url": "/learn/split/",
+      "bodySha256": "82b38e0042fb6a290237f54479fa1be1c314a6edf454289b3d7bdff59f79d64a",
+      "effectiveHan": 1325,
+      "uniqueParagraphs": 20
+    },
+    {
+      "pageId": "PAGE-LEARN-VPN",
+      "url": "/learn/vpn/",
+      "bodySha256": "39ee9077c2d84f35c1d3dfbfc8dfcb93cf97656550f0d6732d918c09abdbbbde",
+      "effectiveHan": 3043,
+      "uniqueParagraphs": 35
+    },
+    {
+      "pageId": "PAGE-METHODOLOGY",
+      "url": "/methodology/",
+      "bodySha256": "dd626112f3b64f33af5086b7bf1f4fe7eec48d329f0f6db7df9863f3948a30f3",
+      "effectiveHan": 2406,
+      "uniqueParagraphs": 31
+    },
+    {
+      "pageId": "PAGE-PRICING",
+      "url": "/pricing/",
+      "bodySha256": "a19f2e8d5f7676221a3087992adca6356631f82c97dcb0dc0940745d4b95ee76",
+      "effectiveHan": 2386,
+      "uniqueParagraphs": 38
+    },
+    {
+      "pageId": "PAGE-PRIVACY",
+      "url": "/privacy/",
+      "bodySha256": "06d6d55673cba1f081c9dceee0cd488fe67bf0ed97a1c8e6f01e8de6e1c377b6",
+      "effectiveHan": 239,
+      "uniqueParagraphs": 9
+    },
+    {
+      "pageId": "PAGE-REFUND",
+      "url": "/refund/",
+      "bodySha256": "c6dee58dc25b87f0f625f8e5fe755eb649495840f82e5cdae4be20fa4abdd003",
+      "effectiveHan": 1377,
+      "uniqueParagraphs": 22
+    },
+    {
+      "pageId": "PAGE-RESEARCH",
+      "url": "/research/",
+      "bodySha256": "299f13e906a7d29ccff2011487863fd9b743d538aba6a4f905d266078ba9a50f",
+      "effectiveHan": 1314,
+      "uniqueParagraphs": 31
+    },
+    {
+      "pageId": "PAGE-RESEARCH-USAGE-COST",
+      "url": "/research/usage-cost/",
+      "bodySha256": "0fd021ead0264e7f3d2b510317157b81d660989b6c59c8d9d2ea963ab6a54ee1",
+      "effectiveHan": 2706,
+      "uniqueParagraphs": 45
+    },
+    {
+      "pageId": "PAGE-SEARCH",
+      "url": "/search/",
+      "bodySha256": "6af941774a35166173c08eda46a81922060413db36f31d1781cafba8641abd4a",
+      "effectiveHan": 16,
+      "uniqueParagraphs": 1
+    },
+    {
+      "pageId": "PAGE-SITEMAP",
+      "url": "/sitemap/",
+      "bodySha256": "b6484b4229a9f6f454aa6f182c055b0bc383cf4b6b5838a0ba39433d8fea8dcd",
+      "effectiveHan": 1287,
+      "uniqueParagraphs": 164
+    },
+    {
+      "pageId": "PAGE-TOOLS",
+      "url": "/tools/",
+      "bodySha256": "a9461793881852709e2e0cee806e746dd0f138cd1e95ef32dc6fbf228396d4e5",
+      "effectiveHan": 813,
+      "uniqueParagraphs": 20
+    },
+    {
+      "pageId": "PAGE-TOOLS-CHOOSER",
+      "url": "/tools/chooser/",
+      "bodySha256": "48f73e342153ab60a8d14bee8128add690ac078a123140dd6fcd4b4c48000bc5",
+      "effectiveHan": 166,
+      "uniqueParagraphs": 5
+    },
+    {
+      "pageId": "PAGE-TOOLS-COST",
+      "url": "/tools/cost/",
+      "bodySha256": "261d3ba59d821573064abdb1b3e2b46dad084d6eba31b9cae3074835e9126544",
+      "effectiveHan": 151,
+      "uniqueParagraphs": 5
+    },
+    {
+      "pageId": "PAGE-USE-DEVICES",
+      "url": "/use/devices/",
+      "bodySha256": "c0484467b0a85ff652969a279b6da17ff7502408d4582ddffb34159f6492853d",
+      "effectiveHan": 1135,
+      "uniqueParagraphs": 18
+    },
+    {
+      "pageId": "PAGE-USE-HOME",
+      "url": "/use/home/",
+      "bodySha256": "b7e796fa4e7fb86a5047d185e50e8d5acf767271a82adf07baad9c7bdf6644fe",
+      "effectiveHan": 1213,
+      "uniqueParagraphs": 19
+    },
+    {
+      "pageId": "PAGE-USE-LIGHT",
+      "url": "/use/light/",
+      "bodySha256": "181c9e77ffec75eb804079a3894ec31d3c5befcd22cf2ece4fece613d2d844e8",
+      "effectiveHan": 2398,
+      "uniqueParagraphs": 33
+    },
+    {
+      "pageId": "PAGE-USE-MEETING",
+      "url": "/use/meeting/",
+      "bodySha256": "549cd5607f3ae3a19242fad59b3048b054da91bfeda80009126414c0a6ffc6a5",
+      "effectiveHan": 1202,
+      "uniqueParagraphs": 18
+    },
+    {
+      "pageId": "PAGE-USE-MOBILE",
+      "url": "/use/mobile/",
+      "bodySha256": "05f4fce321ea410490aa8f2202b80c048b84536aba31607e9438f6e8ab843607",
+      "effectiveHan": 1345,
+      "uniqueParagraphs": 18
+    },
+    {
+      "pageId": "PAGE-USE-PUBLIC-WIFI",
+      "url": "/use/public-wifi/",
+      "bodySha256": "ebe4d7151b8d25c469a479b7ea671874ea476b601226fb3e4f256af246f83a9c",
+      "effectiveHan": 1209,
+      "uniqueParagraphs": 20
+    },
+    {
+      "pageId": "PAGE-USE-TRAVEL",
+      "url": "/use/travel/",
+      "bodySha256": "a9dca81f45480b8393f65a9eb3f3a024452202c800ee6c82ea10c5466145df73",
+      "effectiveHan": 1315,
+      "uniqueParagraphs": 19
+    },
+    {
+      "pageId": "PAGE-USE-WORK",
+      "url": "/use/work/",
+      "bodySha256": "6b011ecec481e6075356d98d42cd6016021ae7da0026525eca0cf477c476568f",
+      "effectiveHan": 1209,
+      "uniqueParagraphs": 18
+    },
+    {
+      "pageId": "PAGE-VPN-VS-AIRPORT",
+      "url": "/vpn-vs-airport/",
+      "bodySha256": "2ecf4b4a3507558aa77180ceb81dc2dc4adfa7b7fd2723caefe9b491a06b38b9",
+      "effectiveHan": 2226,
+      "uniqueParagraphs": 29
+    },
+    {
+      "pageId": "PAGE-VPN",
+      "url": "/vpn/",
+      "bodySha256": "0aff707b28119edd539728f40c4e84f892f7564177c1134507587c937dd5a1f7",
+      "effectiveHan": 2248,
+      "uniqueParagraphs": 36
+    }
+  ]
+}

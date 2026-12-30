@@ -1,0 +1,288 @@
+{
+  "executedAt": "2026-12-30",
+  "browser": "Google Chrome (headless via playwright-core)",
+  "distTested": "dist-preview",
+  "labMetrics": {
+    "lcpMs": 344,
+    "cls": 0,
+    "realUserINP": "NOT_RUN (no live field RUM)"
+  },
+  "screenshots": [
+    "private/audit/screenshots/home-390.png",
+    "private/audit/screenshots/home-1280.png",
+    "private/audit/screenshots/home-1440.png",
+    "private/audit/screenshots/home-1920.png",
+    "private/audit/screenshots/chooser-1280.png",
+    "private/audit/screenshots/cost-1280.png",
+    "private/audit/screenshots/research-1280.png",
+    "private/audit/screenshots/brand-guangsuyun-1280.png",
+    "private/audit/screenshots/pillar-guide-1280.png"
+  ],
+  "consoleErrors": [],
+  "totalChecks": 52,
+  "passed": 52,
+  "failed": 0,
+  "overallStatus": "PASS",
+  "checks": [
+    {
+      "test": "viewport_360_no_overflow",
+      "status": "PASS",
+      "detail": "scroll=360/360"
+    },
+    {
+      "test": "viewport_360_h1_exact",
+      "status": "PASS",
+      "detail": "我真的需要VPN吗？"
+    },
+    {
+      "test": "viewport_360_no_broken_images",
+      "status": "PASS",
+      "detail": "broken=0"
+    },
+    {
+      "test": "viewport_390_no_overflow",
+      "status": "PASS",
+      "detail": "scroll=390/390"
+    },
+    {
+      "test": "viewport_390_h1_exact",
+      "status": "PASS",
+      "detail": "我真的需要VPN吗？"
+    },
+    {
+      "test": "viewport_390_no_broken_images",
+      "status": "PASS",
+      "detail": "broken=0"
+    },
+    {
+      "test": "viewport_768_no_overflow",
+      "status": "PASS",
+      "detail": "scroll=768/768"
+    },
+    {
+      "test": "viewport_768_h1_exact",
+      "status": "PASS",
+      "detail": "我真的需要VPN吗？"
+    },
+    {
+      "test": "viewport_768_no_broken_images",
+      "status": "PASS",
+      "detail": "broken=0"
+    },
+    {
+      "test": "viewport_1280_no_overflow",
+      "status": "PASS",
+      "detail": "scroll=1280/1280"
+    },
+    {
+      "test": "viewport_1280_h1_exact",
+      "status": "PASS",
+      "detail": "我真的需要VPN吗？"
+    },
+    {
+      "test": "viewport_1280_no_broken_images",
+      "status": "PASS",
+      "detail": "broken=0"
+    },
+    {
+      "test": "viewport_1280_24_topics_visible",
+      "status": "PASS",
+      "detail": "24/24"
+    },
+    {
+      "test": "viewport_1280_footer_6_links",
+      "status": "PASS",
+      "detail": "footer=6"
+    },
+    {
+      "test": "viewport_1440_no_overflow",
+      "status": "PASS",
+      "detail": "scroll=1440/1440"
+    },
+    {
+      "test": "viewport_1440_h1_exact",
+      "status": "PASS",
+      "detail": "我真的需要VPN吗？"
+    },
+    {
+      "test": "viewport_1440_no_broken_images",
+      "status": "PASS",
+      "detail": "broken=0"
+    },
+    {
+      "test": "viewport_1440_24_topics_visible",
+      "status": "PASS",
+      "detail": "24/24"
+    },
+    {
+      "test": "viewport_1440_footer_6_links",
+      "status": "PASS",
+      "detail": "footer=6"
+    },
+    {
+      "test": "viewport_1920_no_overflow",
+      "status": "PASS",
+      "detail": "scroll=1920/1920"
+    },
+    {
+      "test": "viewport_1920_h1_exact",
+      "status": "PASS",
+      "detail": "我真的需要VPN吗？"
+    },
+    {
+      "test": "viewport_1920_no_broken_images",
+      "status": "PASS",
+      "detail": "broken=0"
+    },
+    {
+      "test": "keyboard_skip_link_focus",
+      "status": "PASS",
+      "detail": "跳转到主要内容"
+    },
+    {
+      "test": "cwv_cls_good",
+      "status": "PASS",
+      "detail": "CLS=0, LCP=344ms"
+    },
+    {
+      "test": "a11y_lab_baseline",
+      "status": "PASS",
+      "detail": "{\"lang\":\"zh-Hans\",\"skip\":true,\"unlabeledImgs\":0,\"unlabeledBtns\":0,\"mainEl\":true}"
+    },
+    {
+      "test": "wcag_aa_contrast_muted_text",
+      "status": "PASS",
+      "detail": "[{\"sel\":\".gsy-metric-sub\",\"ratio\":8.26},{\"sel\":\".gsy-disclosure-foot\",\"ratio\":8.43},{\"sel\":\".quick-util-strip\",\"ratio\":8.64},{\"sel\":\".panel-sub\",\"ratio\":7.92}]"
+    },
+    {
+      "test": "chooser_allows_no_purchase",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "chooser_employer_network",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "chooser_reset_works",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "cost_calc_annual96_8eq_non_monthly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "cost_calc_median_gauge_rendered",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "cost_calc_traffic_10x2_eq_20",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "cost_calc_already_billed_no_double_mult",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "cost_calc_empty_not_zero",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "pagefind_brand_zh_search",
+      "status": "PASS",
+      "detail": "找到 16 条公开结果（展示前 12 条）："
+    },
+    {
+      "test": "pagefind_english_term_search",
+      "status": "PASS",
+      "detail": "找到 5 条公开结果（展示前 5 条）："
+    },
+    {
+      "test": "pagefind_client_entity_search",
+      "status": "PASS",
+      "detail": "找到 89 条公开结果（展示前 12 条）："
+    },
+    {
+      "test": "pagefind_empty_input_handled",
+      "status": "PASS",
+      "detail": "请输入关键词开始检索。"
+    },
+    {
+      "test": "pagefind_unknown_term_handled",
+      "status": "PASS",
+      "detail": "未找到与「不存在的词_XYZQQQ999」匹配的公开页面，请尝试缩短或更换关键词（如：VPN、机场、价格、退款、光速云）。"
+    },
+    {
+      "test": "pagefind_special_chars_safe",
+      "status": "PASS",
+      "detail": "未找到与「@#$%^&*」匹配的公开页面，请尝试缩短或更换关键词（如：VPN、机场、价格、退款、光速云）。"
+    },
+    {
+      "test": "pagefind_zero_canary_leak",
+      "status": "PASS",
+      "detail": "exact-canary-absent -> 未找到与「\"VPNZN_PRIVATE_CANARY_984217\"」匹配的公开页面，请尝试缩短或更换关键词（如：VPN、机场、价格、退款、光速云）。"
+    },
+    {
+      "test": "inner_page__learn_protocols_",
+      "status": "PASS",
+      "detail": "{\"noOverflow\":true,\"h1\":true,\"brokenImgs\":0}"
+    },
+    {
+      "test": "inner_page__clients_windows_",
+      "status": "PASS",
+      "detail": "{\"noOverflow\":true,\"h1\":true,\"brokenImgs\":0}"
+    },
+    {
+      "test": "inner_page__clients_shadowrocket_",
+      "status": "PASS",
+      "detail": "{\"noOverflow\":true,\"h1\":true,\"brokenImgs\":0}"
+    },
+    {
+      "test": "inner_page__help_import_subscription_",
+      "status": "PASS",
+      "detail": "{\"noOverflow\":true,\"h1\":true,\"brokenImgs\":0}"
+    },
+    {
+      "test": "brands_79_directory_interactive",
+      "status": "PASS",
+      "detail": "total=79, nonPromo=45, search=1, promoLinks=34, nonPromoLinks=0, noOverflow=true"
+    },
+    {
+      "test": "brand_profile__brands_jc_002_",
+      "status": "PASS",
+      "detail": "sponsored=1/1, noOverflow=true"
+    },
+    {
+      "test": "brand_profile__brands_jc_007_",
+      "status": "PASS",
+      "detail": "sponsored=1/1, noOverflow=true"
+    },
+    {
+      "test": "brand_profile__brands_jc_035_",
+      "status": "PASS",
+      "detail": "sponsored=0/0, noOverflow=true"
+    },
+    {
+      "test": "real_http_404_status",
+      "status": "PASS",
+      "detail": "status=404"
+    },
+    {
+      "test": "no_js_graceful_degradation",
+      "status": "PASS",
+      "detail": "matrix=true, searchLinks=1"
+    },
+    {
+      "test": "zero_console_errors",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

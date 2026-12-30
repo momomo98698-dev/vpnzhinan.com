@@ -1,0 +1,1569 @@
+{
+  "updatedAt": "2026-12-30",
+  "method": "V4.3-Strict visible rendered unique prose Unicode Han (excludes header/nav/footer/aside/table/code/pre/svg/source-box/obs-panel/duplicates)",
+  "totalPages": 156,
+  "passCount": 156,
+  "failCount": 0,
+  "pages": [
+    {
+      "pageId": "PAGE-HOME",
+      "url": "/",
+      "group": "HOME",
+      "minHan": 0,
+      "baselineHan": 273,
+      "actualHan": 273,
+      "delta": 0,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-404-HTML",
+      "url": "/404.html",
+      "group": "TOOL_SYS",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 39,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-ABOUT",
+      "url": "/about/",
+      "group": "TOOL_SYS",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 333,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-AIRPORT",
+      "url": "/airport/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "baselineHan": 467,
+      "actualHan": 2498,
+      "delta": 2031,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BILLING",
+      "url": "/billing/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "baselineHan": 344,
+      "actualHan": 2369,
+      "delta": 2025,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS",
+      "url": "/brands/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": 243,
+      "actualHan": 929,
+      "delta": 686,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-GUANGSUYUN",
+      "url": "/brands/guangsuyun/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": 601,
+      "actualHan": 758,
+      "delta": 157,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-002",
+      "url": "/brands/jc-002/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 568,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-003",
+      "url": "/brands/jc-003/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 535,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-004",
+      "url": "/brands/jc-004/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 532,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-005",
+      "url": "/brands/jc-005/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 543,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-006",
+      "url": "/brands/jc-006/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 546,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-007",
+      "url": "/brands/jc-007/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 623,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-008",
+      "url": "/brands/jc-008/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 506,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-009",
+      "url": "/brands/jc-009/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 490,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-010",
+      "url": "/brands/jc-010/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 505,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-011",
+      "url": "/brands/jc-011/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 570,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-012",
+      "url": "/brands/jc-012/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 569,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-013",
+      "url": "/brands/jc-013/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 470,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-014",
+      "url": "/brands/jc-014/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 495,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-015",
+      "url": "/brands/jc-015/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 488,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-016",
+      "url": "/brands/jc-016/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 480,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-017",
+      "url": "/brands/jc-017/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 566,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-018",
+      "url": "/brands/jc-018/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 467,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-019",
+      "url": "/brands/jc-019/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 480,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-020",
+      "url": "/brands/jc-020/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 571,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-021",
+      "url": "/brands/jc-021/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 551,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-022",
+      "url": "/brands/jc-022/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 576,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-023",
+      "url": "/brands/jc-023/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 516,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-024",
+      "url": "/brands/jc-024/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 528,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-025",
+      "url": "/brands/jc-025/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 594,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-026",
+      "url": "/brands/jc-026/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 539,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-027",
+      "url": "/brands/jc-027/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 526,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-028",
+      "url": "/brands/jc-028/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 560,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-029",
+      "url": "/brands/jc-029/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 557,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-030",
+      "url": "/brands/jc-030/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 592,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-031",
+      "url": "/brands/jc-031/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 583,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-032",
+      "url": "/brands/jc-032/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 541,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-033",
+      "url": "/brands/jc-033/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 519,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-034",
+      "url": "/brands/jc-034/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 488,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-035",
+      "url": "/brands/jc-035/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 396,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-036",
+      "url": "/brands/jc-036/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 394,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-037",
+      "url": "/brands/jc-037/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 379,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-038",
+      "url": "/brands/jc-038/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 319,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-039",
+      "url": "/brands/jc-039/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 313,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-040",
+      "url": "/brands/jc-040/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 454,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-041",
+      "url": "/brands/jc-041/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 381,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-042",
+      "url": "/brands/jc-042/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 409,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-043",
+      "url": "/brands/jc-043/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 314,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-044",
+      "url": "/brands/jc-044/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 370,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-045",
+      "url": "/brands/jc-045/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 429,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-046",
+      "url": "/brands/jc-046/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 378,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-047",
+      "url": "/brands/jc-047/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 400,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-048",
+      "url": "/brands/jc-048/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 379,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-049",
+      "url": "/brands/jc-049/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 335,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-050",
+      "url": "/brands/jc-050/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 400,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-051",
+      "url": "/brands/jc-051/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 373,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-052",
+      "url": "/brands/jc-052/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 316,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-053",
+      "url": "/brands/jc-053/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 339,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-054",
+      "url": "/brands/jc-054/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 417,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-055",
+      "url": "/brands/jc-055/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 322,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-056",
+      "url": "/brands/jc-056/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 327,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-057",
+      "url": "/brands/jc-057/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 360,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-058",
+      "url": "/brands/jc-058/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 401,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-059",
+      "url": "/brands/jc-059/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 381,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-060",
+      "url": "/brands/jc-060/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 310,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-061",
+      "url": "/brands/jc-061/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 351,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-062",
+      "url": "/brands/jc-062/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 323,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-063",
+      "url": "/brands/jc-063/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 397,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-064",
+      "url": "/brands/jc-064/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 409,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-065",
+      "url": "/brands/jc-065/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 363,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-066",
+      "url": "/brands/jc-066/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 306,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-067",
+      "url": "/brands/jc-067/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 330,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-068",
+      "url": "/brands/jc-068/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 445,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-069",
+      "url": "/brands/jc-069/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 370,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-070",
+      "url": "/brands/jc-070/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 413,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-071",
+      "url": "/brands/jc-071/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 335,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-072",
+      "url": "/brands/jc-072/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 372,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-073",
+      "url": "/brands/jc-073/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 293,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-074",
+      "url": "/brands/jc-074/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 314,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-075",
+      "url": "/brands/jc-075/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 386,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-076",
+      "url": "/brands/jc-076/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 347,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-077",
+      "url": "/brands/jc-077/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 402,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-078",
+      "url": "/brands/jc-078/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 388,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-BRANDS-JC-079",
+      "url": "/brands/jc-079/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 356,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS",
+      "url": "/clients/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "baselineHan": 330,
+      "actualHan": 2522,
+      "delta": 2192,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-ANDROID",
+      "url": "/clients/android/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": null,
+      "actualHan": 1028,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-CLASH-META-FOR-ANDROID",
+      "url": "/clients/clash-meta-for-android/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 405,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-CLASH-MI",
+      "url": "/clients/clash-mi/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 400,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-CLASH-NYANPASU",
+      "url": "/clients/clash-nyanpasu/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 413,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-CLASH-PARTY",
+      "url": "/clients/clash-party/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 409,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-CLASH-VERGE-REV",
+      "url": "/clients/clash-verge-rev/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 415,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-FLCLASH",
+      "url": "/clients/flclash/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 409,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-HIDDIFY",
+      "url": "/clients/hiddify/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 410,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-HOMEPROXY",
+      "url": "/clients/homeproxy/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 403,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-IOS",
+      "url": "/clients/ios/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": null,
+      "actualHan": 1010,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-KARING",
+      "url": "/clients/karing/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 391,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-LINUX",
+      "url": "/clients/linux/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": null,
+      "actualHan": 961,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-MACOS",
+      "url": "/clients/macos/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": null,
+      "actualHan": 945,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-NEKOBOX-ANDROID",
+      "url": "/clients/nekobox-android/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 427,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-NIKKI",
+      "url": "/clients/nikki/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 411,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-ONECLICK",
+      "url": "/clients/oneclick/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 400,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-OPENCLASH",
+      "url": "/clients/openclash/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 396,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-OPENWRT",
+      "url": "/clients/openwrt/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": null,
+      "actualHan": 978,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-PASSWALL2",
+      "url": "/clients/passwall2/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 394,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-POTATSO",
+      "url": "/clients/potatso/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 411,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-QUANTUMULT-X",
+      "url": "/clients/quantumult-x/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 411,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SHADOWROCKET",
+      "url": "/clients/shadowrocket/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 420,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SING-BOX-ANDROID",
+      "url": "/clients/sing-box-android/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 396,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SING-BOX-DESKTOP",
+      "url": "/clients/sing-box-desktop/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 408,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SING-BOX-IOS",
+      "url": "/clients/sing-box-ios/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 408,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SING-BOX-MACOS",
+      "url": "/clients/sing-box-macos/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 399,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-STASH",
+      "url": "/clients/stash/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 408,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-STREISAND",
+      "url": "/clients/streisand/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 408,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SURGE-IOS",
+      "url": "/clients/surge-ios/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 413,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-SURGE-MAC",
+      "url": "/clients/surge-mac/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 421,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-V2RAYA",
+      "url": "/clients/v2raya/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 404,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-V2RAYN",
+      "url": "/clients/v2rayn/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 413,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-V2RAYNG",
+      "url": "/clients/v2rayng/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 407,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CLIENTS-WINDOWS",
+      "url": "/clients/windows/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": null,
+      "actualHan": 960,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-CONTACT",
+      "url": "/contact/",
+      "group": "TOOL_SYS",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 148,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-DISCLOSURE",
+      "url": "/disclosure/",
+      "group": "TOOL_SYS",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 217,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-FREE-VS-PAID",
+      "url": "/free-vs-paid/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "baselineHan": 375,
+      "actualHan": 2518,
+      "delta": 2143,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-GUIDE-HOW-TO-CHOOSE-VPN",
+      "url": "/guide/how-to-choose-vpn/",
+      "group": "PILLAR",
+      "minHan": 10000,
+      "baselineHan": 12017,
+      "actualHan": 12017,
+      "delta": 0,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-HELP-CONNECT",
+      "url": "/help/connect/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 434,
+      "actualHan": 1290,
+      "delta": 856,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-HELP-IMPORT-SUBSCRIPTION",
+      "url": "/help/import-subscription/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": null,
+      "actualHan": 1227,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-LEARN-AUDIT",
+      "url": "/learn/audit/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 457,
+      "actualHan": 1127,
+      "delta": 670,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-LEARN-BANDWIDTH-MULTIPLIER",
+      "url": "/learn/bandwidth-multiplier/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": null,
+      "actualHan": 1346,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-LEARN-DNS-LEAK",
+      "url": "/learn/dns-leak/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": null,
+      "actualHan": 1441,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-LEARN-PRIVACY",
+      "url": "/learn/privacy/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 452,
+      "actualHan": 1224,
+      "delta": 772,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-LEARN-PROTOCOLS",
+      "url": "/learn/protocols/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": null,
+      "actualHan": 1473,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-LEARN-PROXY",
+      "url": "/learn/proxy/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "baselineHan": 400,
+      "actualHan": 2566,
+      "delta": 2166,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-LEARN-SPEED",
+      "url": "/learn/speed/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 447,
+      "actualHan": 1183,
+      "delta": 736,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-LEARN-SPLIT",
+      "url": "/learn/split/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 394,
+      "actualHan": 1325,
+      "delta": 931,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-LEARN-VPN",
+      "url": "/learn/vpn/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "baselineHan": 222,
+      "actualHan": 3043,
+      "delta": 2821,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-METHODOLOGY",
+      "url": "/methodology/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "baselineHan": 299,
+      "actualHan": 2406,
+      "delta": 2107,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-PRICING",
+      "url": "/pricing/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "baselineHan": 493,
+      "actualHan": 2386,
+      "delta": 1893,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-PRIVACY",
+      "url": "/privacy/",
+      "group": "TOOL_SYS",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 239,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-REFUND",
+      "url": "/refund/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 249,
+      "actualHan": 1377,
+      "delta": 1128,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-RESEARCH",
+      "url": "/research/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 409,
+      "actualHan": 1314,
+      "delta": 905,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-RESEARCH-USAGE-COST",
+      "url": "/research/usage-cost/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "baselineHan": 617,
+      "actualHan": 2706,
+      "delta": 2089,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-SEARCH",
+      "url": "/search/",
+      "group": "TOOL_SYS",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 16,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-SITEMAP",
+      "url": "/sitemap/",
+      "group": "TOOL_SYS",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 1287,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-TOOLS",
+      "url": "/tools/",
+      "group": "TOOL_SYS",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 813,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-TOOLS-CHOOSER",
+      "url": "/tools/chooser/",
+      "group": "TOOL_SYS",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 166,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-TOOLS-COST",
+      "url": "/tools/cost/",
+      "group": "TOOL_SYS",
+      "minHan": 0,
+      "baselineHan": null,
+      "actualHan": 151,
+      "delta": null,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-USE-DEVICES",
+      "url": "/use/devices/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 472,
+      "actualHan": 1135,
+      "delta": 663,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-USE-HOME",
+      "url": "/use/home/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 422,
+      "actualHan": 1213,
+      "delta": 791,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-USE-LIGHT",
+      "url": "/use/light/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "baselineHan": 325,
+      "actualHan": 2398,
+      "delta": 2073,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-USE-MEETING",
+      "url": "/use/meeting/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 413,
+      "actualHan": 1202,
+      "delta": 789,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-USE-MOBILE",
+      "url": "/use/mobile/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 361,
+      "actualHan": 1345,
+      "delta": 984,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-USE-PUBLIC-WIFI",
+      "url": "/use/public-wifi/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 543,
+      "actualHan": 1209,
+      "delta": 666,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-USE-TRAVEL",
+      "url": "/use/travel/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 378,
+      "actualHan": 1315,
+      "delta": 937,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-USE-WORK",
+      "url": "/use/work/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "baselineHan": 529,
+      "actualHan": 1209,
+      "delta": 680,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-VPN-VS-AIRPORT",
+      "url": "/vpn-vs-airport/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "baselineHan": 488,
+      "actualHan": 2226,
+      "delta": 1738,
+      "status": "PASS"
+    },
+    {
+      "pageId": "PAGE-VPN",
+      "url": "/vpn/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "baselineHan": 541,
+      "actualHan": 2248,
+      "delta": 1707,
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+---
+<TopicLayout
+  title="隐私说明｜VPN指南（vpnzhinan.com）"
+  h1="隐私说明"
+  description="说明 VPN指南在本地工具运算、Cookie、站内搜索及外部链接跳转时的隐私处理原则。"
+  path="/privacy/"
+  topicCode="PRIVACY"
+  groupLabel="站点治理"
+  shortAnswer="本站为纯静态信息与工具站点。类型向导与费用试算器全部在你的浏览器本地内存中运算，不上传表单数据，不收集账号、密码、订阅地址、令牌或任何敏感网络配置。"
+  badgeVariant="approved"
+  badgeLabel="零追踪表单 · 纯静态"
+>
+  <section>
+    <h2>本站不收集什么</h2>
+    <ul>
+      <li>不设用户注册系统，不收集姓名、手机号、邮箱或支付卡信息。</li>
+      <li>不提供“订阅链接检测”或“配置上传”后端服务，切勿向本站或任何公开渠道发送你的私密订阅 URL、密码或密钥。</li>
+      <li>不使用第三方广告画像脚本或强制弹窗追踪 Cookie。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>工具与搜索如何在本地运行</h2>
+    <ul>
+      <li><strong>类型向导与费用试算器：</strong>纯前端 TypeScript/JS 计算，关闭页面即清除内存状态。</li>
+      <li><strong>站内搜索：</strong>采用静态 Pagefind 索引在本地分片检索，不把查询词发送至第三方搜索广告平台。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>外部链接提示</h2>
+    <p>当你点击指向官方资料页、文档站点或推广商家的外部链接时，目标网站有其独立的隐私政策与 Cookie 规则，请你在目标网站自行核对相关条款后再决定是否注册或付费。</p>
+  </section>
+</TopicLayout>

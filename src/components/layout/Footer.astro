@@ -1,0 +1,47 @@
+---
+import { SITE_META } from '../../lib/evidence/status';
+---
+<footer class="site-footer" data-pagefind-ignore="all">
+  <div class="footer-panorama">
+    <img
+      src="/images/home/footer-left.webp"
+      alt=""
+      width="340"
+      height="152"
+      aria-hidden="true"
+      class="footer-art-left"
+    />
+    <img
+      src="/images/home/footer-right.webp"
+      alt=""
+      width="324"
+      height="152"
+      aria-hidden="true"
+      class="footer-art-right"
+    />
+
+    <div class="footer-center-brand">
+      <div class="footer-wordmark-row">
+        <span class="footer-wordmark-line" aria-hidden="true"></span>
+        <span class="footer-brand-zh">{SITE_META.brandZh}</span>
+        <span class="footer-wordmark-line" aria-hidden="true"></span>
+      </div>
+      <div class="footer-brand-domain">{SITE_META.domain}</div>
+
+      <nav aria-label="页脚治理导航">
+        <ul class="footer-links">
+          <li><a href="/about/">关于本站</a></li>
+          <li><a href="/methodology/">评测方法</a></li>
+          <li><a href="/disclosure/">推广披露</a></li>
+          <li><a href="/privacy/">隐私说明</a></li>
+          <li><a href="/contact/">联系纠错</a></li>
+          <li><a href="/sitemap/">HTML网站地图</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-meta-note">
+        独立平台（{SITE_META.brandEn}），与其他同名站点无未证明关联 · 纠错联系：<a href={SITE_META.contactTgUrl} target="_blank" rel="noopener noreferrer">TG {SITE_META.contactTg}</a>
+      </div>
+    </div>
+  </div>
+</footer>

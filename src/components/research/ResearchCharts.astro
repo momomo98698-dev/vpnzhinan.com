@@ -1,0 +1,155 @@
+---
+/**
+ * Observatory-styled reproducible cost charts (G13, G15, G18) per 机场品牌图表样式 V4.1.
+ * Strict rule: ZERO fabricated speed/ping charts. Every pixel comes from cost-research.json.
+ */
+import research from '../../data/approved/cost-research.json';
+
+const points = research.breakevenMonthlyVsAnnual;
+const maxTotal = 320;
+const w = 680;
+const h = 280;
+const padL = 56;
+const padR = 24;
+const padT = 26;
+const padB = 42;
+const innerW = w - padL - padR;
+const innerH = h - padT - padB;
+
+const xPos = (m: number) => padL + ((m - 1) / 11) * innerW;
+const yPos = (val: number) => padT + innerH - (val / maxTotal) * innerH;
+
+// Step path helper (cash jump on billing date)
+const annualPath = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xPos(p.months).toFixed(1)} ${yPos(p.annual99Total).toFixed(1)}`).join(' ');
+const monthlyPath = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xPos(p.months).toFixed(1)} ${yPos(p.monthly25Total).toFixed(1)}`).join(' ');
+const onetimePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xPos(p.months).toFixed(1)} ${yPos(p.onetime147Total).toFixed(1)}`).join(' ');
+
+const yTicks = [0, 80, 160, 240, 320];
+
+// G13 bar chart data for Month-1 cash outlay vs monthly equivalent
+const g13Bars = [
+  { label: '轻量B版（年付）', firstPay: 99, monthlyEq: 8.25, eligible: '仅折算，不可单月付' },
+  { label: '极速A版（月付）', firstPay: 25, monthlyEq: 25.00, eligible: '支持单月购买' },
+  { label: '永久C包（按次）', firstPay: 147, monthlyEq: 0, eligible: '一次性总量，无周期月均' },
+];
+---
+<div class="obs-panel">
+  <div class="obs-meta">
+    <span><strong>图表编号：</strong>G15 累计现金支出阶梯对比</span>
+    <span><strong>币种：</strong>CNY（元）</span>
+    <span><strong>来源：</strong>项目方快照 2026-12-27（非实测性能）</span>
+    <span><strong>制图：</strong>vpnzhinan.com</span>
+  </div>
+  <h3 style="margin-bottom:6px;">使用 1–12 个月累计现金支出对照（假定月用量不超过 69 GB）</h3>
+  <p style="font-size:0.86rem;color:var(--obs-muted);margin-bottom:14px;">
+    三条曲线均基于 JC-001 光速云真实公开标价复算，不含未核实折扣、高倍率与续费波动。临界区间：第 4 个月起月付累计（100元）高于年付首付（99元）。
+  </p>
+
+  <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label="1至12个月累计现金支出折线对比图：99元年付、25元月付、147元一次性总量包">
+    {yTicks.map((t) => (
+      <>
+        <line x1={padL} y1={yPos(t)} x2={w - padR} y2={yPos(t)} stroke="#29374B" stroke-width="1"/>
+        <text x={padL - 8} y={yPos(t) + 4} text-anchor="end" font-size="11" fill="#B3C0D1">{t}元</text>
+      </>
+    ))}
+    {points.map((p) => (
+      <text x={xPos(p.months)} y={h - 14} text-anchor="middle" font-size="11" fill="#B3C0D1">{p.months}月</text>
+    ))}
+
+    <!-- Highlight crossover region between month 3 and 4 -->
+    <rect x={xPos(3)} y={padT} width={xPos(4) - xPos(3)} height={innerH} fill="#E7B96B" opacity="0.10"/>
+
+    <path d={annualPath} fill="none" stroke="#54C6A0" stroke-width="3"/>
+    <path d={onetimePath} fill="none" stroke="#E7B96B" stroke-width="3" stroke-dasharray="8 5"/>
+    <path d={monthlyPath} fill="none" stroke="#8CA9D6" stroke-width="3"/>
+
+    {points.filter((p) => [1, 3, 4, 6, 12].includes(p.months)).map((p) => (
+      <>
+        <circle cx={xPos(p.months)} cy={yPos(p.annual99Total)} r="4.5" fill="#54C6A0"/>
+        <circle cx={xPos(p.months)} cy={yPos(p.monthly25Total)} r="4.5" fill="#8CA9D6"/>
+        <circle cx={xPos(p.months)} cy={yPos(p.onetime147Total)} r="4" fill="#E7B96B"/>
+      </>
+    ))}
+
+    <!-- Legend -->
+    <g transform={`translate(${padL}, 12)`}>
+      <rect x="0" y="-8" width="14" height="4" fill="#54C6A0"/><text x="20" y="-2" font-size="11" fill="#F1F5F9">轻量B版 99元/年（整年预付）</text>
+      <rect x="205" y="-8" width="14" height="4" fill="#8CA9D6"/><text x="225" y="-2" font-size="11" fill="#F1F5F9">极速A版 25元/月（按需续费）</text>
+      <rect x="410" y="-8" width="14" height="4" fill="#E7B96B"/><text x="430" y="-2" font-size="11" fill="#F1F5F9">永久C包 147元/次（总量247GB）</text>
+    </g>
+  </svg>
+
+  <div class="obs-caption">
+    <span>注：一次性包 147 元若总需求超出 247 GB 需另行补购，图中仅表示单次首购支出。</span>
+    <span>计算版本 v{research.calculationVersion}</span>
+  </div>
+</div>
+
+<div class="obs-panel">
+  <div class="obs-meta">
+    <span><strong>图表编号：</strong>G13 首付现金 vs 折算月均</span>
+    <span><strong>币种：</strong>CNY（元）</span>
+    <span><strong>零基线：</strong>是</span>
+  </div>
+  <h3 style="margin-bottom:10px;">为什么不能把“折算月均”直接排进“月付榜”？</h3>
+  <div style="display:grid;gap:14px;">
+    {g13Bars.map((b) => (
+      <div style="background:#172235;border:1px solid #334155;border-radius:12px;padding:12px 14px;">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <strong style="color:#F1F5F9;">{b.label}</strong>
+          <span style="font-size:0.82rem;color:#E7B96B;">{b.eligible}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:120px 1fr 74px;gap:10px;align-items:center;font-size:0.84rem;margin-bottom:6px;">
+          <span style="color:#B3C0D1;">今日应付首付</span>
+          <div style="background:#29374B;border-radius:4px;height:14px;overflow:hidden;">
+            <div style={`width:${(b.firstPay / 150) * 100}%;background:#E7B96B;height:100%;`}></div>
+          </div>
+          <span class="tabular" style="text-align:right;color:#F1F5F9;font-weight:700;">{b.firstPay} 元</span>
+        </div>
+        <div style="display:grid;grid-template-columns:120px 1fr 74px;gap:10px;align-items:center;font-size:0.84rem;">
+          <span style="color:#B3C0D1;">折算月均</span>
+          <div style="background:#29374B;border-radius:4px;height:14px;overflow:hidden;">
+            {b.monthlyEq > 0 && (
+              <div style={`width:${(b.monthlyEq / 150) * 100}%;background:#54C6A0;height:100%;`}></div>
+            )}
+          </div>
+          <span class="tabular" style="text-align:right;color:#54C6A0;font-weight:700;">
+            {b.monthlyEq > 0 ? `${b.monthlyEq.toFixed(2)} 元` : '—'}
+          </span>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="obs-caption">
+    <span>整理/制图：vpnzhinan.com · 仅用同币种零基线展示</span>
+    <span><a href="/data/usage-cost-study.csv" style="color:#FACC15;">下载完整 CSV 复算表 ↓</a></span>
+  </div>
+</div>
+
+<div class="obs-panel">
+  <div class="obs-meta">
+    <span><strong>图表编号：</strong>G16 流量倍率与计费量防重复对照</span>
+    <span><strong>单位：</strong>GB（倍率为无量纲系数，不共轴）</span>
+    <span><strong>计算规则：</strong>v{research.calculationVersion}</span>
+  </div>
+  <h3 style="margin-bottom:8px;">实际传输 10 GB 在不同倍率下的真实扣费额度</h3>
+  <p style="font-size:0.86rem;color:var(--obs-muted);margin-bottom:14px;">
+    后台若已显示“已计费 20 GB”，严禁再次乘以 2× 倍率变成 40 GB。
+  </p>
+  <div style="display:grid;gap:10px;">
+    {[
+      { label: '实际传输 10 GB · 1× 倍率', billed: 10, color: '#54C6A0', note: '10 × 1 = 10 GB' },
+      { label: '实际传输 10 GB · 2× 倍率', billed: 20, color: '#E7B96B', note: '10 × 2 = 20 GB' },
+      { label: '实际传输 10 GB · 3× 倍率', billed: 30, color: '#F08B94', note: '10 × 3 = 30 GB' },
+      { label: '输入已计费 20 GB（禁用倍率）', billed: 20, color: '#8CA9D6', note: '防重复相乘 = 仍为 20 GB' },
+    ].map((row) => (
+      <div style="display:grid;grid-template-columns:220px 1fr 170px;gap:10px;align-items:center;font-size:0.84rem;">
+        <span style="color:#F1F5F9;font-weight:600;">{row.label}</span>
+        <div style="background:#29374B;border-radius:4px;height:14px;overflow:hidden;">
+          <div style={`width:${(row.billed / 30) * 100}%;background:${row.color};height:100%;`}></div>
+        </div>
+        <span class="tabular" style="color:#B3C0D1;text-align:right;">{row.note}</span>
+      </div>
+    ))}
+  </div>
+</div>

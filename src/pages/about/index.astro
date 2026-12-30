@@ -1,0 +1,35 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import { SITE_META } from '../../lib/evidence/status';
+---
+<TopicLayout
+  title="关于本站｜VPN指南（VPN Compass）vpnzhinan.com"
+  h1="关于本站"
+  description="介绍 vpnzhinan.com（VPN指南 / VPN Compass）的独立定位、运营原则与同名品牌辨识声明。"
+  path="/about/"
+  topicCode="ABOUT"
+  groupLabel="站点治理"
+  shortAnswer="VPN指南（英文品牌 VPN Compass，唯一正式域名 vpnzhinan.com）是一座面向尚未确定服务类型的全球中文用户建设的需求判断、消费选购、成本复算与技术知识平台。"
+  badgeVariant="approved"
+  badgeLabel="独立站点 · 区分同名"
+>
+  <section>
+    <h2>为什么建立 VPN指南（vpnzhinan.com）？</h2>
+    <p>中文网络里关于 VPN 的搜索结果大多停留在两种极端：要么是把所有产品混排成“十大榜单”，要么只列技术参数而回避最核心的问题——<strong>普通人到底需不需要买？</strong></p>
+    <p>本站从「像旅行一样，找到适合你的 VPN 方案」出发，坚持在首页与类型向导中保留<strong>无需购买、暂缓购买、优先咨询单位网络、现有信息不足</strong>四种独立结论，帮助读者先理清目的与现金成本，再决定是否消费。</p>
+  </section>
+
+  <section>
+    <h2>同名品牌识别声明</h2>
+    <p>公开检索已发现域名 <code>vpnzhinan.my</code> 使用相同中文名称。在此明确声明：本站唯一规范域名为 <strong>https://vpnzhinan.com/</strong>，英文品牌为 <strong>VPN Compass</strong>，使用原创森林绿与指南黄指南针标识。本站与上述或其他同名网站不存在任何未经证明的隶属、合作或镜像关系。</p>
+  </section>
+
+  <section>
+    <h2>内容与商业原则</h2>
+    <ul>
+      <li><strong>客观判断独立：</strong>推广合作绝不改变类型向导分支、费用试算公式与客观研究结论。</li>
+      <li><strong>诚实标注边界：</strong>所有未经授权实测的数据均明确标为「未实测 / BLOCKED」，不虚构速度、评分或用户人数。</li>
+      <li><strong>联系纠错：</strong>站长 Telegram：<a href={SITE_META.contactTgUrl} target="_blank" rel="noopener noreferrer">{SITE_META.contactTg}</a>（仅用于联系与纠错）。</li>
+    </ul>
+  </section>
+</TopicLayout>

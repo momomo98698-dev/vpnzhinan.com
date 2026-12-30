@@ -1,0 +1,35 @@
+{
+  "updatedAt": "2026-12-30",
+  "gaps": [
+    {
+      "gapId": "GAP-01",
+      "area": "分市场 Top10 SERP（Bing 大陆 / Google 港新台）",
+      "status": "BLOCKED",
+      "action": "待获得允许的授权导出或人工快照后补证"
+    },
+    {
+      "gapId": "GAP-02",
+      "area": "繁体中文（台湾）独立内容与术语对照",
+      "status": "NOT_RUN",
+      "action": "按 P1 独立立项，避免机翻混淆简繁"
+    },
+    {
+      "gapId": "GAP-03",
+      "area": "78 家非公开品牌独立核验条款与退款条件",
+      "status": "BLOCKED",
+      "action": "未获证据前继续隔离，不机械生成薄页"
+    },
+    {
+      "gapId": "GAP-04",
+      "area": "多地区晚高峰独立性能实测",
+      "status": "BLOCKED",
+      "action": "无自有授权测试环境，不伪造延迟与速度"
+    },
+    {
+      "gapId": "GAP-05",
+      "area": "跨站 8 个站点正文查重",
+      "status": "NOT_RUN",
+      "action": "待获得授权正文导出后执行段落哈希与 TF-IDF 检查"
+    }
+  ]
+}

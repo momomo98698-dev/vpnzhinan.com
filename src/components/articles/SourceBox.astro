@@ -1,0 +1,55 @@
+---
+import evidenceAll from '../../data/approved/evidence-public.json';
+import { SITE_META } from '../../lib/evidence/status';
+
+interface Props {
+  evidenceIds?: string[];
+  updatedAt?: string;
+  limitations?: string[];
+  reviewLabel?: string;
+}
+const {
+  evidenceIds = ['EV-METHOD-V1'],
+  updatedAt = SITE_META.updatedAt,
+  limitations = ['本页内容属于规则梳理与资料整理，不含未授权的独立测速结论。'],
+  reviewLabel = '编辑初稿 · 待真人复核',
+} = Astro.props;
+
+const matched = evidenceIds
+  .map((id) => evidenceAll.find((e) => e.evidenceId === id))
+  .filter(Boolean);
+---
+<section class="source-box" aria-label="来源依据、限制与纠错">
+  <h3>依据、限制与复核信息</h3>
+  <p style="margin-bottom:8px;">
+    <strong>更新日期：</strong><span class="tabular">{updatedAt}</span>
+    &nbsp;|&nbsp;
+    <strong>审核状态：</strong>{reviewLabel}（AI 检查不冒充人工审核）
+  </p>
+  {matched.length > 0 && (
+    <>
+      <strong>引用来源：</strong>
+      <ul class="source-list">
+        {matched.map((ev) => (
+          <li>
+            <span>[{ev!.evidenceId}] {ev!.title}</span>
+            {ev!.url && ev!.url.startsWith('https://') ? (
+              <> — <a href={ev!.url} target="_blank" rel="noopener noreferrer">查看原始出处 ↗</a></>
+            ) : ev!.url && ev!.url.startsWith('/') ? (
+              <> — <a href={ev!.url}>查看站内页面</a></>
+            ) : null}
+            <span style="color:var(--ink-muted);">（{ev!.note}）</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+  {limitations.length > 0 && (
+    <p style="margin:8px 0 6px;color:var(--ink-muted);">
+      <strong>适用边界：</strong>{limitations.join(' ')}
+    </p>
+  )}
+  <p style="margin:0;">
+    发现条款变化或数据误差？请前往 <a href="/contact/">联系与纠错</a> 反馈（站长 Telegram {SITE_META.contactTg}）。
+  </p>
+</section>

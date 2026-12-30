@@ -1,0 +1,266 @@
+{
+  "updatedAt": "2026-12-30",
+  "rows": [
+    {
+      "url": "/airport/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "beforeHan": 467,
+      "afterHan": 2498,
+      "deltaHan": 2031,
+      "status": "PASS"
+    },
+    {
+      "url": "/billing/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "beforeHan": 344,
+      "afterHan": 2369,
+      "deltaHan": 2025,
+      "status": "PASS"
+    },
+    {
+      "url": "/brands/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "beforeHan": 243,
+      "afterHan": 929,
+      "deltaHan": 686,
+      "status": "PASS"
+    },
+    {
+      "url": "/brands/guangsuyun/",
+      "group": "ENTITY",
+      "minHan": 0,
+      "beforeHan": 601,
+      "afterHan": 758,
+      "deltaHan": 157,
+      "status": "PASS"
+    },
+    {
+      "url": "/clients/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "beforeHan": 330,
+      "afterHan": 2522,
+      "deltaHan": 2192,
+      "status": "PASS"
+    },
+    {
+      "url": "/free-vs-paid/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "beforeHan": 375,
+      "afterHan": 2518,
+      "deltaHan": 2143,
+      "status": "PASS"
+    },
+    {
+      "url": "/guide/how-to-choose-vpn/",
+      "group": "PILLAR",
+      "minHan": 10000,
+      "beforeHan": 12017,
+      "afterHan": 12017,
+      "deltaHan": 0,
+      "status": "PASS"
+    },
+    {
+      "url": "/help/connect/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 434,
+      "afterHan": 1290,
+      "deltaHan": 856,
+      "status": "PASS"
+    },
+    {
+      "url": "/learn/audit/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 457,
+      "afterHan": 1127,
+      "deltaHan": 670,
+      "status": "PASS"
+    },
+    {
+      "url": "/learn/privacy/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 452,
+      "afterHan": 1224,
+      "deltaHan": 772,
+      "status": "PASS"
+    },
+    {
+      "url": "/learn/proxy/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "beforeHan": 400,
+      "afterHan": 2566,
+      "deltaHan": 2166,
+      "status": "PASS"
+    },
+    {
+      "url": "/learn/speed/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 447,
+      "afterHan": 1183,
+      "deltaHan": 736,
+      "status": "PASS"
+    },
+    {
+      "url": "/learn/split/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 394,
+      "afterHan": 1325,
+      "deltaHan": 931,
+      "status": "PASS"
+    },
+    {
+      "url": "/learn/vpn/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "beforeHan": 222,
+      "afterHan": 3043,
+      "deltaHan": 2821,
+      "status": "PASS"
+    },
+    {
+      "url": "/methodology/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "beforeHan": 299,
+      "afterHan": 2406,
+      "deltaHan": 2107,
+      "status": "PASS"
+    },
+    {
+      "url": "/pricing/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "beforeHan": 493,
+      "afterHan": 2386,
+      "deltaHan": 1893,
+      "status": "PASS"
+    },
+    {
+      "url": "/refund/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 249,
+      "afterHan": 1377,
+      "deltaHan": 1128,
+      "status": "PASS"
+    },
+    {
+      "url": "/research/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 409,
+      "afterHan": 1314,
+      "deltaHan": 905,
+      "status": "PASS"
+    },
+    {
+      "url": "/research/usage-cost/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "beforeHan": 617,
+      "afterHan": 2706,
+      "deltaHan": 2089,
+      "status": "PASS"
+    },
+    {
+      "url": "/use/devices/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 472,
+      "afterHan": 1135,
+      "deltaHan": 663,
+      "status": "PASS"
+    },
+    {
+      "url": "/use/home/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 422,
+      "afterHan": 1213,
+      "deltaHan": 791,
+      "status": "PASS"
+    },
+    {
+      "url": "/use/light/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "beforeHan": 325,
+      "afterHan": 2398,
+      "deltaHan": 2073,
+      "status": "PASS"
+    },
+    {
+      "url": "/use/meeting/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 413,
+      "afterHan": 1202,
+      "deltaHan": 789,
+      "status": "PASS"
+    },
+    {
+      "url": "/use/mobile/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 361,
+      "afterHan": 1345,
+      "deltaHan": 984,
+      "status": "PASS"
+    },
+    {
+      "url": "/use/public-wifi/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 543,
+      "afterHan": 1209,
+      "deltaHan": 666,
+      "status": "PASS"
+    },
+    {
+      "url": "/use/travel/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 378,
+      "afterHan": 1315,
+      "deltaHan": 937,
+      "status": "PASS"
+    },
+    {
+      "url": "/use/work/",
+      "group": "TOPIC",
+      "minHan": 900,
+      "beforeHan": 529,
+      "afterHan": 1209,
+      "deltaHan": 680,
+      "status": "PASS"
+    },
+    {
+      "url": "/vpn-vs-airport/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "beforeHan": 488,
+      "afterHan": 2226,
+      "deltaHan": 1738,
+      "status": "PASS"
+    },
+    {
+      "url": "/vpn/",
+      "group": "SA_HUB",
+      "minHan": 2200,
+      "beforeHan": 541,
+      "afterHan": 2248,
+      "deltaHan": 1707,
+      "status": "PASS"
+    }
+  ]
+}

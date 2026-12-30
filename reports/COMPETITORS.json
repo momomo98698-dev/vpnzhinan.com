@@ -1,0 +1,76 @@
+{
+  "competitors": [
+    {
+      "host": "ssd.eff.org",
+      "sampleUrl": "https://ssd.eff.org/zh-hans/module/choosing-vpn-thats-right-you",
+      "type": "organic_web_reference",
+      "searchMarketTop10Verified": false,
+      "ambiguityFlag": null,
+      "notes": "面向隐私威胁模型的 VPN 选购原则与信任转移说明。"
+    },
+    {
+      "host": "clash-vpns.com",
+      "sampleUrl": "https://clash-vpns.com/knowledge/airport-vs-vpn",
+      "type": "organic_web_reference",
+      "searchMarketTop10Verified": false,
+      "ambiguityFlag": null,
+      "notes": "公开中文页面已覆盖基础服务模式差异。"
+    },
+    {
+      "host": "protonvpn.com",
+      "sampleUrl": "https://protonvpn.com/zh/pricing",
+      "type": "official_pricing",
+      "searchMarketTop10Verified": false,
+      "ambiguityFlag": null,
+      "notes": "商业 VPN 月付、年付及长期折扣展示样例。"
+    },
+    {
+      "host": "nordvpn.com",
+      "sampleUrl": "https://nordvpn.com/features/split-tunneling/",
+      "type": "official_doc",
+      "searchMarketTop10Verified": false,
+      "ambiguityFlag": null,
+      "notes": "分流应用概念与适用条件参考。"
+    },
+    {
+      "host": "support.apple.com",
+      "sampleUrl": "https://support.apple.com/en-my/118223",
+      "type": "official_support",
+      "searchMarketTop10Verified": false,
+      "ambiguityFlag": null,
+      "notes": "应用商店内购订阅的取消与退款渠道以平台规则为准。"
+    },
+    {
+      "host": "vpnzhinan.my",
+      "sampleUrl": "https://vpnzhinan.my/about/",
+      "type": "brand_collision_risk",
+      "searchMarketTop10Verified": false,
+      "ambiguityFlag": "SAME_ZH_BRAND_NAME_RISK",
+      "notes": "已发现使用相同中文名“VPN指南”，本站须突出 vpnzhinan.com、VPN Compass 与原创指南针标识，严禁暗示关联。"
+    },
+    {
+      "host": "vpnhu.com",
+      "sampleUrl": "https://vpnhu.com/zh-CN/blog/articles/vpn-privacy-no-logs-compare-2026.html",
+      "type": "organic_web_reference",
+      "searchMarketTop10Verified": false,
+      "ambiguityFlag": null,
+      "notes": "公开内容已涉及无日志审计口径。"
+    },
+    {
+      "host": "vqvpn.com",
+      "sampleUrl": "https://vqvpn.com/zh-CN/blog/articles/vpn-not-working-fix-2026.html",
+      "type": "organic_web_reference",
+      "searchMarketTop10Verified": false,
+      "ambiguityFlag": null,
+      "notes": "常见故障步骤，本站重点补强停止条件与边界。"
+    },
+    {
+      "host": "jichangmom.mom",
+      "sampleUrl": "https://jichangmom.mom/recommend/clash/",
+      "type": "organic_web_reference",
+      "searchMarketTop10Verified": false,
+      "ambiguityFlag": null,
+      "notes": "行业常见推荐结构，本站加强消费复算与不购买结果。"
+    }
+  ]
+}

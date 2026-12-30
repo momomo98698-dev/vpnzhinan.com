@@ -1,0 +1,1846 @@
+{
+  "updatedAt": "2026-12-30",
+  "clusterCount": 184,
+  "clusters": [
+    {
+      "clusterId": "CL-VPN-REC",
+      "primaryURL": "/vpn/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 16,
+      "entitySeeds": 0,
+      "hypotheses": 16
+    },
+    {
+      "clusterId": "CL-PRICING",
+      "primaryURL": "/pricing/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 12,
+      "entitySeeds": 0,
+      "hypotheses": 12
+    },
+    {
+      "clusterId": "CL-BILLING",
+      "primaryURL": "/billing/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "S",
+      "keywordCount": 8,
+      "entitySeeds": 0,
+      "hypotheses": 8
+    },
+    {
+      "clusterId": "CL-GUIDE",
+      "primaryURL": "/guide/how-to-choose-vpn/",
+      "intent": "educational_selection",
+      "priority": "P0",
+      "depthLevel": "S++",
+      "keywordCount": 7,
+      "entitySeeds": 0,
+      "hypotheses": 7
+    },
+    {
+      "clusterId": "CL-VPN-LEARN",
+      "primaryURL": "/learn/vpn/",
+      "intent": "informational",
+      "priority": "P0",
+      "depthLevel": "S",
+      "keywordCount": 7,
+      "entitySeeds": 0,
+      "hypotheses": 7
+    },
+    {
+      "clusterId": "CL-PROXY",
+      "primaryURL": "/learn/proxy/",
+      "intent": "informational_comparison",
+      "priority": "P0",
+      "depthLevel": "S",
+      "keywordCount": 6,
+      "entitySeeds": 0,
+      "hypotheses": 6
+    },
+    {
+      "clusterId": "CL-AIRPORT",
+      "primaryURL": "/airport/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S",
+      "keywordCount": 4,
+      "entitySeeds": 0,
+      "hypotheses": 4
+    },
+    {
+      "clusterId": "CL-BRAND-JC-001",
+      "primaryURL": "/brands/guangsuyun/",
+      "intent": "brand_entity",
+      "priority": "P0",
+      "depthLevel": "S",
+      "keywordCount": 4,
+      "entitySeeds": 4,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-VPN-VS-AIRPORT",
+      "primaryURL": "/vpn-vs-airport/",
+      "intent": "comparison",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 4,
+      "entitySeeds": 0,
+      "hypotheses": 4
+    },
+    {
+      "clusterId": "CL-BRAND-JC-001",
+      "primaryURL": "/brands/guangsuyun/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 3,
+      "entitySeeds": 3,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-FREE",
+      "primaryURL": "/free-vs-paid/",
+      "intent": "comparison",
+      "priority": "P0",
+      "depthLevel": "S",
+      "keywordCount": 2,
+      "entitySeeds": 0,
+      "hypotheses": 2
+    },
+    {
+      "clusterId": "CL-BRAND-JC-001",
+      "primaryURL": "/brands/guangsuyun/",
+      "intent": "client_selection",
+      "priority": "P0",
+      "depthLevel": "S",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-001",
+      "primaryURL": "/brands/guangsuyun/",
+      "intent": "post_purchase_risk",
+      "priority": "P0",
+      "depthLevel": "A",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-002",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-002",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-003",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-003",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-004",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-004",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-005",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-005",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-006",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-006",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-007",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-007",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-008",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-008",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-009",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-009",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-010",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-010",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-011",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-011",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-012",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-012",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-013",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-013",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-014",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-014",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-015",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-015",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-016",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-016",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-017",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-017",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-018",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-018",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-019",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-019",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-020",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-020",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-021",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-021",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-022",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-022",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-023",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-024",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-024",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-025",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-025",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-026",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-026",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-027",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-027",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-028",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-028",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-029",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-029",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-030",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-030",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-031",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-031",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-032",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-032",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-033",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-033",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-034",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-034",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-035",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-035",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-036",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-036",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-037",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-037",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-038",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-038",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-039",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-039",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-040",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-040",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-041",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-041",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-042",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-042",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-043",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-043",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-044",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-044",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-045",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-045",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-046",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-046",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-047",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-047",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-048",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-048",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-049",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-049",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-050",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-050",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-051",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-051",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-052",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-052",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-053",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-053",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-054",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-054",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-055",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-055",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-056",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-056",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-057",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-057",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-058",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-058",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-059",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-059",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-060",
+      "primaryURL": "/brands/",
+      "intent": "informational_comparison",
+      "priority": "P0",
+      "depthLevel": "S",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-060",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-061",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-061",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-062",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-062",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-063",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-063",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-064",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-064",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-065",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-065",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-066",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-066",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-067",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-067",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-068",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-068",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-069",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-069",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-070",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-070",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-071",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-071",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-072",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-072",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-073",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-073",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-074",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-074",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-075",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-075",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-076",
+      "primaryURL": "/brands/",
+      "intent": "informational",
+      "priority": "P0",
+      "depthLevel": "S",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-076",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-077",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-077",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-078",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-078",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-079",
+      "primaryURL": "/brands/",
+      "intent": "commercial_selection",
+      "priority": "P0",
+      "depthLevel": "S+",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-BRAND-JC-079",
+      "primaryURL": "/brands/",
+      "intent": "pricing_cost",
+      "priority": "P0",
+      "depthLevel": "T",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-CLIENTS",
+      "primaryURL": "/clients/",
+      "intent": "client_selection",
+      "priority": "P1",
+      "depthLevel": "S",
+      "keywordCount": 8,
+      "entitySeeds": 0,
+      "hypotheses": 8
+    },
+    {
+      "clusterId": "CL-DEVICES",
+      "primaryURL": "/use/devices/",
+      "intent": "scenario_guide",
+      "priority": "P1",
+      "depthLevel": "A",
+      "keywordCount": 5,
+      "entitySeeds": 0,
+      "hypotheses": 5
+    },
+    {
+      "clusterId": "CL-REFUND",
+      "primaryURL": "/refund/",
+      "intent": "post_purchase_risk",
+      "priority": "P1",
+      "depthLevel": "A",
+      "keywordCount": 5,
+      "entitySeeds": 0,
+      "hypotheses": 5
+    },
+    {
+      "clusterId": "CL-AUDIT",
+      "primaryURL": "/learn/audit/",
+      "intent": "trust_privacy",
+      "priority": "P1",
+      "depthLevel": "A",
+      "keywordCount": 4,
+      "entitySeeds": 0,
+      "hypotheses": 4
+    },
+    {
+      "clusterId": "CL-PRIVACY",
+      "primaryURL": "/learn/privacy/",
+      "intent": "trust_privacy",
+      "priority": "P1",
+      "depthLevel": "A",
+      "keywordCount": 4,
+      "entitySeeds": 0,
+      "hypotheses": 4
+    },
+    {
+      "clusterId": "CL-SPEED",
+      "primaryURL": "/learn/speed/",
+      "intent": "informational_measurement",
+      "priority": "P1",
+      "depthLevel": "A",
+      "keywordCount": 4,
+      "entitySeeds": 0,
+      "hypotheses": 4
+    },
+    {
+      "clusterId": "CL-SPLIT",
+      "primaryURL": "/learn/split/",
+      "intent": "informational",
+      "priority": "P1",
+      "depthLevel": "A",
+      "keywordCount": 4,
+      "entitySeeds": 0,
+      "hypotheses": 4
+    },
+    {
+      "clusterId": "CL-HOME",
+      "primaryURL": "/use/home/",
+      "intent": "scenario_guide",
+      "priority": "P1",
+      "depthLevel": "A",
+      "keywordCount": 3,
+      "entitySeeds": 0,
+      "hypotheses": 3
+    },
+    {
+      "clusterId": "CL-TRAVEL",
+      "primaryURL": "/use/travel/",
+      "intent": "scenario_guide",
+      "priority": "P1",
+      "depthLevel": "A",
+      "keywordCount": 3,
+      "entitySeeds": 0,
+      "hypotheses": 3
+    },
+    {
+      "clusterId": "CL-CONNECT",
+      "primaryURL": "/help/connect/",
+      "intent": "troubleshooting",
+      "priority": "P1",
+      "depthLevel": "A",
+      "keywordCount": 2,
+      "entitySeeds": 0,
+      "hypotheses": 2
+    },
+    {
+      "clusterId": "CL-MOBILE",
+      "primaryURL": "/use/mobile/",
+      "intent": "scenario_guide",
+      "priority": "P1",
+      "depthLevel": "A",
+      "keywordCount": 2,
+      "entitySeeds": 0,
+      "hypotheses": 2
+    },
+    {
+      "clusterId": "CL-WORK",
+      "primaryURL": "/use/work/",
+      "intent": "scenario_guide",
+      "priority": "P1",
+      "depthLevel": "S",
+      "keywordCount": 2,
+      "entitySeeds": 0,
+      "hypotheses": 2
+    },
+    {
+      "clusterId": "CL-BRAND-JC-023",
+      "primaryURL": "/brands/",
+      "intent": "trust_privacy",
+      "priority": "P1",
+      "depthLevel": "A",
+      "keywordCount": 1,
+      "entitySeeds": 1,
+      "hypotheses": 0
+    },
+    {
+      "clusterId": "CL-MEETING",
+      "primaryURL": "/use/meeting/",
+      "intent": "scenario_guide",
+      "priority": "P1",
+      "depthLevel": "A",
+      "keywordCount": 1,
+      "entitySeeds": 0,
+      "hypotheses": 1
+    },
+    {
+      "clusterId": "CL-WIFI",
+      "primaryURL": "/use/public-wifi/",
+      "intent": "scenario_guide",
+      "priority": "P1",
+      "depthLevel": "A",
+      "keywordCount": 1,
+      "entitySeeds": 0,
+      "hypotheses": 1
+    },
+    {
+      "clusterId": "CL-GENERAL",
+      "primaryURL": "/",
+      "intent": "candidate_general",
+      "priority": "P2",
+      "depthLevel": "S+",
+      "keywordCount": 16,
+      "entitySeeds": 0,
+      "hypotheses": 16
+    }
+  ]
+}

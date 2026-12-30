@@ -1,0 +1,18 @@
+{
+  "updatedAt": "2026-12-30",
+  "adapterNote": "外部关键词引擎 V5.0 未提供，已启用兼容 SQLite 本地模块（支持 CSV/JSON 导入导出）。",
+  "totalCandidateKeywords": 295,
+  "confirmedDemandCount": 0,
+  "metricsNullNotice": "searchVolume/CPC/KD/impressions/clicks/conversion 均为 null（无授权 GSC/Bing 数据）。",
+  "bySource": {
+    "manual_seed_commercial": 20,
+    "manual_seed_qa": 20,
+    "manual_seed_pricing": 20,
+    "manual_seed_scenario": 20,
+    "brand_entity_db": 158,
+    "brand_entity_priority": 7,
+    "manual_seed_core": 20,
+    "manual_seed_tech": 26,
+    "dynamic_growth_candidate": 4
+  }
+}

@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+import topics from '../../data/approved/topics-24.json';
+import { breadcrumbSchema } from '../../lib/seo/schema';
+
+const crumbs = [
+  { name: '首页', path: '/' },
+  { name: '站内搜索', path: '/search/' },
+];
+---
+<BaseLayout
+  title="站内搜索｜VPN指南（VPN Compass）"
+  description="搜索 VPN指南全站 24 个专题、万字选购指南、原创研究、工具与光速云档案（仅索引公开已批准内容）。"
+  path="/search/"
+  noindex={true}
+  pagefindIgnore={true}
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <div class="container page-shell">
+    <header class="page-hero">
+      <span class="badge badge-info">Pagefind 静态索引 · 不收录进 Sitemap</span>
+      <h1 style="margin-top:8px;">站内搜索</h1>
+      <p style="margin:0;">支持中文、英文品牌别名、套餐名及技术术语（如 <code>光速云</code>、<code>WireGuard</code>、<code>月付</code>、<code>TUN</code>、<code>退款</code>）。所有索引仅包含已批准公开页面，排除私有草稿、测试数据与重复推广。</p>
+    </header>
+
+    <section class="card" style="margin-bottom:28px;">
+      <form id="search-form" role="search" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <label for="pf-query" style="position:absolute;left:-9999px;">搜索关键词</label>
+        <input
+          id="pf-query"
+          name="q"
+          type="search"
+          placeholder="输入关键词，例如：光速云、VPN和机场、退款、TUN、流量倍率..."
+          style="flex:1 1 260px;min-height:46px;padding:10px 14px;border:2px solid var(--brand-green);border-radius:var(--radius-md);font-size:1rem;"
+        />
+        <button type="submit" class="btn btn-primary">搜索</button>
+      </form>
+      <div id="pf-status" style="margin-top:12px;font-size:0.88rem;color:var(--ink-muted);" aria-live="polite"></div>
+      <div id="pf-results" style="margin-top:14px;display:grid;gap:12px;"></div>
+    </section>
+
+    <section aria-label="无脚本快速索引目录">
+      <h2>无脚本静态专题索引（禁用 JavaScript 可直接访问）</h2>
+      <div class="topic-index-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));display:grid;gap:10px;">
+        <a href="/guide/how-to-choose-vpn/" class="card" style="padding:12px;text-decoration:none;"><strong>万字选购完全指南</strong><br/><small>S++ · 核心支柱</small></a>
+        <a href="/tools/chooser/" class="card" style="padding:12px;text-decoration:none;"><strong>VPN 类型向导</strong><br/><small>工具 · 零商业权重</small></a>
+        <a href="/tools/cost/" class="card" style="padding:12px;text-decoration:none;"><strong>VPN 费用试算器</strong><br/><small>工具 · 周期/倍率复算</small></a>
+        <a href="/research/usage-cost/" class="card" style="padding:12px;text-decoration:none;"><strong>使用频率与成本研究</strong><br/><small>原创研究 · CSV</small></a>
+        <a href="/brands/guangsuyun/" class="card" style="padding:12px;text-decoration:none;"><strong>光速云品牌档案</strong><br/><small>JC-001 · 商业推广位</small></a>
+        {topics.map((t) => (
+          <a href={t.canonicalURL} class="card" style="padding:12px;text-decoration:none;">
+            <strong>{t.topicId} {t.displayName}</strong><br />
+            <small style="color:var(--ink-muted);">{t.primaryKeyword}</small>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (async function () {
+      const form = document.getElementById('search-form');
+      const input = document.getElementById('pf-query');
+      const status = document.getElementById('pf-status');
+      const resultsEl = document.getElementById('pf-results');
+      let pagefind = null;
+
+      const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+      async function loadPagefind() {
+        if (pagefind) return pagefind;
+        try {
+          pagefind = await import('/pagefind/pagefind.js');
+          if (pagefind.init) await pagefind.init();
+          return pagefind;
+        } catch (err) {
+          status.textContent = '站内搜索索引尚未生成或当前路径不可访问（可通过下方静态专题索引直达）。';
+          return null;
+        }
+      }
+
+      async function runSearch(q) {
+        const query = (q || '').trim();
+        resultsEl.innerHTML = '';
+        if (!query) {
+          status.textContent = '请输入关键词开始检索。';
+          return;
+        }
+        const pf = await loadPagefind();
+        if (!pf) return;
+        status.textContent = `正在检索「${query}」...`;
+        const search = await pf.search(query);
+        if (!search.results || search.results.length === 0) {
+          status.textContent = `未找到与「${query}」匹配的公开页面，请尝试缩短或更换关键词（如：VPN、机场、价格、退款、光速云）。`;
+          return;
+        }
+        const items = await Promise.all(search.results.slice(0, 12).map((r) => r.data()));
+        status.textContent = `找到 ${search.results.length} 条公开结果（展示前 ${items.length} 条）：`;
+        resultsEl.innerHTML = items.map((item) => `
+          <a href="${esc(item.url)}" style="display:block;padding:14px 16px;background:var(--bg-sage-soft);border:1.5px solid var(--border-sage);border-radius:12px;text-decoration:none;color:var(--ink-body);">
+            <strong style="color:var(--ink-title);font-size:1.02rem;">${esc(item.meta?.title || item.url)}</strong>
+            <div style="font-size:0.82rem;color:var(--brand-green);margin:2px 0;">${esc(item.url)}</div>
+            <p style="margin:4px 0 0;font-size:0.9rem;">${item.excerpt || ''}</p>
+          </a>
+        `).join('');
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = input.value;
+        const url = new URL(window.location.href);
+        if (q.trim()) url.searchParams.set('q', q.trim());
+        else url.searchParams.delete('q');
+        window.history.replaceState({}, '', url);
+        runSearch(q);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initialQ = params.get('q');
+      if (initialQ) {
+        input.value = initialQ;
+        await runSearch(initialQ);
+      } else {
+        await loadPagefind();
+      }
+    })();
+  </script>
+</BaseLayout>

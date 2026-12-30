@@ -1,0 +1,90 @@
+---
+import jc001 from '../../data/approved/guangsuyun-public.json';
+import { isPromoEnabled } from '../../lib/config/promo';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const promoOn = isPromoEnabled();
+---
+<aside class={compact ? 'promo-card' : 'gsy-panel'} aria-label={promoOn ? '光速云商业推广信息' : '光速云客观资料快照'} data-pagefind-ignore="all">
+  {compact ? (
+    <>
+      <div class="promo-disclosure">{promoOn ? '商业推广 · 可能获得佣金' : '无推广模式 · 仅客观资料快照'}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;">
+        <h3 style="margin:0;font-size:1.25rem;">光速云（JC-001）</h3>
+        <span class="badge badge-warn">未实测 · 资料快照</span>
+      </div>
+      <p style="font-size:0.9rem;margin-bottom:10px;">代理订阅服务（非传统商业 VPN）；首付 99元/年（折算 8.25元/月，不可单月付）、25元/月或 147元/次 247GB。</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+        <a href="/brands/guangsuyun/" class="btn btn-secondary">查看档案 ›</a>
+        {promoOn && jc001.promoUrl && (
+          <a href={jc001.promoUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-outline">访问商家 ↗</a>
+        )}
+      </div>
+      <p style="font-size:0.76rem;color:var(--ink-muted);margin:0;">
+        {promoOn ? '含推广链接，通过链接注册可能为本站带来佣金。' : '当前为无推广构建，已物理移除全部推广外链；客观数据保持不变。'}
+      </p>
+    </>
+  ) : (
+    <>
+      <div class="gsy-top-row">
+        <div class="gsy-brand">
+          <svg viewBox="0 0 48 36" width="46" height="34" aria-hidden="true">
+            <path d="M12 30h24a9 9 0 0 0 1-17.9A12 12 0 0 0 14 14a8 8 0 0 0-2 16z" fill="#3D8346"/>
+            <path d="M16 25l6-8 4 5 5-7 3 10z" fill="#EBF4E8" opacity="0.5"/>
+          </svg>
+          <h2>光速云</h2>
+        </div>
+        <span class="gsy-promo-pill">{promoOn ? '商业推广 · 可能获得佣金' : '无推广模式 · 资料快照'}</span>
+      </div>
+
+      <div class="gsy-hills-band">
+        <img src="/images/home/guangsuyun-hills.webp" alt="" width="426" height="68" aria-hidden="true" class="gsy-hills-img" />
+        <a href="/brands/guangsuyun/" class="gsy-profile-btn">查看档案 ›</a>
+      </div>
+
+      <div class="gsy-body">
+        <div class="gsy-section-label">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M3 12L12 3h8a1 1 0 0 1 1 1v8l-9 9-9-9z" fill="#FACC15" stroke="#D19D14" stroke-width="1.4"/>
+            <circle cx="16.5" cy="7.5" r="1.8" fill="#14532D"/>
+          </svg>
+          套餐与评测
+        </div>
+
+        <div class="gsy-metrics-box">
+          <div class="gsy-metric">
+            <div class="gsy-metric-k">首付</div>
+            <div class="gsy-metric-v">99 元/年</div>
+            <div class="gsy-metric-sub">轻量B版快照</div>
+          </div>
+          <div class="gsy-metric">
+            <div class="gsy-metric-k">月均</div>
+            <div class="gsy-metric-v">8.25 元</div>
+            <div class="gsy-metric-sub">折算 · 不可单月付</div>
+          </div>
+          <div class="gsy-metric">
+            <div class="gsy-metric-k">核验</div>
+            <div class="gsy-metric-v">资料已确认</div>
+            <div class="gsy-metric-sub">未经独立测速</div>
+          </div>
+        </div>
+
+        <div class="gsy-disclosure-foot">
+          {promoOn ? (
+            <>
+              含推广链接，通过链接注册可能为本站带来佣金 · 独立展示不影响客观结论 ·
+              {jc001.promoUrl && (
+                <a href={jc001.promoUrl} target="_blank" rel="nofollow sponsored noopener">访问商家页面 ↗</a>
+              )}
+            </>
+          ) : (
+            <>当前为无推广独立验证构建，已省略全部推广外链，客观数据与工具结果完全一致</>
+          )}
+        </div>
+      </div>
+    </>
+  )}
+</aside>

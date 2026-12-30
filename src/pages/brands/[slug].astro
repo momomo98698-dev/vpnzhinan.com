@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+import FaqSection from '../../components/articles/FaqSection.astro';
+import SourceBox from '../../components/articles/SourceBox.astro';
+import StatusBadge from '../../components/brand/StatusBadge.astro';
+import allProfiles from '../../data/approved/brand-profiles-all.json';
+import approvedPromo from '../../data/approved/promo-links-approved.json';
+import { isPromoEnabled } from '../../lib/config/promo';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/seo/schema';
+
+export function getStaticPaths() {
+  return allProfiles.profiles.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const promoOn = isPromoEnabled();
+const promoUrlMap = new Map(promoOn ? approvedPromo.links.map((x) => [x.brandId, x.url]) : []);
+const promoUrl = brand.group === 'promo_group' && promoOn ? promoUrlMap.get(brand.brandId) || null : null;
+
+const crumbs = [
+  { name: '首页', path: '/' },
+  { name: '79 家机场品牌总表', path: '/brands/' },
+  { name: `${brand.name}（${brand.brandId}）`, path: brand.canonicalPath },
+];
+
+const shortAnswer = brand.isHistoricalOnly
+  ? `${brand.name}（${brand.brandId}）在快照中全部 ${brand.planCount} 档均为历史记录，当前在售状态待核验，切勿直接按旧价下单。`
+  : `${brand.name}（${brand.brandId}）属于代理订阅服务（机场），含 ${brand.planCount} 档套餐与 ${brand.offerCount} 个报价分支（${brand.currencyLabel}）。${brand.hasConflict ? `其中 ${brand.conflictCount} 档存在 P0 双值冲突已冻结。` : '当前快照未检出 P0 冲突。'}${brand.group === 'non_promotional' ? '属中立非推广收录（永久 0 推广链接）。' : ''}`;
+
+const faq = [
+  {
+    question: `${brand.name}（${brand.brandId}）是传统商业 VPN 还是代理订阅（机场）？`,
+    answer: `${brand.name} 属于代理订阅服务（机场），通常需配合 Clash/Mihomo、sing-box 或 Shadowrocket 等第三方客户端使用，并非经过独立审计的传统商业 VPN。${brand.foundingYear ? `资料库记载开业参考：${brand.foundingYear}。` : ''}`,
+  },
+  {
+    question: `${brand.name} 的报价周期跨度与计费特征有哪些？`,
+    answer: brand.isHistoricalOnly
+      ? `${brand.name} 收录的 ${brand.planCount} 条记录（如 ${brand.planDetailSummary}）均标记为历史存档，不再作为有效在售报价，请以服务商实时页面为准。`
+      : `${brand.uniqueScopeNote}${brand.priceHighlights.length ? ` 可比代表档：${brand.priceHighlights.join('；')}。` : ''}`,
+  },
+  {
+    question: `查阅 ${brand.name}（${brand.brandId}）档案时应优先核实什么？`,
+    answer: `${brand.uniqueCheckAngle} 目前未做晚高峰独立测速（快照日期 ${brand.confirmedOn}）。${brand.group === 'non_promotional' ? `且 ${brand.name} 在任何构建中均无推广外链。` : `推广外链仅在常规构建按规范披露展示，无推广构建自动剥离。`}`,
+  },
+];
+
+const schemas = [
+  breadcrumbSchema(crumbs),
+  articleSchema({
+    title: brand.h1,
+    description: brand.description,
+    path: brand.canonicalPath,
+    datePublished: allProfiles.updatedAt,
+    dateModified: allProfiles.updatedAt,
+  }),
+  faqSchema(faq),
+];
+
+const limitations = [
+  `${brand.name}（${brand.brandId}）数据来自项目方确认快照（${brand.confirmedOn}），非实时收银台价，亦不含独立测速结论。`,
+  ...(brand.hasConflict ? [`存在 P0 双值冲突冻结档：${brand.conflictIds.join('、')}，请勿按冲突高/低值盲目预算。`] : []),
+];
+const showMonthlyEqCol = !(brand.plans.length >= 2 && brand.plans.every((p) => p.monthlyEqText === brand.plans[0].monthlyEqText));
+---
+<BaseLayout
+  title={brand.title}
+  description={brand.description}
+  path={brand.canonicalPath}
+  ogImage="/images/og/brands.png"
+  schemas={schemas}
+>
+  <Breadcrumbs items={crumbs} />
+  <div class="container page-shell">
+    <header class="page-hero">
+      <div class="page-meta-row">
+        <span class="badge badge-info">{brand.brandId} · 品牌档案</span>
+        {brand.group === 'non_promotional' ? (
+          <StatusBadge variant="neutral" label="中立非推广 · 0 链接" />
+        ) : promoOn ? (
+          <StatusBadge variant="promo" label="商业推广 · 可能获得佣金" />
+        ) : (
+          <StatusBadge variant="neutral" label="无推广模式 · 已移除外链" />
+        )}
+        <StatusBadge variant="warn" label="未经独立测速" />
+        <span>快照：<span class="tabular">{brand.confirmedOn}</span></span>
+      </div>
+      <h1>{brand.h1}</h1>
+      <p style="font-size:1.03rem;color:var(--ink-body);max-width:48em;margin-bottom:0;">{brand.summary}</p>
+      <div class="short-answer-box">
+        <strong>先看结论：</strong>{shortAnswer}
+      </div>
+    </header>
+
+    <div class="content-grid">
+      <article class="article-prose">
+        <section id="disclosure">
+          <h2>{brand.name} 核验状态与推广披露</h2>
+          <div class={brand.group === 'promo_group' && promoOn ? 'callout callout-warn' : 'callout'}>
+            <div class="callout-title">
+              {brand.group === 'non_promotional'
+                ? `${brand.brandId} 中立非推广记录（永久 0 推广链接）`
+                : promoOn
+                ? `${brand.brandId} 商业推广 · 可能获得佣金`
+                : `${brand.brandId} 无推广独立验证构建`}
+            </div>
+            <p style="margin-bottom:8px;">
+              {brand.group === 'non_promotional'
+                ? brand.uniqueRelationText
+                : promoOn
+                ? `含推广链接，通过链接注册可能为本站带来佣金。推广关系不影响「${brand.name}」下列套餐字段、冲突冻结或未实测标注。`
+                : `当前构建已物理移除「${brand.name}」的全部推广链接，仅保留客观套餐快照字段。`}
+            </p>
+            <p style="margin:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              {promoUrl && (
+                <a href={promoUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-secondary">
+                  {brand.isHistoricalOnly ? `查看 ${brand.name} 历史入口 ↗` : `前往 ${brand.name} 注册页面（含推广链接） ↗`}
+                </a>
+              )}
+              <span style="font-size:0.84rem;color:var(--ink-muted);">
+                研究焦点：{brand.researchFocus} · 币种：{brand.currencyLabel}{brand.foundingYear ? ` · 记载年份：${brand.foundingYear}` : ''}
+              </span>
+            </p>
+          </div>
+          {brand.promoCode && (
+            <p><strong>数据库记录优惠码（{brand.brandId}）：</strong><code>{brand.promoCode}</code>（不预填减免额，具体折扣与排除档位请以实时结算页为准）。</p>
+          )}
+        </section>
+
+        <section id="plans">
+          <h2>{brand.name} 全部 {brand.planCount} 档套餐明细表</h2>
+          <div tabindex="0" role="region" aria-label={`${brand.name} 套餐明细表`} class="table-wrapper">
+            <table>
+              <caption>
+                {brand.brandId} {brand.name} 快照（共 {brand.planCount} 档 / {brand.offerCount} 分支，结算币种：{brand.currencyLabel}，日期：{brand.confirmedOn}{!showMonthlyEqCol && brand.plans[0] ? `；全档折算口径统一为：${brand.plans[0].monthlyEqText}` : ''}）
+              </caption>
+              <thead>
+                <tr>
+                  <th>编号 / 套餐名</th>
+                  <th>报价与付款期</th>
+                  {showMonthlyEqCol && <th>折算口径</th>}
+                  <th>流量与刷新</th>
+                  <th>状态提示</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brand.plans.map((p) => (
+                  <tr>
+                    <th><code>{p.planId}</code><br />{p.rawName}</th>
+                    <td>{p.rawPricePeriod}</td>
+                    {showMonthlyEqCol && <td>{p.monthlyEqText}</td>}
+                    <td>{p.rawTraffic}</td>
+                    <td>
+                      {p.hasConflict ? <span class="badge badge-conflict">{p.note}</span> : p.isHistorical ? <span class="badge badge-warn">{p.note}</span> : p.note}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="analysis">
+          <h2>{brand.name} 计费特征与购买前核对要点</h2>
+          <p>
+            <strong>{brand.name}（{brand.brandId}）</strong> 重点观察维度为「{brand.researchFocus}」：{brand.uniqueScopeNote}
+          </p>
+          <p>
+            {brand.summary} {brand.uniqueCheckAngle}
+            {brand.customCount > 0 ? ` 其中 ${brand.customCount} 档定制展示项已单独标注。` : ''}
+            {brand.historicalCount > 0 && !brand.isHistoricalOnly ? ` 另含 ${brand.historicalCount} 档历史存档。` : ''}
+          </p>
+          {brand.hasConflict && (
+            <p class="callout callout-warn" style="margin-top:12px;">
+              <strong>P0 双值冲突冻结提示：</strong>{brand.name} 共有 <strong>{brand.conflictCount}</strong> 档套餐（<code>{brand.conflictIds.join('、')}</code>）被检出宣传与详情参数不一致，已自动从起价摘要与低价比较中冻结，下单前请务必与商家核实最终结算条款。
+            </p>
+          )}
+        </section>
+
+        <FaqSection items={faq} />
+        <SourceBox evidenceIds={['EV-DB-SUMMARY', 'EV-METHOD-V1', 'EV-RES-COST']} updatedAt={allProfiles.updatedAt} limitations={limitations} />
+      </article>
+
+      <aside class="side-toc" aria-label="本页目录与延伸阅读" data-pagefind-ignore="all">
+        <div style="margin-bottom:18px;">
+          <h3>本页目录</h3>
+          <ul>
+            <li><a href="#disclosure">核验状态与推广披露</a></li>
+            <li><a href="#plans">{brand.planCount} 档套餐明细表</a></li>
+            <li><a href="#analysis">计费特征与核对要点</a></li>
+            <li><a href="#faq">常见问题</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>横向工具与总表</h3>
+          <ul>
+            <li><a href="/brands/">返回 79 家机场品牌总表 →</a></li>
+            <li><a href="/brands/guangsuyun/">查看光速云（JC-001）档案 →</a></li>
+            <li><a href="/tools/cost/">打开 VPN 费用试算器 →</a></li>
+            <li><a href="/pricing/">CNY / USD 报价中位数 →</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,33 @@
+# V4.3-Strict 升级前后有效汉字对照表（2026-12-30）
+
+| 路由 | 分组 | 底线 | 升级前 | 升级后 | 增量 | 状态 |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| `/airport/` | SA_HUB | 2200 | 467 | 2498 | +2031 | PASS |
+| `/billing/` | SA_HUB | 2200 | 344 | 2369 | +2025 | PASS |
+| `/brands/` | ENTITY | 0 | 243 | 929 | +686 | PASS |
+| `/brands/guangsuyun/` | ENTITY | 0 | 601 | 758 | +157 | PASS |
+| `/clients/` | SA_HUB | 2200 | 330 | 2522 | +2192 | PASS |
+| `/free-vs-paid/` | SA_HUB | 2200 | 375 | 2518 | +2143 | PASS |
+| `/guide/how-to-choose-vpn/` | PILLAR | 10000 | 12017 | 12017 | +0 | PASS |
+| `/help/connect/` | TOPIC | 900 | 434 | 1290 | +856 | PASS |
+| `/learn/audit/` | TOPIC | 900 | 457 | 1127 | +670 | PASS |
+| `/learn/privacy/` | TOPIC | 900 | 452 | 1224 | +772 | PASS |
+| `/learn/proxy/` | SA_HUB | 2200 | 400 | 2566 | +2166 | PASS |
+| `/learn/speed/` | TOPIC | 900 | 447 | 1183 | +736 | PASS |
+| `/learn/split/` | TOPIC | 900 | 394 | 1325 | +931 | PASS |
+| `/learn/vpn/` | SA_HUB | 2200 | 222 | 3043 | +2821 | PASS |
+| `/methodology/` | SA_HUB | 2200 | 299 | 2406 | +2107 | PASS |
+| `/pricing/` | SA_HUB | 2200 | 493 | 2386 | +1893 | PASS |
+| `/refund/` | TOPIC | 900 | 249 | 1377 | +1128 | PASS |
+| `/research/` | TOPIC | 900 | 409 | 1314 | +905 | PASS |
+| `/research/usage-cost/` | SA_HUB | 2200 | 617 | 2706 | +2089 | PASS |
+| `/use/devices/` | TOPIC | 900 | 472 | 1135 | +663 | PASS |
+| `/use/home/` | TOPIC | 900 | 422 | 1213 | +791 | PASS |
+| `/use/light/` | SA_HUB | 2200 | 325 | 2398 | +2073 | PASS |
+| `/use/meeting/` | TOPIC | 900 | 413 | 1202 | +789 | PASS |
+| `/use/mobile/` | TOPIC | 900 | 361 | 1345 | +984 | PASS |
+| `/use/public-wifi/` | TOPIC | 900 | 543 | 1209 | +666 | PASS |
+| `/use/travel/` | TOPIC | 900 | 378 | 1315 | +937 | PASS |
+| `/use/work/` | TOPIC | 900 | 529 | 1209 | +680 | PASS |
+| `/vpn-vs-airport/` | SA_HUB | 2200 | 488 | 2226 | +1738 | PASS |
+| `/vpn/` | SA_HUB | 2200 | 541 | 2248 | +1707 | PASS |

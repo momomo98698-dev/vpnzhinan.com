@@ -1,0 +1,20 @@
+{
+  "experiments": [
+    {
+      "expId": "EXP-001",
+      "siteId": "site-vpnzhinan-com",
+      "hypothesis": "将「需求判断 + 消费复算 + 明确不购买结果」置于 /tools/chooser/ 与 /research/usage-cost/ 可提高长尾选购词解答完整度",
+      "status": "planned_post_launch",
+      "startDate": null,
+      "endDate": null,
+      "metrics": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "avgPosition": null,
+        "conversion": null
+      },
+      "note": "未获 GSC/Bing 授权前所有现场指标保持 null。"
+    }
+  ]
+}

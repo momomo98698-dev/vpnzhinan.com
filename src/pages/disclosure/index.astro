@@ -1,0 +1,33 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+---
+<TopicLayout
+  title="商业推广披露政策｜VPN指南（vpnzhinan.com）"
+  h1="商业推广披露"
+  description="说明 VPN指南（vpnzhinan.com）如何标识推广链接、隔离商业位与客观评测，以及非推广品牌的永久保护政策。"
+  path="/disclosure/"
+  topicCode="DISCLOSURE"
+  groupLabel="站点治理"
+  shortAnswer={'本站通过明确标注的商业推广合作维持运营。所有推广链接均位于独立标识区域，附近标注“含推广链接，通过链接注册可能为本站带来佣金”，并统一使用 target="_blank" rel="nofollow sponsored noopener"。'}
+  badgeVariant="approved"
+  badgeLabel="透明披露 · 独立隔离"
+>
+  <section>
+    <h2>推广合作范围与标识方式</h2>
+    <ul>
+      <li>当前首页与品牌资料中的主推推广位为 <strong>光速云（JC-001）</strong>，属代理订阅服务（机场），非传统已验证商业 VPN 产品。</li>
+      <li>首页推广区明确标注：<code>商业推广 · 可能获得佣金</code>。</li>
+      <li>每一处有效推广注册链接旁均提示：<code>含推广链接，通过链接注册可能为本站带来佣金</code>。</li>
+      <li>所有外部推广链接均保留原始授权参数，不额外注入未经授权的追踪参数。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>推广与客观结论的硬性防火墙</h2>
+    <ul>
+      <li>关闭全部推广配置后，<code>/tools/chooser/</code> 的判断结果、<code>/tools/cost/</code> 的费用结果以及 <code>/research/usage-cost/</code> 的研究数据<strong>完全一致</strong>。</li>
+      <li>数据库内 <code>JC-035</code> 至 <code>JC-079</code> 共 45 家中立非推广品牌永久强制 <code>nonPromotional=true</code>，严禁自动补入任何推广链接或优惠码。</li>
+      <li>不会因为存在佣金关系而隐藏某品牌的未实测状态、优惠排除规则或已知资料冲突。</li>
+    </ul>
+  </section>
+</TopicLayout>

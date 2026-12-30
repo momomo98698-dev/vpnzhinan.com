@@ -1,0 +1,143 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import rich from '../../data/approved/client-entities-rich.json';
+
+export function getStaticPaths() {
+  return rich.clients.map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }));
+}
+
+const { client } = Astro.props;
+const platformLinks: Record<string, string> = {
+  Windows: '/clients/windows/',
+  macOS: '/clients/macos/',
+  Android: '/clients/android/',
+  iOS: '/clients/ios/',
+  Linux: '/clients/linux/',
+  OpenWrt: '/clients/openwrt/',
+};
+
+// Unique per-client FAQ derived strictly from this entity's real KB record (verbatim synced with FAQPage JSON-LD!)
+const faq = [
+  {
+    question: client.primaryQuestion,
+    answer: client.shortAnswer,
+  },
+  {
+    question: `遇到「${client.troubleScenario}」时，${client.name} 第一步该核对什么？`,
+    answer: `针对「${client.troubleScenario}」，优先聚焦「${client.relatedQuery}」逐项排查，并留存「${client.deliverable.replace(/。$/, '')}」作为对照凭证。${client.evidenceNote ? '取证来源参考：' + client.evidenceNote : ''}`,
+  },
+  {
+    question: `${client.name} 自带网络服务订阅或节点流量吗？`,
+    answer: `不包含。${client.name}（${client.clientId}）属于本地客户端工具实体，适用平台为 ${client.platforms.join(' / ')}；即使某商店版本需要付费购买软件授权，也与外部网络服务订阅完全分开。本站目前未对 ${client.name} 执行独立真机安装测速。`,
+  },
+];
+
+const officialRepos: Record<string, { label: string; url: string }> = {
+  'clash-verge-rev': { label: 'Clash Verge Rev 官方仓库', url: 'https://github.com/clash-verge-rev/clash-verge-rev' },
+  'v2rayn': { label: 'v2rayN 官方仓库', url: 'https://github.com/2dust/v2rayN' },
+  'flclash': { label: 'FlClash 官方仓库', url: 'https://github.com/chen08209/FlClash' },
+  'clash-nyanpasu': { label: 'Clash Nyanpasu 官方仓库', url: 'https://github.com/libnyanpasu/clash-nyanpasu' },
+  'hiddify': { label: 'Hiddify 官方仓库', url: 'https://github.com/hiddify/hiddify-app' },
+  'karing': { label: 'Karing 官方仓库', url: 'https://github.com/KaringX/karing' },
+  'clash-mi': { label: 'Clash Mi 官方仓库', url: 'https://github.com/KaringX/clashmi' },
+  'clash-party': { label: 'Clash Party 官方仓库', url: 'https://github.com/mihomo-party-org/clash-party' },
+  'v2rayng': { label: 'v2rayNG 官方仓库', url: 'https://github.com/2dust/v2rayNG' },
+  'clash-meta-for-android': { label: 'Clash Meta for Android 官方仓库', url: 'https://github.com/MetaCubeX/ClashMetaForAndroid' },
+  'sing-box-android': { label: 'sing-box 官方仓库', url: 'https://github.com/SagerNet/sing-box' },
+  'sing-box-ios': { label: 'sing-box 官方仓库', url: 'https://github.com/SagerNet/sing-box' },
+  'sing-box-macos': { label: 'sing-box 官方仓库', url: 'https://github.com/SagerNet/sing-box' },
+  'sing-box-desktop': { label: 'sing-box 官方仓库', url: 'https://github.com/SagerNet/sing-box' },
+  'v2raya': { label: 'v2rayA 官方仓库', url: 'https://github.com/v2rayA/v2rayA' },
+  'openclash': { label: 'OpenClash 官方仓库', url: 'https://github.com/vernesong/OpenClash' },
+  'passwall2': { label: 'PassWall2 官方仓库', url: 'https://github.com/Openwrt-Passwall/openwrt-passwall2' },
+  'nikki': { label: 'Nikki 官方仓库', url: 'https://github.com/nikkinikki-org/OpenWrt-nikki' },
+  'homeproxy': { label: 'HomeProxy 官方仓库', url: 'https://github.com/immortalwrt/homeproxy' },
+  'nekobox-android': { label: 'NekoBox for Android 官方仓库（请核对维护状态）', url: 'https://github.com/MatsuriDayo/NekoBoxForAndroid' },
+  'shadowrocket': { label: 'Shadowrocket App Store 官方页', url: 'https://apps.apple.com/us/app/shadowrocket/id932747118' },
+  'stash': { label: 'Stash 官方文档', url: 'https://stash.wiki/' },
+  'quantumult-x': { label: 'Quantumult X App Store 官方页', url: 'https://apps.apple.com/us/app/quantumult-x/id1443988620' },
+  'surge-ios': { label: 'Surge 5 App Store 官方页', url: 'https://apps.apple.com/us/app/surge-5/id1442620678' },
+  'streisand': { label: 'Streisand App Store 官方页', url: 'https://apps.apple.com/us/app/streisand/id6450534064' },
+  'potatso': { label: 'Potatso App Store 官方页', url: 'https://apps.apple.com/us/app/potatso/id1239860606' },
+  'oneclick': { label: 'OneClick App Store 官方页', url: 'https://apps.apple.com/us/app/oneclick-safe-easy-fast/id1545555197' },
+  'surge-mac': { label: 'Surge Mac 官方网站', url: 'https://nssurge.com/' },
+};
+const officialRepo = officialRepos[client.slug] || null;
+const entityEvidence = client.platforms.includes('OpenWrt')
+  ? ['EV-CLIENTS-V41', 'EV-OPENWRT']
+  : client.slug.startsWith('sing-box')
+    ? ['EV-CLIENTS-V41', 'EV-SINGBOX']
+    : client.platforms.includes('iOS')
+      ? ['EV-CLIENTS-V41', 'EV-REF-APPLE']
+      : ['EV-CLIENTS-V41', 'EV-MIHOMO-RULES'];
+
+const relatedLinks = [
+  { label: '返回全部 28 款客户端总览', href: '/clients/' },
+  ...client.platforms.slice(0, 2).map((pl: string) => ({
+    label: `${pl} 客户端平台专题`,
+    href: platformLinks[pl] || '/clients/',
+  })),
+  ...(client.peerName && client.peerPath !== '/clients/'
+    ? [{ label: `对比关联实体：${client.peerName}`, href: client.peerPath }]
+    : [{ label: '连接失败排障分支表', href: '/help/connect/' }]),
+];
+---
+<TopicLayout
+  title={client.title}
+  h1={client.h1}
+  description={client.description}
+  path={client.canonicalPath}
+  topicCode={client.clientId}
+  groupLabel={`客户端实体档案 · ${client.platforms.join(' / ')}`}
+  ogImage="/images/og/clients.png"
+  shortAnswer={client.shortAnswer}
+  updatedAt={rich.updatedAt}
+  badgeVariant="warn"
+  badgeLabel="参考档案 · 未实机测速"
+  evidenceIds={entityEvidence}
+  faq={faq}
+  toc={[
+    { id: 'facts', label: `${client.name} 核心核对字段表` },
+    { id: 'troubleshooting', label: '高频排查焦点与取证方式' },
+    { id: 'compare', label: '关联实体与下一步比较' },
+  ]}
+  relatedLinks={relatedLinks}
+>
+  <section id="facts">
+    <h2>{client.name}（{client.clientId}）实体核对字段表</h2>
+    <div tabindex="0" role="region" aria-label={`${client.name} 实体核对表`} class="table-wrapper">
+      <table>
+        <caption>整理自授权客户端参考知识库（不代表实时版本号或已实机测速）</caption>
+        <thead>
+          <tr><th>核对维度</th><th>本实体独有记录</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>实体编号与名称</th><td><code>{client.clientId}</code> · {client.name}（<code>{client.slug}</code>）</td></tr>
+          <tr><th>参考覆盖平台</th><td>{client.platforms.map((pl: string, idx: number) => <>{idx > 0 ? ' / ' : ''}<a href={platformLinks[pl] || '/clients/'}>{pl}</a></>)}</td></tr>
+          <tr><th>选型首要问法</th><td>{client.primaryQuestion}</td></tr>
+          <tr><th>核心检索焦点</th><td>{client.relatedQuery}</td></tr>
+          <tr><th>建议自备核对物</th><td>{client.deliverable}</td></tr>
+          <tr><th>关联技术实体链</th><td>{client.entityChain}</td></tr>
+          <tr><th>实机验证状态</th><td>参考整理，未实机安装测速（升级与下载请回官方发布渠道核验）</td></tr>
+          {officialRepo && (
+            <tr><th>一手官方出处</th><td><a href={officialRepo.url} target="_blank" rel="noopener noreferrer">{officialRepo.label} ↗</a>（HTTP 200 已核验）</td></tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="troubleshooting">
+    <h2>高频排查场景：{client.troubleScenario}</h2>
+    <p>{client.description}</p>
+    <p>围绕 <strong>{client.name}</strong> 的核查线索，建议先将「{client.relatedQuery}」作为第一优先级变量进行单独验证，对照 <strong>{client.deliverable}</strong> 逐步缩小问题范围；涉及下载或升级时，核验口径以 <strong>{client.evidenceNote || '项目官方发行说明与平台文档'}</strong> 为准。</p>
+  </section>
+
+  <section id="compare">
+    <h2>同任务比较与延伸阅读：{client.compareTarget}</h2>
+    <p>在考虑 <strong>{client.comparisonNote}</strong> 时，不要只看网上的主观推荐排名，而应先确认两者是否覆盖你的同一主力设备（{client.platforms.join('、')}）、是否兼容你已有服务提供的输入格式，以及是否涉及独立软件授权支出。{client.peerName && client.peerPath !== '/clients/' ? <>可继续对照查看 <a href={client.peerPath}>{client.peerName} 实体核对档案</a>。</> : <>可返回 <a href="/clients/">全部客户端总览</a> 横向比对。</>}</p>
+  </section>
+</TopicLayout>

@@ -1,0 +1,78 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import rich from '../../../data/approved/client-entities-rich.json';
+
+const list = rich.clients.filter((c) => c.platforms.includes('iOS'));
+const faq = [
+  { question: '在 App Store 花钱买了代理软件后，还需要再买节点订阅吗？', answer: '需要。苹果商店里的 Shadowrocket、Stash、Quantumult X、Surge 等付费应用只售卖本地客户端软件授权，完全不包含任何服务器节点或可用流量，网络服务订阅费必须分开预算。' },
+  { question: '当前登录的商店地区搜不到某个应用，是不是已经下架跑路了？', answer: '不一定。苹果应用商店按账号所属地区独立分发，某一地区未显示不能推断全球下架；切勿因此轻信网页弹窗里的未知企业签名直装包或陌生共享账号。' },
+  { question: 'iPhone 与 Mac 同名应用买一次就能跨端共用吗？', answer: '通常不能。即使两者支持云端同步同一份脱敏配置文件，移动商店与桌面许可证大多独立结算，预算中应逐项核实。' },
+];
+---
+<TopicLayout
+  title="iOS与iPadOS代理客户端选型指南｜商店收费拆分、地区差异与安全底线 — VPN指南"
+  h1="iOS / iPadOS 客户端选型：先拆开软件费与服务费"
+  description="面向 iPhone 与 iPad 用户拆解苹果生态客户端购买成本、一次买断与订阅差异、商店地区分发规则、同名山寨识别与单槽位限制。"
+  path="/clients/ios/"
+  topicCode="PLT-IOS"
+  groupLabel="客户端平台专题 · 高意图新增入口"
+  ogImage="/images/og/clients.png"
+  shortAnswer="苹果移动生态的核心原则只有一句：商店里的客户端售价只是软件工具费，不含任何流量或节点权益；且绝不要使用来源不明的企业签名直装包或公开共享商店账号。"
+  evidenceIds={['EV-CLIENTS-V41', 'EV-REF-APPLE']}
+  faq={faq}
+  toc={[
+    { id: 'billing', label: '商店软件费与服务订阅账单拆分' },
+    { id: 'entities', label: 'iOS / iPadOS 相关客户端实体档案' },
+    { id: 'fake', label: '识别同名李鬼应用与描述文件风险' },
+    { id: 'cancel', label: '取消自动续费与退款审核归属' },
+    { id: 'backup', label: '换机迁移与配置文件备份提醒' },
+  ]}
+  relatedLinks={[
+    { label: '返回全部客户端选型总览', href: '/clients/' },
+    { label: '退款与苹果商店取消', href: '/refund/' },
+    { label: 'macOS 客户端选型', href: '/clients/macos/' },
+    { label: '手机使用综合注意事项', href: '/use/mobile/' },
+  ]}
+>
+  <section id="billing">
+    <h2>第一步：算清苹果生态独有的“双重账单结构”</h2>
+    <p>很多第一次在手机上配置代理工具的读者，看到商店里标着几美元的一次买断价或者年度功能订阅，付完款点开首页却一脸茫然——里面空空如也、没有任何地区可选。提前把两笔费用拆分看清，就能避免误判或超支。</p>
+    <div tabindex="0" role="region" aria-label="iOS 软件费与服务费拆分表" class="table-wrapper">
+      <table>
+        <caption>软件授权与网络服务各自独立计收</caption>
+        <thead><tr><th>费用项</th><th>收款主体</th><th>常见计费形态</th><th>退款处理归属</th></tr></thead>
+        <tbody>
+          <tr><th>第三方规则客户端</th><td>App Store 对应开发者</td><td>一次买断或独立应用内订阅</td><td>统一由 Apple 官方审核</td></tr>
+          <tr><th>网络服务订阅（机场等）</th><td>外部服务商</td><td>月付/年付或一次性总量包</td><td>依服务商条款（常不退）</td></tr>
+          <tr><th>传统商业 VPN（官方 App）</th><td>对应商业 VPN 品牌</td><td>应用内购或官网账号统一授权</td><td>内购走商店，直购走商家</td></tr>
+          <tr><th>桌面同名版扩展</th><td>对应桌面开发者</td><td>多为独立桌面许可证</td><td>与移动端授权通常分开</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="entities">
+    <h2>支持 iOS / iPadOS 的代表客户端实体档案（共 {list.length} 款）</h2>
+    <p>以下条目均整理自授权参考知识库，未经逐一真机测速；点击软件名查看该客户端的独立选型核对与排障说明。</p>
+    <ul>
+      {list.map((c) => (
+        <li><a href={c.canonicalPath}><strong>{c.name}</strong></a>（<code>{c.clientId}</code>）— {c.primaryQuestion}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="fake">
+    <h2>商店里名字相似的工具太多，严守三条安全红线</h2>
+    <p>由于苹果生态热度极高，搜索简称时经常一次性跳出一排图标雷同、文案近似的克隆工具。核验时必须同时对准三项信息：完整开发者署名、官方项目文档给出的直达编号以及历史更新日期，绝不能光凭图标颜色或中文外号盲目付费。更重要的是，若你所在地区商店搜索不到某款软件，切勿图省事在网上登录他人公开的陌生共享账户——这不仅可能触发设备锁定风险，还会把个人云同步隐私暴露于极大不确定中；也绝不安装来历不明的网页企业描述文件。</p>
+  </section>
+
+  <section id="cancel">
+    <h2>关于内购自动续费与移动端排障的提醒</h2>
+    <p>只要是通过苹果商店发起的应用订阅或试用期转正，卸载桌面图标都不会终止后续扣款；必须在系统设置里的账户订阅管理页手动取消，并在到期前保存确认截图。日常排障方面，同样牢记系统默认单隧道槽位限制——打开广告过滤工具或另一款加密软件会立刻顶掉当前连接，建议通过同一支持规则的客户端统一管理。详细渠道规则见 <a href="/refund/">退款与取消续费指南</a>。</p>
+  </section>
+
+  <section id="backup">
+    <h2>换新手机前别漏掉这两份独立备份</h2>
+    <p>很多读者换了新手机、整机恢复数据后，却发现原来的节点列表空了或者自写规则丢了一半。最稳妥的习惯是在迁移前把“原始订阅来源标识”与“自己改动过的本地覆写规则”分成两份保存，并核对当前所用苹果系统大版本是否与旧应用兼容。涉及敏感订阅链接时，尽量不要明文存进多人共享备忘录或公开云盘链接，以免无意间把个人流量凭据暴露给陌生人；也切忌在商店里为了省小钱去购买名称可疑的套壳高仿应用。</p>
+  </section>
+</TopicLayout>

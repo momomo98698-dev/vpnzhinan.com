@@ -1,0 +1,10 @@
+{
+  "status": "NOT_RUN",
+  "checkedAt": "2026-12-30",
+  "reason": "未提供获授权的其他 8 个站点正文导出目录（使用 --compare-dir=<dir> 触发实算），禁止假定跨站查重已通过。",
+  "thresholdsPlanned": {
+    "shingleNgramJaccardMax": 0.25,
+    "tfidfCosineMax": 0.35
+  },
+  "registryCount": 9
+}

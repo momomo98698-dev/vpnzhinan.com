@@ -1,0 +1,31 @@
+{
+  "executedAt": "2026-12-30",
+  "executionMode": "manual_local_run",
+  "scheduleStatus": "DISABLED_NOT_AUTHORIZED",
+  "externalNetworkCalls": 0,
+  "gscDataStatus": "NOT_CONNECTED_TEMPLATE_ONLY",
+  "bingDataStatus": "NOT_CONNECTED_TEMPLATE_ONLY",
+  "impressions": null,
+  "clicks": null,
+  "ctr": null,
+  "averagePosition": null,
+  "steps": [
+    {
+      "step": "validate_brand_db",
+      "status": "PASS"
+    },
+    {
+      "step": "recalculate_research",
+      "status": "PASS"
+    },
+    {
+      "step": "serp_diff",
+      "status": "PASS"
+    },
+    {
+      "step": "keywords_cluster",
+      "status": "PASS"
+    }
+  ],
+  "overallStatus": "PASS"
+}

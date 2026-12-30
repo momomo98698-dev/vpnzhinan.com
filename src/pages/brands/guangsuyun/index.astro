@@ -1,0 +1,134 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import StatusBadge from '../../../components/brand/StatusBadge.astro';
+import jc001 from '../../../data/approved/guangsuyun-public.json';
+import { isPromoEnabled } from '../../../lib/config/promo';
+
+const promoOn = isPromoEnabled();
+const faq = [
+  { question: '光速云属于传统商业 VPN 还是代理订阅（机场）？', answer: '光速云（JC-001）属于代理订阅服务（机场），而非经过公开第三方无日志审计的传统商业 VPN 产品。本档案如实保留其服务属性边界，不将两者混为一谈。' },
+  { question: '光速云的优惠码 AMM 可以用在轻量B版和永久C套餐上吗？', answer: '不可以。根据项目方确认库快照（2026-12-27），JC-001-P01（致敬斯诺克147永久C套餐）与 JC-001-P02（轻量B版）明确不参加优惠打折，本站也不预填具体折扣金额。' },
+  { question: '本页有没有实测过光速云的晚高峰速度与退款体验？', answer: '没有。目前所有套餐、地区清单与标称 2.5 Gbps 峰值均来自项目方资料快照，本站尚未执行独立测速、未实核实时收银台及退款案例。' },
+];
+---
+<TopicLayout
+  title="光速云品牌档案｜套餐价格、流量规则、限制与未知项 — VPN指南"
+  h1="光速云（JC-001）品牌档案"
+  description="光速云属于代理订阅服务（机场），而非已验证的传统商业 VPN。本页逐项列出项目方确认的 7 条套餐、AMM 优惠码限制、未实测边界与纠错入口。"
+  path="/brands/guangsuyun/"
+  topicCode="JC-001"
+  groupLabel="品牌档案 · 商业推广位"
+  ogImage="/images/og/brands.png"
+  shortAnswer="光速云的年付轻量B版（99元/年）每月刷新 69GB，折合 8.25 元/月但不可单月付；永久C套餐（147元/次）扣减同一份 247GB 总量。两档特殊套餐均明确不参加优惠打折。全部线路、速率及解锁表述均来自商家资料，本站尚未独立实测。"
+  updatedAt="2026-12-30"
+  badgeVariant="warn"
+  badgeLabel="未实测 · 项目方资料快照"
+  evidenceIds={['EV-DB-JC-001', 'EV-RES-COST', 'EV-METHOD-V1']}
+  faq={faq}
+  limitations={[
+    '本页为项目方确认资料快照（2026-12-27），未经独立测速、未实核实时收银台及退款案例。',
+    '切勿将机场代理订阅直接视为已经验证的传统商业 VPN 产品。',
+  ]}
+  toc={[
+    { id: 'disclosure', label: '商业披露与属性声明' },
+    { id: 'plans', label: '7 条套餐记录核对表' },
+    { id: 'promo-rules', label: '优惠码 AMM 与排除规则' },
+    { id: 'conditions', label: '地区、客户端与设备线索' },
+    { id: 'unknowns', label: '未知与待核验项目清单' },
+  ]}
+  relatedLinks={[
+    { label: '在费用试算器中复算', href: '/tools/cost/' },
+    { label: '查看频率与成本研究', href: '/research/usage-cost/' },
+    { label: 'VPN 与机场区别', href: '/vpn-vs-airport/' },
+    { label: '商业推广披露政策', href: '/disclosure/' },
+  ]}
+>
+  <section id="disclosure">
+    <div class="callout callout-warn">
+      <div class="callout-title">{promoOn ? '商业推广 · 可能获得佣金' : '无推广模式 · 客观档案快照'}</div>
+      <p style="margin-bottom:10px;">{promoOn ? jc001.disclosure : '当前为 PROMO_ENABLED=false 无推广构建，已省略全部推广外链；下列套餐记录、排除规则与未知项保持不变。'}</p>
+      <p style="margin:0;">
+        {promoOn && jc001.promoUrl && (
+          <a
+            href={jc001.promoUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            class="btn btn-secondary"
+          >
+            前往光速云商家页面（含推广链接） ↗
+          </a>
+        )}
+        <span style={promoOn ? 'display:inline-block;margin-left:10px;font-size:0.84rem;color:var(--ink-muted);' : 'display:inline-block;font-size:0.84rem;color:var(--ink-muted);'}>
+          资料日期：{jc001.dataSnapshotDate} · 开业年份：{jc001.foundingYearRecorded}
+        </span>
+      </p>
+    </div>
+    <p>
+      <strong>服务类型边界：</strong>{jc001.serviceType}。<br />
+      <strong>独立评测状态：</strong><StatusBadge variant="warn" label="尚未独立实测" />（无延迟、丢包、吞吐量或解锁测试数据）。
+    </p>
+  </section>
+
+  <section id="plans">
+    <h2>7 条套餐记录核对表（原顺序展示，无自动排序）</h2>
+    <div tabindex="0" role="region" aria-label="光速云套餐核对表" class="table-wrapper">
+      <table>
+        <caption>JC-001 光速云套餐快照（货币：CNY · 价格与优惠以实时结算页为准）</caption>
+        <thead>
+          <tr>
+            <th>编号 / 套餐名</th>
+            <th>原价与付款期</th>
+            <th>折算月均</th>
+            <th>流量与刷新</th>
+            <th>优惠资格</th>
+            <th>关键边界与适用提醒</th>
+          </tr>
+        </thead>
+        <tbody>
+          {jc001.plans.map((p) => (
+            <tr>
+              <th>
+                <code>{p.planId}</code><br />
+                {p.rawName}
+              </th>
+              <td>{p.rawPricePeriod}{p.isCustom ? <><br /><StatusBadge variant="info" label="定制展示价" /></> : ''}</td>
+              <td>{p.planType === 'onetime' ? '—（按次总量）' : p.monthlyEquivalent !== null ? `${p.monthlyEquivalent.toFixed(2)} 元/月${p.monthlyPayableEligible ? '' : '（仅折算）'}` : '待核验'}</td>
+              <td>{p.rawTraffic}</td>
+              <td>{p.discountEligible ? '以结算页为准' : <StatusBadge variant="conflict" label="不参加优惠" />}</td>
+              <td>{p.billingNote} {p.promoNote}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.88rem;color:var(--ink-muted);">
+      注：尾行 <code>JC-001-P07</code> 为定制展示价（680 元/月），与前 6 款个人套餐分开理解，不混入普通月付比较。
+    </p>
+  </section>
+
+  <section id="promo-rules">
+    <h2>优惠码 AMM 与排除规则</h2>
+    <ul>
+      <li><strong>记录优惠码：</strong><code>{jc001.promoCode}</code>（本站<strong>不预填折扣金额</strong>，具体减免以商家结算页为准）。</li>
+      <li><strong>明确排除：</strong><code>JC-001-P01</code>（致敬斯诺克147永久C套餐）与 <code>JC-001-P02</code>（轻量B版）明确不支持优惠打折。</li>
+      <li><strong>支付方式记录：</strong>{jc001.paymentMethodsRecorded}；页面提示超过 500 元的一次性付款失败需联系人工客服。</li>
+    </ul>
+  </section>
+
+  <section id="conditions">
+    <h2>地区、客户端与设备线索（商家描述，未经实测）</h2>
+    <ul>
+      <li><strong>常规地区清单：</strong>{jc001.regionsSummary.regular}</li>
+      <li><strong>轻量B版地区清单：</strong>{jc001.regionsSummary.lightB}</li>
+      <li><strong>客户端下载入口：</strong>{jc001.clientsNote}</li>
+      <li><strong>关于峰值标称：</strong>页面标注单节点峰值 2.5 Gbps，但标称峰值不能推算个人真实下载速度或晚高峰体验。</li>
+    </ul>
+  </section>
+
+  <section id="unknowns">
+    <h2>未知与待核验项目清单</h2>
+    <ul>
+      {jc001.unknownItems.map((u) => <li>{u}</li>)}
+    </ul>
+  </section>
+</TopicLayout>

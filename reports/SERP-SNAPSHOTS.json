@@ -1,0 +1,141 @@
+{
+  "snapshots": [
+    {
+      "snapshotId": "SNAP-202612-BING-CN-DT-01",
+      "query": "VPN推荐",
+      "engine": "Bing",
+      "requestedMarket": "zh-CN",
+      "observedMarket": null,
+      "language": "zh-Hans",
+      "device": "desktop",
+      "source": "direct_public_check_prior_session",
+      "time": "2026-12-27T00:00:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "targetDepth": 10,
+      "actualDepth": 0,
+      "completeness": "BLOCKED",
+      "failureReason": "直接分市场访问未取得可核实的正常结果顺序",
+      "evidencePath": null
+    },
+    {
+      "snapshotId": "SNAP-202612-GOOG-HK-DT-01",
+      "query": "VPN推薦",
+      "engine": "Google",
+      "requestedMarket": "zh-HK",
+      "observedMarket": null,
+      "language": "zh-Hant",
+      "device": "desktop",
+      "source": "direct_public_check_prior_session",
+      "time": "2026-12-27T00:00:00+08:00",
+      "timezone": "Asia/Hong_Kong",
+      "targetDepth": 10,
+      "actualDepth": 0,
+      "completeness": "BLOCKED",
+      "failureReason": "直接分市场访问未取得可核实的正常结果顺序",
+      "evidencePath": null
+    },
+    {
+      "snapshotId": "SNAP-202612-GOOG-SG-DT-01",
+      "query": "VPN推荐",
+      "engine": "Google",
+      "requestedMarket": "en-SG/zh-SG",
+      "observedMarket": null,
+      "language": "zh-Hans",
+      "device": "desktop",
+      "source": "direct_public_check_prior_session",
+      "time": "2026-12-27T00:00:00+08:00",
+      "timezone": "Asia/Singapore",
+      "targetDepth": 10,
+      "actualDepth": 0,
+      "completeness": "BLOCKED",
+      "failureReason": "直接分市场访问未取得可核实的正常结果顺序",
+      "evidencePath": null
+    },
+    {
+      "snapshotId": "SNAP-202612-GOOG-TW-DT-01",
+      "query": "VPN推薦 怎麼選",
+      "engine": "Google",
+      "requestedMarket": "zh-TW",
+      "observedMarket": null,
+      "language": "zh-Hant",
+      "device": "desktop",
+      "source": "direct_public_check_prior_session",
+      "time": "2026-12-27T00:00:00+08:00",
+      "timezone": "Asia/Taipei",
+      "targetDepth": 10,
+      "actualDepth": 0,
+      "completeness": "BLOCKED",
+      "failureReason": "直接分市场访问未取得可核实的正常结果顺序",
+      "evidencePath": null
+    },
+    {
+      "snapshotId": "SNAP-202612-MOB-PENDING",
+      "query": "VPN推荐",
+      "engine": "Bing/Google",
+      "requestedMarket": "multi",
+      "observedMarket": null,
+      "language": "zh-Hans/zh-Hant",
+      "device": "mobile",
+      "source": "none",
+      "time": null,
+      "timezone": null,
+      "targetDepth": 10,
+      "actualDepth": 0,
+      "completeness": "NOT_RUN",
+      "failureReason": "移动端分市场采样尚未授权执行",
+      "evidencePath": null
+    }
+  ],
+  "topicDirectionCoverage": [
+    {
+      "direction": "机场推荐 / 梯子 / 机场评测 / 导航",
+      "status": "CLUES_ONLY",
+      "note": "已整理候选意图与私有库，缺分市场 Top10"
+    },
+    {
+      "direction": "VPN软件 / 免费付费VPN",
+      "status": "SAMPLED_PUBLIC_ONLY",
+      "note": "已阅 EFF/Proton 等公开页，缺分市场快照"
+    },
+    {
+      "direction": "代理IP / HTTP / SOCKS / 住宅IP / 数据中心IP",
+      "status": "PENDING_EVIDENCE",
+      "note": "概念区分纳入 C02，细分市场词待补证"
+    },
+    {
+      "direction": "网络加速器 / 游戏加速器 / 企业SD-WAN",
+      "status": "CLUES_ONLY",
+      "note": "纳入类型向导分支，不虚构评测"
+    },
+    {
+      "direction": "专线 / 中转 / IEPL / IPLC / BGP / 地区节点",
+      "status": "CLUES_ONLY",
+      "note": "引用库内商家标注，严禁冒充物理路径核验"
+    },
+    {
+      "direction": "Clash / Mihomo / sing-box / V2Ray",
+      "status": "SAMPLED_PUBLIC_ONLY",
+      "note": "已有客户端 V4.1 底稿，仅公开官方可溯源方法"
+    },
+    {
+      "direction": "Windows / macOS / Android / iOS / Linux / OpenWrt",
+      "status": "SAMPLED_PUBLIC_ONLY",
+      "note": "列入 /clients/ 六平台选型框架"
+    },
+    {
+      "direction": "测速 / 故障诊断 / DNS / TUN",
+      "status": "PENDING_EVIDENCE",
+      "note": "实测数据 BLOCKED（无授权环境），方法论已编写"
+    },
+    {
+      "direction": "AI应用 / 流媒体 / 远程办公 / 隐私 / 套餐 / 售后",
+      "status": "SAMPLED_PUBLIC_ONLY",
+      "note": "远程办公、隐私审计、套餐成本与退款已落专题"
+    },
+    {
+      "direction": "同名航空“机场”结果歧义过滤",
+      "status": "SUPPORTED_BY_RULES",
+      "note": "已在 serp:diff 中启用歧义标记与行业过滤"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { buildCanonical, isIndexableBuild, websiteSchema, organizationSchema } from '../lib/seo/schema';
+import { SITE_META } from '../lib/evidence/status';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+  pagefindIgnore?: boolean;
+  bodyClass?: string;
+  ogImage?: string;
+  noCanonical?: boolean;
+}
+
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  noindex = false,
+  schemas = [],
+  pagefindIgnore = false,
+  bodyClass = '',
+  ogImage = '/images/og/home.png',
+  noCanonical = false,
+} = Astro.props;
+
+const canonical = buildCanonical(path);
+const allowIndex = isIndexableBuild() && !noindex;
+const robotsContent = allowIndex ? 'index, follow' : 'noindex, nofollow';
+const allSchemas = [websiteSchema(), organizationSchema(), ...schemas];
+const ogImageAbs = ogImage.startsWith('http') ? ogImage : `${SITE_META.origin}${ogImage}`;
+const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env || {};
+const verifyGoogle = (env.SITE_VERIFY_GOOGLE || '').trim();
+const verifyBing = (env.SITE_VERIFY_BING || '').trim();
+const verifyBaidu = (env.SITE_VERIFY_BAIDU || '').trim();
+const verifyShenma = (env.SITE_VERIFY_SHENMA || '').trim();
+---
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    {!noCanonical && <link rel="canonical" href={canonical} />}
+    {verifyGoogle && <meta name="google-site-verification" content={verifyGoogle} />}
+    {verifyBing && <meta name="msvalidate.01" content={verifyBing} />}
+    {verifyBaidu && <meta name="baidu-site-verification" content={verifyBaidu} />}
+    {verifyShenma && <meta name="shenma-site-verification" content={verifyShenma} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="VPN指南（vpnzhinan.com）更新订阅" href="/rss.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${SITE_META.brandZh}（${SITE_META.brandEn}）`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageAbs} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageAbs} />
+    <meta name="theme-color" content="#14532D" />
+    <slot name="head" />
+    {allSchemas.map((s) => (
+      <script type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))}
+  </head>
+  <body class={bodyClass}>
+    <a href="#main-content" class="skip-link">跳转到主要内容</a>
+    <Header />
+    <main id="main-content" data-pagefind-body={pagefindIgnore ? undefined : ''}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,78 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import rich from '../../../data/approved/client-entities-rich.json';
+
+const list = rich.clients.filter((c) => c.platforms.includes('Linux'));
+const faq = [
+  { question: 'Linux 发行版应该选 DEB、RPM 还是 AppImage？', answer: 'Ubuntu/Debian 系列优先匹配 DEB 包以方便依赖管理；Fedora/RHEL/openSUSE 系列选 RPM；需要跨发行版便携测试时选 AppImage（记得核对 glibc 最低版本与执行权限）。' },
+  { question: '为什么管理网页能打开，但系统流量根本没被转发？', answer: '图形控制页或 Web 管理端仅代表前端界面进程存活，须另外核查底层守护服务状态、本地监听端口权限以及桌面环境是否真正读取了系统代理或虚拟网卡配置。' },
+  { question: '桌面终端命令行不走系统代理怎么办？', answer: '大多数 Linux 终端工具不会自动继承桌面图形界面的系统代理开关，需要按需设置当前会话环境变量（HTTP_PROXY/HTTPS_PROXY）或开启支持全协议接管的 TUN 模式。' },
+];
+---
+<TopicLayout
+  title="Linux代理客户端选型｜包格式与守护进程 — VPN指南"
+  h1="Linux 客户端选型：发行格式、依赖库与后台服务核对"
+  description="面向 Ubuntu、Debian、Fedora 等 Linux 桌面与无头服务器用户整理安装包格式辨识、后台守护权限、终端代理变量与内核包区分方法。"
+  path="/clients/linux/"
+  topicCode="PLT-LIN"
+  groupLabel="客户端平台专题 · 高意图新增入口"
+  ogImage="/images/og/clients.png"
+  shortAnswer="Linux 侧切忌把“源码包”“命令行核心包”和“桌面图形安装包”混为一谈；先确认发行版包格式与系统库依赖，遇到网页后台可开但无流量时优先检查底层守护服务与终端环境变量。"
+  evidenceIds={['EV-CLIENTS-V41']}
+  faq={faq}
+  toc={[
+    { id: 'pkg', label: '发行包格式与依赖核对表' },
+    { id: 'entities', label: 'Linux 相关客户端实体档案' },
+    { id: 'daemon', label: '图形界面与后台守护服务别混为一谈' },
+    { id: 'cli', label: '桌面浏览器通畅但终端不走的快速理解' },
+    { id: 'systemd', label: '升级内核包时的回退与日志定位习惯' },
+  ]}
+  relatedLinks={[
+    { label: '返回全部客户端选型总览', href: '/clients/' },
+    { label: 'Windows 客户端选型', href: '/clients/windows/' },
+    { label: 'OpenWrt 软路由选型', href: '/clients/openwrt/' },
+    { label: '分流规则与 TUN 模式', href: '/learn/split/' },
+  ]}
+>
+  <section id="pkg">
+    <h2>第一步：先核对发行版家族与包格式后缀</h2>
+    <p>开源社区面向桌面 Linux 往往同时放出十几种压缩资产，里面混杂着纯源代码、仅含内核的可执行文件以及不同桌面系的打包格式。选错不但装不上，还可能破坏原有的系统依赖树。</p>
+    <div tabindex="0" role="region" aria-label="Linux 安装包格式核对表" class="table-wrapper">
+      <table>
+        <caption>发行版、包格式与常见坑点对照</caption>
+        <thead><tr><th>包格式</th><th>常见适配系统</th><th>优势</th><th>常见核对项</th></tr></thead>
+        <tbody>
+          <tr><th>DEB</th><td>Debian / Ubuntu / Linux Mint</td><td>依赖解析清晰、易于卸载回退</td><td>核对 amd64 与 arm64 及发行代号</td></tr>
+          <tr><th>RPM</th><td>Fedora / CentOS / openSUSE</td><td>融入系统包数据库与升级链</td><td>留意防火墙及 SELinux 上下文权限</td></tr>
+          <tr><th>AppImage</th><td>跨主流桌面发行版免安装</td><td>便携隔离、不污染全局库</td><td>需赋予可执行权限并查 glibc 版本</td></tr>
+          <tr><th>CLI 核心压缩包</th><td>无桌面服务器 / 高级脚本用户</td><td>体积极小、适合 systemd 托管</td><td>不含图形界面，须自行编写配置文件</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="entities">
+    <h2>支持 Linux 的代表客户端实体档案（共 {list.length} 款）</h2>
+    <p>下列条目均来自授权编辑资料库，未在真机批量实测；点击任意名称查看该客户端的专属核对与排障说明。</p>
+    <ul>
+      {list.map((c) => (
+        <li><a href={c.canonicalPath}><strong>{c.name}</strong></a>（<code>{c.clientId}</code>）— {c.primaryQuestion}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="daemon">
+    <h2>分开检查三层状态：管理界面、后台守护进程与路由表</h2>
+    <p>在 Linux 生态里，不少工具采用了“网页控制面板加底层后台守护服务”的分离架构。当你发现浏览器打开本地管理页面很顺畅，却死活连不上外部站点时，别急着怀疑订阅到期：先核查底层守护进程是否真的处于活跃状态、监听端口有没有冲突，再看本地错误日志里有没有权限不足或内核文件缺失报错。特别是开启底层虚拟网卡接管时，普通非特权用户通常缺少对应网络管理能力位，未正确配置服务授权会直接导致流量原地打转。</p>
+  </section>
+
+  <section id="cli">
+    <h2>终端工具与桌面环境的代理差异提示</h2>
+    <p>刚从其他桌面系统迁移过来的用户常感到奇怪：为什么浏览器已经顺利打开了技术文档，终端里的包管理器或代码拉取命令却还是超时？答案很朴素——大多数命令行工具不会自动读取桌面环境里的代理按钮，只认当前终端会话里显式声明的代理变量或者底层全局路由接管。按需临时在单个终端里导出轻量变量，往往比一刀切强开全机虚拟网卡更安全、也更容易在出错时瞬间撤回。</p>
+  </section>
+
+  <section id="systemd">
+    <h2>升级发行版或内核组件时的回退与日志定位习惯</h2>
+    <p>无论是桌面笔记本还是常驻后台的无头服务器，升级前最值得养成的一个小习惯，就是先把当前可用的配置文件副本与旧版可执行核心分别留在带版本号的备份目录里。一旦更新后出现启动异常，不要在黑盒状态里盲目猜错，直接用系统服务日志命令查看最近二十行启动报错——通常缺失动态库、监听地址已被占用、配置字段废弃或者权限位被覆盖都会白纸黑字写在第一屏。把修改范围控制到单次单一变量、报错立即切回旧版核对差异，才是长期维护桌面与服务器环境的稳妥节奏。</p>
+  </section>
+</TopicLayout>

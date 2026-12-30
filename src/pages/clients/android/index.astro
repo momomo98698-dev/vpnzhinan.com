@@ -1,0 +1,78 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import rich from '../../../data/approved/client-entities-rich.json';
+
+const list = rich.clients.filter((c) => c.platforms.includes('Android'));
+const faq = [
+  { question: 'Android 安装 APK 时分不清 universal、arm64-v8a 和 armeabi-v7a 怎么选？', answer: '近几年的主流安卓手机和平板几乎全是 arm64-v8a；若无法确定处理器位数或给老设备安装，universal 通用包兼容最稳但体积稍大。不要从来源不明的搬运站下载同名改包。' },
+  { question: '覆盖安装新版提示“签名不一致，无法安装”怎么办？', answer: '立刻停止并核验新旧安装包的官方发布来源！签名不一致通常意味着两个安装包来自不同开发者（或一个是被篡改的第三方包），绝不要为了图省事直接卸载旧版换装来历不明的新文件。' },
+  { question: '锁屏几分钟就收不到消息，是不是套餐掉线了？', answer: '大多数情况是安卓手机厂商的省电杀后台机制回收了客户端进程。先将该应用设为“不受电池优化限制”、开启自启动并在多任务栏锁定卡片即可明显改善。' },
+];
+---
+<TopicLayout
+  title="Android代理与VPN客户端选型指南｜APK架构、签名与后台保活 — VPN指南"
+  h1="Android 客户端选型：ABI 架构、签名校验与省电保活"
+  description="面向安卓手机与平板用户拆解 APK 通用包与分架构包差异、签名不一致警报、系统 VPN 单槽位冲突及锁屏杀后台排查，直达全部安卓客户端档案。"
+  path="/clients/android/"
+  topicCode="PLT-AND"
+  groupLabel="客户端平台专题 · 高意图新增入口"
+  ogImage="/images/og/clients.png"
+  shortAnswer="安卓侧安装前严守三步：核对官方仓库或 Play 商店来源、确认包名与发布者签名一致、按设备选择 arm64-v8a 或 universal 包。日常断流优先排查省电杀后台与其他 VPN 应用抢占槽位。"
+  evidenceIds={['EV-CLIENTS-V41']}
+  faq={faq}
+  toc={[
+    { id: 'apk', label: 'APK 架构、包名与签名核对表' },
+    { id: 'entities', label: 'Android 相关客户端实体档案' },
+    { id: 'bg', label: '为什么各家安卓手机表现差那么大' },
+    { id: 'slot', label: '单槽位限制与常见替代坑' },
+    { id: 'per-app', label: '分应用代理：避免银行与办公软件被误伤' },
+  ]}
+  relatedLinks={[
+    { label: '返回全部客户端选型总览', href: '/clients/' },
+    { label: '手机使用综合注意事项', href: '/use/mobile/' },
+    { label: 'iOS 客户端选型', href: '/clients/ios/' },
+    { label: '连接失败排查', href: '/help/connect/' },
+  ]}
+>
+  <section id="apk">
+    <h2>安装 APK 前先认清四个关键字段</h2>
+    <p>与苹果商店相对封闭的分发环境不同，安卓用户经常需要直接从开源代码仓库或应用商店之间二选一。同一款软件的发版页上往往摆着三四个结尾相似的包，弄清处理器指令集与开发者签名能帮你避开大半安装失败和李鬼木马风险。</p>
+    <div tabindex="0" role="region" aria-label="Android APK 核对表" class="table-wrapper">
+      <table>
+        <caption>发行包常见标识对照（以对应项目官方发布页为准）</caption>
+        <thead><tr><th>字段</th><th>含义与适用机型</th><th>安全核查要点</th><th>常见误踩</th></tr></thead>
+        <tbody>
+          <tr><th>arm64-v8a</th><td>绝大多数近五年 64 位安卓手机与平板</td><td>体积适中、运行效率最佳</td><td>极老 32 位安卓电视盒无法安装</td></tr>
+          <tr><th>armeabi-v7a</th><td>早期 32 位老旧安卓终端或部分低配盒子</td><td>仅在老机型无法用 64 位包时考虑</td><td>不要装错导致性能下降</td></tr>
+          <tr><th>universal</th><td>合并多种指令集的通用兼容包</td><td>不确定处理器时最省心</td><td>安装包体积明显偏大</td></tr>
+          <tr><th>发布者签名</th><td>验证升级包是否出自同一原作者</td><td>覆盖安装报错时必须停手核验</td><td>轻信不明网盘“去广告修改版”</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="entities">
+    <h2>支持 Android 的代表客户端实体档案（共 {list.length} 款）</h2>
+    <p>以下条目均整理自授权参考知识库，未经逐一实机安装测速；点击任意名称查看该软件专属核对要点与排查提示。</p>
+    <ul>
+      {list.map((c) => (
+        <li><a href={c.canonicalPath}><strong>{c.name}</strong></a>（<code>{c.clientId}</code>）— {c.primaryQuestion}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="bg">
+    <h2>锁屏就断流？问题多半出在厂商激进省电策略</h2>
+    <p>安卓手机在品牌定制层面差异极大：同样一份订阅配置和同一版客户端，在原生或轻定制机型上全天候稳稳在线，到了某些对后台驻留管制极严的定制系统里，只要锁屏五到十分钟就可能被彻底冻结断流。因此排查安卓端断线时，请先别急着骂服务商线路烂，而应该按顺序检查电池优化白名单、后台联网许可、应用锁以及是否误开了“极速省电模式”。同时注意不要在后台叠开两款清理加速管家类应用，它们往往会在熄屏后定时杀掉所有非白名单网络服务。</p>
+  </section>
+
+  <section id="slot">
+    <h2>一个安卓系统槽位只能跑一条通道，警惕旧版弃用包</h2>
+    <p>安卓底层默认只允许同时激活一个系统级网络隧道接口。如果你在手机上额外装了基于本地拦截机制的广告过滤软件或某款公司远程办公应用，点开第二个时第一个必然会被自动顶掉。另外还需留意维护状态：部分历史口碑很好的安卓开源客户端早已停止更新或仓库归档，虽然旧安装包在镜像站里依然搜得到，但缺少安全补丁与新系统兼容修复，选型前务必亲自回到原仓库核对最后发版记录与归档公告。</p>
+  </section>
+
+  <section id="per-app">
+    <h2>善用安卓分应用接管，省流量又少触发风控</h2>
+    <p>相比桌面系统，安卓客户端普遍自带非常直观的“分应用代理”开关。合理利用这项功能能一次解决两个常见烦恼：把平时根本不需要走隧道的本地银行、政务、外卖、网盘以及高清视频客户端设为绕行直连，既能彻底避免因异地出口频繁弹出二次验证和风控锁号，又能防止后台大体积照片同步默默消耗完你宝贵的流量套餐。修改名单后记得手动断开重连一次，让新的应用分流策略完整生效。</p>
+  </section>
+</TopicLayout>

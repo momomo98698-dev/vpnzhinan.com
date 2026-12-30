@@ -1,0 +1,244 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import brandsSummary from '../../data/approved/brands-summary.json';
+import directory from '../../data/approved/brands-directory.json';
+import allProfiles from '../../data/approved/brand-profiles-all.json';
+import approvedPromo from '../../data/approved/promo-links-approved.json';
+import research from '../../data/approved/cost-research.json';
+import StatusBadge from '../../components/brand/StatusBadge.astro';
+import { itemListSchema } from '../../lib/seo/schema';
+import { isPromoEnabled } from '../../lib/config/promo';
+
+const cs = research.conflictSummary;
+const ds = directory.stats;
+const promoOn = isPromoEnabled();
+const promoUrlMap = new Map(promoOn ? approvedPromo.links.map((x) => [x.brandId, x.url]) : []);
+const brandListSchema = itemListSchema({
+  name: 'VPN指南 79 家机场品牌独立档案列表',
+  description: '项目方确认数据库 V4.1.1 全量 79 家品牌的独立档案入口（34 家推广组 + 45 家中立非推广组）。',
+  path: '/brands/',
+  items: [
+    { name: 'JC-001 光速云', path: '/brands/guangsuyun/' },
+    ...allProfiles.profiles.map((p) => ({ name: `${p.brandId} ${p.name}`, path: p.canonicalPath })),
+  ],
+});
+
+const faq = [
+  { question: '现在 79 家品牌全部都有独立档案页了吗？', answer: '是的。JC-001 光速云保留 /brands/guangsuyun/，其余 JC-002 至 JC-079 已全部开放独立 /brands/jc-XXX/ 档案页，每页均含该品牌独有套餐明细表、冲突/历史标记、核对要点与专属 FAQ。' },
+  { question: 'JC-001 至 JC-079 的编号顺序代表推荐排名吗？', answer: '完全不代表。编号仅对应项目方确认库 V4.1.1 的入库定位顺序（JC-001..034 为推广资料组，JC-035..079 为中立非推广组，后者永久 0 条推广链接），与性能、稳定性或性价比排名无关。' },
+  { question: '什么是 P0 双值冲突冻结？为什么不在总表里展示冲突低价？', answer: '当某套餐在摘要卡片页和结账详情页出现不一致的价格、重置费或流量额度时，自动导入器会将其打上冻结标签、剔除出“最低首付参考”，避免把错误或过期宣传直接误导给消费者。' },
+];
+
+const conflictOrHistCount = directory.brands.filter((b) => b.hasConflict || b.isHistoricalOnly).length;
+---
+<TopicLayout
+  title="79家机场品牌资料与计费特征总表｜VPN指南"
+  h1="79 家机场品牌资料与计费特征总表"
+  description="公开透明列出 VPN指南已入库的 79 家机场品牌（34 家推广资料组 + 45 家中立非推广组）独立档案入口、套餐数、币种、计费特征与 P0 冲突冻结状态；零虚构测速排名。"
+  path="/brands/"
+  topicCode="BRANDS"
+  groupLabel="品牌档案聚合"
+  ogImage="/images/og/brands.png"
+  shortAnswer={promoOn
+    ? '本页完整公开项目方确认库 V4.1.1 全部 79 家品牌（560 档套餐 / 716 个报价分支）的脱敏计费特征与核查提示，支持本地筛选与关键词检索；JC-001..JC-034 已按项目方授权开放推广注册入口（含推广披露与 nofollow sponsored noopener），JC-035..JC-079 永久 0 推广链接。'
+    : '本页完整公开项目方确认库 V4.1.1 全部 79 家品牌的脱敏计费特征；当前为无推广独立验证构建（PROMO_ENABLED=false），已物理移除全部 34 条推广外链。'}
+  badgeVariant="approved"
+  badgeLabel="79 家全量公开索引 · 未经独立测速"
+  evidenceIds={['EV-DB-SUMMARY', 'EV-DB-JC-001', 'EV-BING-WM']}
+  schemas={[brandListSchema]}
+  faq={faq}
+  toc={[
+    { id: 'public-brand', label: '精选主推档案（JC-001）' },
+    { id: 'directory-79', label: '79 家品牌与计费特征总表' },
+    { id: 'db-governance', label: '数据库治理统计' },
+    { id: 'conflicts', label: 'P0 双值冲突冻结透明度' },
+    { id: 'admission', label: '79 家独立档案维护的四条规则' },
+  ]}
+  relatedLinks={[
+    { label: '光速云品牌档案（JC-001）', href: '/brands/guangsuyun/' },
+    { label: 'CNY / USD 报价中位数', href: '/pricing/' },
+    { label: 'VPN 费用试算器', href: '/tools/cost/' },
+    { label: '评测与证据方法', href: '/methodology/' },
+  ]}
+>
+  <section id="public-brand">
+    <h2>精选主推档案（JC-001 · 另 78 家见下方总表）</h2>
+    <p>全部 79 家品牌现已开放独立 <code>/brands/&lt;slug&gt;/</code> 档案页。本站对每份档案执行统一真实字段约束：区分项目方快照、商家自述与独立实测状态，如实列明未知项与优惠排除条件，绝不把代理订阅写成经第三方审计的传统商业 VPN。</p>
+    <div class="card" style="border:2px solid var(--brand-green);">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+        <StatusBadge variant={promoOn ? 'promo' : 'neutral'} label={promoOn ? '商业推广 · 可能获得佣金' : '无推广模式 · 仅客观档案'} />
+        <StatusBadge variant="warn" label="未实测" />
+      </div>
+      <h3><a href="/brands/guangsuyun/">JC-001 光速云 — 品牌档案与套餐核对</a></h3>
+      <p>类型：代理订阅服务（机场），共收录 7 条套餐记录。包含首付/折算/总量包区分、AMM 优惠码限制、未知项清单与纠错入口。</p>
+      <a href="/brands/guangsuyun/" class="btn btn-secondary">查看光速云档案 →</a>
+    </div>
+  </section>
+
+  <section id="directory-79">
+    <h2>79 家机场品牌与计费特征总表（可筛选）</h2>
+    <div class="callout" style="margin-bottom:14px;">
+      <div class="callout-title">{promoOn ? '商业推广 · 可能获得佣金 / 统一口径声明' : '无推广模式 · 统一口径声明'}</div>
+      <p style="margin:0;">以下 79 家均为<strong>代理订阅服务（机场）</strong>，资料快照日期 <code>{directory.dataSnapshotDate}</code>，<strong>均未经本站独立测速</strong>。表格仅按真实无冲突、非定制、非历史报价计算“起价参考”。{promoOn ? <><code>JC-001..JC-034</code> 含推广链接，通过链接注册可能为本站带来佣金（统一使用 <code>target="_blank" rel="nofollow sponsored noopener"</code>，不改变客观统计与排序）；<code>JC-035..JC-079</code> 为中立非推广组，<strong>永久 0 推广链接</strong>。</> : <>当前为无推广构建，已省略全部 34 条推广链接。</>}</p>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;" role="group" aria-label="按计费特征筛选品牌">
+      <button type="button" class="btn btn-secondary brand-filter-btn" data-filter="all" style="min-height:36px;padding:4px 12px;font-size:0.84rem;">全部 ({directory.totalBrands})</button>
+      <button type="button" class="btn btn-outline brand-filter-btn" data-filter="monthly" style="min-height:36px;padding:4px 12px;font-size:0.84rem;">可单月付 ({ds.monthlyEligibleCount})</button>
+      <button type="button" class="btn btn-outline brand-filter-btn" data-filter="onetime" style="min-height:36px;padding:4px 12px;font-size:0.84rem;">含一次性包 ({ds.onetimePoolCount})</button>
+      <button type="button" class="btn btn-outline brand-filter-btn" data-filter="usd" style="min-height:36px;padding:4px 12px;font-size:0.84rem;">USD 计价 ({ds.usdBrandCount})</button>
+      <button type="button" class="btn btn-outline brand-filter-btn" data-filter="promo" style="min-height:36px;padding:4px 12px;font-size:0.84rem;">推广组 ({ds.promoGroupCount})</button>
+      <button type="button" class="btn btn-outline brand-filter-btn" data-filter="nonpromo" style="min-height:36px;padding:4px 12px;font-size:0.84rem;">中立非推广 ({ds.nonPromoCount})</button>
+      <button type="button" class="btn btn-outline brand-filter-btn" data-filter="flag" style="min-height:36px;padding:4px 12px;font-size:0.84rem;">冲突/历史 ({conflictOrHistCount})</button>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+      <label for="brand-filter-q" style="position:absolute;left:-9999px;">搜索品牌名或编号</label>
+      <input
+        id="brand-filter-q"
+        type="search"
+        placeholder="输入品牌名或编号筛选（如：光速云、魔戒、良心云、SakuraCat、JC-039）"
+        style="flex:1 1 280px;min-height:42px;padding:8px 14px;border:1.5px solid var(--brand-green);border-radius:var(--radius-md);font-size:0.92rem;background:#fff;"
+      />
+      <span id="brand-filter-count" style="font-size:0.86rem;color:var(--ink-muted);" aria-live="polite">当前显示 {directory.totalBrands} / {directory.totalBrands} 家</span>
+    </div>
+
+    <div tabindex="0" role="region" aria-label="79 家机场品牌与计费特征总表" class="table-wrapper">
+      <table id="brands-dir-table">
+        <caption>全部 79 家入库品牌脱敏特征对照（按编号顺序展示，非推荐排名）</caption>
+        <thead>
+          <tr>
+            <th>编号 / 品牌</th>
+            <th>资料分组</th>
+            <th>档位 / 分支</th>
+            <th>币种</th>
+            <th>无冲突起价参考</th>
+            <th>核查焦点与风险提示</th>
+          </tr>
+        </thead>
+        <tbody>
+          {directory.brands.map((b) => (
+            <tr
+              data-group={b.group}
+              data-monthly={b.hasMonthlyPayable ? '1' : '0'}
+              data-onetime={b.hasOnetimePool ? '1' : '0'}
+              data-usd={b.hasUSD ? '1' : '0'}
+              data-flag={b.hasConflict || b.isHistoricalOnly ? '1' : '0'}
+              data-search={`${b.brandId} ${b.name} ${b.aliases.join(' ')} ${b.researchFocus} ${b.checkTip}`.toLowerCase()}
+            >
+              <th>
+                <code>{b.brandId}</code>{' '}
+                {b.publicPath ? <a href={b.publicPath}><strong>{b.name}</strong></a> : <span>{b.name}</span>}
+                {b.publicPath && <><br /><a href={b.publicPath} aria-label={`查看 ${b.name}（${b.brandId}）档案`} style="display:inline-flex;align-items:center;min-height:28px;padding:4px 6px 4px 0;font-size:0.8rem;font-weight:600;color:var(--brand-green);">查看档案 ›</a></>}
+              </th>
+              <td>
+                {b.group === 'primary_public' ? (
+                  <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;">
+                    <span class={promoOn ? 'badge badge-promo' : 'badge badge-neutral'}>{promoOn ? '主推已公开' : '主推 · 无推广'}</span>
+                    {promoOn && promoUrlMap.get(b.brandId) && (
+                      <a href={promoUrlMap.get(b.brandId)} target="_blank" rel="nofollow sponsored noopener" aria-label={`前往 ${b.name} 注册页面（含推广链接）`} style="display:inline-flex;align-items:center;min-height:28px;padding:4px 6px 4px 0;font-size:0.82rem;font-weight:700;color:var(--brand-green);white-space:nowrap;">推广注册 ↗</a>
+                    )}
+                  </div>
+                ) : b.group === 'promo_group_linked' ? (
+                  <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;">
+                    <span class="badge badge-info">{b.isHistoricalOnly ? '推广组 · 历史' : promoOn ? '推广组 · 含佣金' : '推广组 · 无链接'}</span>
+                    {promoOn && promoUrlMap.get(b.brandId) && (
+                      <a href={promoUrlMap.get(b.brandId)} target="_blank" rel="nofollow sponsored noopener" aria-label={`${b.isHistoricalOnly ? '查看' : '前往'} ${b.name} ${b.isHistoricalOnly ? '历史入口' : '注册页面（含推广链接）'}`} style="display:inline-flex;align-items:center;min-height:28px;padding:4px 6px 4px 0;font-size:0.82rem;font-weight:700;color:var(--brand-green);white-space:nowrap;">{b.isHistoricalOnly ? '历史入口 ↗' : '推广注册 ↗'}</a>
+                    )}
+                  </div>
+                ) : (
+                  <span class="badge badge-neutral">中立非推广</span>
+                )}
+              </td>
+              <td class="tabular">{b.planCount} 档 / {b.offerCount} 分支</td>
+              <td>{b.currencies.join(' / ')}</td>
+              <td>{b.billingSummary}</td>
+              <td>{b.researchFocus}；{b.checkTip}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="db-governance">
+    <h2>数据库治理统计（公开汇总，不含未获准链接）</h2>
+    <p>所有私有原始推广链接、品牌底表和未审核观察记录均严格存放在本地隔离目录里，既不进入公开静态产物，也不进入源代码归档包；对外页面仅读取经许可脱敏后的汇总数字。</p>
+    <div tabindex="0" role="region" aria-label="品牌库导入统计表" class="table-wrapper">
+      <table>
+        <caption>V4.1.1 项目方核实通过版导入对账摘要</caption>
+        <thead><tr><th>维度</th><th>数量</th><th>政策与隔离说明</th></tr></thead>
+        <tbody>
+          <tr><th>品牌档案总数</th><td>{brandsSummary.stats.totalBrands} 家</td><td>编号 JC-001..JC-079，仅作定位顺序，不是推荐名次</td></tr>
+          <tr><th>推广资料组</th><td>{brandsSummary.stats.promoBrands} 家</td><td>JC-001..JC-034，经项目方授权在常规版提供带披露的推广注册入口（无推广版自动剥离）</td></tr>
+          <tr><th>中立非推广组</th><td>{brandsSummary.stats.nonPromoBrands} 家</td><td>JC-035..JC-079，强制 nonPromotional=true，0 条推广链接</td></tr>
+          <tr><th>套餐记录 / 报价分支</th><td>{brandsSummary.stats.totalPlans} / {brandsSummary.stats.totalOffers}</td><td>含 14 条 P0 双值/冲突档已冻结，禁止进入排序</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>{brandsSummary.stagedPolicy}</p>
+  </section>
+
+  <section id="conflicts">
+    <h2>P0 双值冲突冻结治理透明度</h2>
+    <p>为防止卡片宣传与详情页条款不一致误导消费者，本站导入器自动冻结全部 <strong>{cs.totalFrozenPlanConflicts}</strong> 条 P0 冲突套餐，禁止其进入任何自动排序、低价排行或促销推荐：</p>
+    <div tabindex="0" role="region" aria-label="P0 冲突冻结分类汇总表" class="table-wrapper">
+      <table>
+        <caption>私有库 V4.1.1 已冻结冲突类型统计（不披露未获准推广链接）</caption>
+        <thead><tr><th>冲突分类</th><th>冻结条数</th><th>处置策略</th></tr></thead>
+        <tbody>
+          <tr><th>售价及重置费双值冲突</th><td>{cs.priceAndResetConflictCount} 条</td><td>冻结价格字段，停用优惠与对比按钮，待结算页复核</td></tr>
+          <tr><th>卡片与详情流量额度双值冲突</th><td>{cs.quotaDoubleValueOnlyCount} 条</td><td>冻结额度与每 GB 单价，禁止自动按高值宣传</td></tr>
+          <tr><th>合计</th><td>{cs.totalFrozenPlanConflicts} 条</td><td>{cs.note}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="admission">
+    <h2>79 家独立档案长期维护的四条透明规则</h2>
+    <p>全部 79 家品牌均已开放独立 <code>/brands/&lt;slug&gt;/</code> 档案页（<code>JC-001</code> 保留手工精选页 <code>/brands/guangsuyun/</code>）。为避免低质套壳与误导消费者，所有档案持续遵守四条硬规则：第一，基于各品牌真实周期分布、首付跨度、重置机制与冲突状态输出独有事实分析，不做只换名称的空洞评语；第二，严格区分币种、最低付款周期、续费条件与历史存档，双值冲突项一律冻结；第三，推广组（<code>JC-001..034</code>）与中立非推广组（<code>JC-035..079</code>）物理分离，无推广构建自动剥离全部外链；第四，所有缺少实测速度与第三方审计的项目均如实留白标明未测状态。品牌方若发现快照变更或录入误差，欢迎前往纠错入口提交书面凭证。</p>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const btns = document.querySelectorAll('.brand-filter-btn');
+      const input = document.getElementById('brand-filter-q');
+      const countEl = document.getElementById('brand-filter-count');
+      const rows = [...document.querySelectorAll('#brands-dir-table tbody tr')];
+      let mode = 'all';
+
+      function apply() {
+        const q = (input && 'value' in input ? String(input.value || '') : '').trim().toLowerCase();
+        let shown = 0;
+        for (const r of rows) {
+          const g = r.getAttribute('data-group') || '';
+          const matchMode =
+            mode === 'all' ||
+            (mode === 'monthly' && r.getAttribute('data-monthly') === '1') ||
+            (mode === 'onetime' && r.getAttribute('data-onetime') === '1') ||
+            (mode === 'usd' && r.getAttribute('data-usd') === '1') ||
+            (mode === 'promo' && g !== 'non_promotional') ||
+            (mode === 'nonpromo' && g === 'non_promotional') ||
+            (mode === 'flag' && r.getAttribute('data-flag') === '1');
+          const matchQ = !q || (r.getAttribute('data-search') || '').includes(q);
+          const vis = matchMode && matchQ;
+          r.style.display = vis ? '' : 'none';
+          if (vis) shown++;
+        }
+        if (countEl) countEl.textContent = `当前显示 ${shown} / ${rows.length} 家`;
+      }
+
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mode = btn.getAttribute('data-filter') || 'all';
+          btns.forEach((b) => {
+            b.className = b === btn ? 'btn btn-secondary brand-filter-btn' : 'btn btn-outline brand-filter-btn';
+          });
+          apply();
+        });
+      });
+      input?.addEventListener('input', apply);
+    })();
+  </script>
+</TopicLayout>

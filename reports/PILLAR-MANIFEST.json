@@ -1,0 +1,20 @@
+{
+  "url": "/guide/how-to-choose-vpn/",
+  "targetHan": 12000,
+  "minAcceptanceHan": 10000,
+  "actualEffectiveHan": 11785,
+  "uniqueBlocks": 66,
+  "duplicateBlocksExcluded": 0,
+  "exclusions": [
+    "header/nav",
+    "footer",
+    "side-toc",
+    "table",
+    "code/pre",
+    "svg",
+    "faq",
+    "source-box",
+    "duplicate-paragraphs"
+  ],
+  "status": "PASS"
+}

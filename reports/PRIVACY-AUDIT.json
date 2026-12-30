@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-30",
+  "dirsScanned": [
+    "dist-preview",
+    "dist-production",
+    "dist-no-promo"
+  ],
+  "filesScanned": 531,
+  "canaryChecked": "VPNZN_PRIVATE_CANARY_984217",
+  "approvedPromoUrlsChecked": 34,
+  "noPromoChecked": true,
+  "noPromoSponsorLinks": 0,
+  "noPromoUrlLeaks": 0,
+  "findingsCount": 0,
+  "findings": [],
+  "status": "PASS"
+}

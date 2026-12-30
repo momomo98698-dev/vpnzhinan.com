@@ -1,0 +1,74 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import rich from '../../../data/approved/client-entities-rich.json';
+
+const list = rich.clients.filter((c) => c.platforms.includes('Windows'));
+const faq = [
+  { question: 'Windows 下载页同时有 x64 和 ARM64，怎么快速判断自己的电脑？', answer: '按下 Win+X 打开「系统」查看“系统类型”：绝大多数英特尔与 AMD 处理器电脑选 x64；仅搭载高通骁龙等 ARM 处理器的轻薄本或二合一平板选 ARM64。' },
+  { question: '安装版和便携免安装压缩包该选哪一个？', answer: '长期自用且拥有管理员权限的主力机优先选标准安装版，卸载和升级更规范；临时受限环境或希望严格隔离配置目录时可选便携包，但解压路径勿放在中文过深或无写入权限的系统盘目录。' },
+  { question: '打开界面正常但内核提示无法启动怎么办？', answer: '依次核查三处：处理器架构是否下错、杀毒软件是否误隔离了核心执行文件、以及本地默认监听端口是否被另一款代理工具或加速器提前占用。' },
+];
+---
+<TopicLayout
+  title="Windows代理与VPN客户端选型指南｜x64/ARM64与安装版排查 — VPN指南"
+  h1="Windows 客户端选型：架构、打包方式与端口冲突核对"
+  description="面向 Windows 10/11 用户梳理 x64 与 ARM64 辨识、安装版与便携版取舍、杀毒误报隔离及双软件端口冲突排查，附关联客户端档案入口。"
+  path="/clients/windows/"
+  topicCode="PLT-WIN"
+  groupLabel="客户端平台专题 · 高意图新增入口"
+  ogImage="/images/og/clients.png"
+  shortAnswer="Windows 选型只需按顺序核对四点：处理器架构（x64 还是 ARM64）、打包形态（安装版还是便携包）、运行库依赖与本地安全软件拦截记录。确认界面能开并不等于底层内核已经正常接管流量。"
+  evidenceIds={['EV-CLIENTS-V41']}
+  faq={faq}
+  toc={[
+    { id: 'arch', label: '先看系统类型与安装包后缀' },
+    { id: 'entities', label: 'Windows 相关客户端档案直达' },
+    { id: 'conflicts', label: '桌面端最常见的三类启动故障' },
+    { id: 'upgrade', label: '升级、迁机与安全下载底线' },
+  ]}
+  relatedLinks={[
+    { label: '返回全部客户端选型总览', href: '/clients/' },
+    { label: 'macOS 客户端选型', href: '/clients/macos/' },
+    { label: '分流规则与 TUN 模式', href: '/learn/split/' },
+    { label: '连接失败排查', href: '/help/connect/' },
+  ]}
+>
+  <section id="arch">
+    <h2>第一步：看懂发行页里最容易选错的四个词</h2>
+    <p>在微软桌面生态里，哪怕是同一款开源图形软件的同一次发版，下载列表里也常常一口气挂出七八个文件。点错任何一个都可能出现双击没反应、弹出缺少动态链接库错误或者界面能打开但底层代理进程压根没跑起来。逐段核对下表能帮新手一次挑对。</p>
+    <div tabindex="0" role="region" aria-label="Windows 安装包核对维度表" class="table-wrapper">
+      <table>
+        <caption>发行资产常见标识对照（实际命名以各项目官方发布页为准）</caption>
+        <thead><tr><th>字段/后缀</th><th>适用对象</th><th>核对重点</th><th>常见误踩</th></tr></thead>
+        <tbody>
+          <tr><th>x64 / amd64</th><td>绝大多数 Intel / AMD 台式机与笔记本</td><td>覆盖传统 64 位桌面系统</td><td>勿误下 32 位老包或 ARM 包</td></tr>
+          <tr><th>arm64</th><td>高通骁龙等 ARM 架构轻薄设备</td><td>匹配原生指令集以降低耗电</td><td>传统 x64 电脑运行会直接报错</td></tr>
+          <tr><th>setup / msi 安装版</th><td>拥有管理员权限的个人主力电脑</td><td>升级路径与开机服务规范</td><td>未先退出旧服务就覆盖升级</td></tr>
+          <tr><th>portable 便携压缩包</th><td>免安装隔离、便于整夹备份</td><td>解压到固定有写权限的纯英文路径</td><td>在压缩软件里直接双击未解压运行</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="entities">
+    <h2>支持 Windows 的代表客户端实体档案（共 {list.length} 款）</h2>
+    <p>以下各款均仅整理自授权编辑参考知识库，<strong>尚未逐一执行实机安装测速</strong>；点击任一软件名可直达对应独立排障与选型档案。</p>
+    <ul>
+      {list.map((c) => (
+        <li><a href={c.canonicalPath}><strong>{c.name}</strong></a>（<code>{c.clientId}</code>）— {c.primaryQuestion}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="conflicts">
+    <h2>Windows 桌面端最容易误判成“节点坏了”的三类故障</h2>
+    <p>第一类是本地端口抢占：很多电脑里既留着老款桌面代理软件，又装了新版客户端或游戏加速器，它们经常默认监听同一组本地转发端口号，先开的软件把门占住，后开的软件就会默默启动失败或报错退出。养成习惯，同一时刻只留一套主力接管工具运行。</p>
+    <p>第二类是系统安全中心或第三方杀软静默隔离核心程序：开源客户端往往包含独立的可执行路由核心，若缺乏商业付费代码签名，少数安全软件会在更新解压瞬间直接把它移进隔离区，表现就是图形界面依然能点开，节点列表却永远一片超时。正确做法是先核验下载来源和校验哈希确实出自官方仓库，再查看防护日志，绝不要关闭全机安全防护。</p>
+    <p>第三类是虚拟网卡模式下的权限与系统时钟问题：开启底层接管模式通常需要以管理员身份授予驱动或服务权限，而且当系统异常关机导致未做清理时，可能残留代理地址或自定义域名解析。排查步骤与恢复入口可对照 <a href="/help/connect/">连接失败排查</a>。</p>
+  </section>
+
+  <section id="upgrade">
+    <h2>桌面端升级与迁移的两条稳妥纪律</h2>
+    <p>在点击任何“立即更新”提示之前，先顺手导出一份脱敏的本地配置和自定义覆写规则备份；如果是跨大版本更名迁移，务必对照项目官方维护公告确认旧配置目录是否兼容新字段。其次，无论网盘链接传播得多广，也只从项目正式代码仓库或官方文档所指入口下载安装文件，避免落入伪造下载站与捆绑安装器陷阱。</p>
+  </section>
+</TopicLayout>

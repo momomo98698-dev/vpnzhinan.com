@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import { breadcrumbSchema } from '../lib/seo/schema';
+
+const crumbs = [
+  { name: '首页', path: '/' },
+  { name: '页面未找到（404）', path: '/404.html' },
+];
+---
+<BaseLayout
+  title="页面未找到（404）｜VPN指南（vpnzhinan.com）"
+  description="你请求的页面不存在或已迁移。请返回 VPN指南首页、打开纯本地 VPN 类型向导，或通过站内搜索查找全部公开专题与工具。"
+  path="/404.html"
+  noindex={true}
+  noCanonical={true}
+  pagefindIgnore={true}
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <div class="container page-shell" style="text-align:center;padding:72px 20px;">
+    <span class="badge badge-warn">HTTP 404 · 页面未找到</span>
+    <h1 style="margin-top:16px;">这条路线不在地图上</h1>
+    <p style="max-width:34em;margin:0 auto 24px;color:var(--ink-muted);">
+      你访问的地址可能已变更或输入有误。别担心，可以返回首页重新出发，或直接搜索需要的专题。
+    </p>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
+      <a href="/" class="btn btn-primary">返回首页</a>
+      <a href="/tools/chooser/" class="btn btn-secondary">打开类型向导</a>
+      <a href="/search/" class="btn btn-outline">站内搜索</a>
+    </div>
+  </div>
+</BaseLayout>

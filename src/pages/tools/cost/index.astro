@@ -1,0 +1,40 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import CostCalculator from '../../../components/calculator/CostCalculator.astro';
+import { softwareAppSchema } from '../../../lib/seo/schema';
+
+const faq = [
+  { question: '年付 96 元、折合 8 元/月，试算器会把它放进月付可购档吗？', answer: '不会。只要最低付款周期为 12 个月且不支持单月付款，试算器会明确标出首付 96.00 元、折算月均 8.00 元/月，以及「不可单月购买」限制。' },
+  { question: '留空首付金额时，试算器会默认按 0 元免费计算吗？', answer: '绝对不会。缺失首付、除数为零或存在来源冲突时，工具统一返回「待核验」，避免把未知价格错误当成免费套餐。' },
+  { question: '为什么试算器专门有一个“是否已计费流量”勾选框？', answer: '勾选后表示该数值来自账单扣减余额（已含倍率），程序不会再二次乘以节点倍率，从而避免把 20 GB 误算成 40 GB。' },
+];
+---
+<TopicLayout
+  title="VPN费用试算器｜首付、月均、实际月成本与流量倍率计算 — VPN指南"
+  h1="VPN 费用与倍率试算器"
+  description="输入首付金额、付款周期、实际使用月份、续费价和流量倍率，复算实际现金流出与闲置预付成本。严格区分周期套餐与一次性总量包。"
+  path="/tools/cost/"
+  topicCode="TOOL-02"
+  groupLabel="消费核算工具"
+  ogImage="/images/og/cost.png"
+  shortAnswer="计算公式：周期月均 = 首付总额 ÷ 包含月数；实际使用月成本 = 覆盖期限的总支出 ÷ 实际使用月份；已计费流量绝不重复乘倍率。"
+  badgeVariant="approved"
+  badgeLabel="已通过隔离单测 · 本地运算"
+  evidenceIds={['EV-CALC-V1.1', 'EV-RES-COST']}
+  faq={faq}
+  schemas={[
+    softwareAppSchema({
+      name: 'VPN指南费用与倍率试算器',
+      description: '区分首付、折算月均、单月资格与流量倍率的本地复算工具。',
+      path: '/tools/cost/',
+    }),
+  ]}
+  relatedLinks={[
+    { label: '使用频率与消费成本研究', href: '/research/usage-cost/' },
+    { label: '月付与年付怎么选', href: '/billing/' },
+    { label: '轻度使用专题', href: '/use/light/' },
+    { label: '光速云品牌档案', href: '/brands/guangsuyun/' },
+  ]}
+>
+  <CostCalculator />
+</TopicLayout>

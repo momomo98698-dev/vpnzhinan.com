@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-12-30",
+  "verificationStatus": "approved",
+  "verificationSource": "project_owner",
+  "confirmedOn": "2026-12-27",
+  "measurementStatus": "not_tested",
+  "counts": {
+    "brands": 79,
+    "promoBrands": 34,
+    "nonPromoBrands": 45,
+    "plans": 560,
+    "offers": 716,
+    "p0FrozenPlanConflicts": 14,
+    "totalConflictNotes": 18,
+    "importRuns": 2
+  },
+  "currencyBreakdownOffers": [
+    {
+      "currency": "CNY",
+      "c": 688
+    },
+    {
+      "currency": "USD",
+      "c": 28
+    }
+  ],
+  "billingPeriodBreakdownOffers": [
+    {
+      "billingPeriod": "月",
+      "c": 299
+    },
+    {
+      "billingPeriod": "次",
+      "c": 131
+    },
+    {
+      "billingPeriod": "年",
+      "c": 130
+    },
+    {
+      "billingPeriod": "季",
+      "c": 76
+    },
+    {
+      "billingPeriod": "半年",
+      "c": 54
+    },
+    {
+      "billingPeriod": "三年",
+      "c": 5
+    },
+    {
+      "billingPeriod": "两年",
+      "c": 4
+    },
+    {
+      "billingPeriod": "30天",
+      "c": 4
+    },
+    {
+      "billingPeriod": "90天",
+      "c": 3
+    },
+    {
+      "billingPeriod": "92天",
+      "c": 2
+    },
+    {
+      "billingPeriod": "372天",
+      "c": 2
+    },
+    {
+      "billingPeriod": "31天",
+      "c": 2
+    },
+    {
+      "billingPeriod": "186天",
+      "c": 2
+    },
+    {
+      "billingPeriod": "1天",
+      "c": 1
+    },
+    {
+      "billingPeriod": "10天",
+      "c": 1
+    }
+  ],
+  "nullFieldsNotice": "独立测速数据、退款实核条件、实时库存及历史连续价格序列均为空/未测试。"
+}

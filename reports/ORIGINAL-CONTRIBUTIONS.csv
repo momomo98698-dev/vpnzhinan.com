@@ -1,0 +1,155 @@
+topicId,url,originalContribution
+HOME,/,Plan A V1.1 绿色地图探索首页与五维判断起点
+PILLAR,/guide/how-to-choose-vpn/,"十章原创万字核心支柱（独立验收 ≥10,000 有效汉字）"
+TOOLS,/tools/,纯本地运行、零商业权重工具集
+TOOL-01,/tools/chooser/,透明规则引擎 v1.1.0，支持暂不购买与企业授权分支
+TOOL-02,/tools/cost/,首付/折算/实际月成本/流量倍率防重复计算
+RES,/research/,可复算研究与性能未测声明
+RES-01,/research/usage-cost/,RES-2026-USAGE-COST-01 含 CSV 与复算图 G13/G15
+BRANDS,/brands/,79 家私有入库治理与公开边界说明
+JC-001,/brands/guangsuyun/,JC-001 7 档套餐、AMM 排除规则与未知项披露
+ABOUT,/about/,区分 vpnzhinan.my 同名风险声明
+DISC,/disclosure/,推广隔离与非推广永久保护
+PRIV,/privacy/,纯静态零收集说明
+CONT,/contact/,Telegram @XXFF555333 纠错渠道
+SITEMAP,/sitemap/,全站结构化链接目录
+GUIDE-01,/learn/protocols/,主流代理与 VPN 协议适用场景与风险对比
+GUIDE-02,/learn/dns-leak/,系统级与浏览器级 DNS 泄漏排查流程
+GUIDE-03,/learn/bandwidth-multiplier/,实传流量与计费流量防重复乘倍计算
+HELP-02,/help/import-subscription/,通用客户端订阅导入与秘密保护说明
+OS-WIN,/clients/windows/,Windows 系统兼容客户端汇总
+OS-MAC,/clients/macos/,macOS 系统兼容客户端汇总
+OS-AND,/clients/android/,Android 系统兼容客户端汇总
+OS-IOS,/clients/ios/,iOS 系统兼容客户端汇总
+OS-LIN,/clients/linux/,Linux 系统兼容客户端汇总
+OS-OWRT,/clients/openwrt/,OpenWrt 路由端插件汇总
+A01,/vpn/,按使用目的、隐私审计与付款条件筛选，并保留暂缓购买与不适用条件
+A02,/airport/,先确认是否适合代理订阅模型，再区分首付与折算月均、流量倍率与未实测边界
+A03,/vpn-vs-airport/,从服务方式、客户端、覆盖范围、隐私审计、费用与管理责任六维度做可核对比较
+A04,/free-vs-paid/,拆解免费额度、使用资格、商业变现方式与零预算冲突场景
+A05,/pricing/,严格分离首付、折算月均与单月购买资格，并汇总私有库无冲突 CNY 报价分布
+A06,/billing/,量化 1–12 个月实际使用期限下的现金流出与未使用月份预付成本
+A07,/refund/,按网页直购、Apple App Store、Google Play 及 USDT 等渠道区分取消与退款路径
+A08,/methodology/,公开来源属性、核验状态、未测边界、计算公式版本与商业推广防火墙
+B01,/use/public-wifi/,区分 HTTPS 已解决的问题与 VPN 额外保护的链路层元数据，避免焦虑式购买
+B02,/use/work/,明确企业授权边界，严禁用个人代理擅自代替单位内网安全接入
+B03,/use/meeting/,解释吞吐量≠通话流畅，重点拆解抖动、丢包与分流直连策略
+B04,/use/devices/,严格区分允许安装设备数、同时在线数、并发公网 IP 与共享许可
+B05,/use/mobile/,说明系统 VPN 权限槽位冲突、省电杀后台、商店地区与应用购买/服务订阅分离
+B06,/use/home/,比较单设备客户端与路由器统一接入的维护复杂度、故障波及面和覆盖范围
+B07,/use/travel/,核算 7–30 天短期场景下的最小付款期、忘记退订风险与备选方案
+B08,/use/light/,内嵌低频使用频率成本对比表与试算器入口，量化周期包与总量包临界区间
+C01,/learn/vpn/,用原创分层 SVG 原理示意解释「加密隧道≠绝对匿名」，明确信任从 ISP 转移至服务商
+C02,/learn/proxy/,对比 VPN、代理订阅、HTTP/SOCKS5、住宅/机房 IP 与加速器的协议层及适用边界
+C03,/clients/,按六大平台整理软件与服务分离原则、架构核对与官方分发查证清单
+C04,/learn/split/,解释系统代理 vs TUN vs 规则分流的流量接管差异及误配风险
+C05,/learn/privacy/,拆解服务商声明 vs 第三方验证，指出账号邮箱与支付方式留下的关联痕迹
+C06,/learn/audit/,提供审计报告 5 项核查清单：委托方、时间点、范围边界、是否公开原文、是否覆盖变更后版本
+C07,/help/connect/,每条排障分支明确症状、判断步骤、预期结果、停止条件与回退方法
+C08,/learn/speed/,区分延迟、抖动、吞吐量、丢包与失败样本，明确标称峰值≠实际速度
+CLI-CLASH-VERGE-REV,/clients/clash-verge-rev/,Clash Verge Rev 官方出处核验与平台兼容档案
+CLI-V2RAYN,/clients/v2rayn/,v2rayN 官方出处核验与平台兼容档案
+CLI-FLCLASH,/clients/flclash/,FlClash 官方出处核验与平台兼容档案
+CLI-CLASH-NYANPASU,/clients/clash-nyanpasu/,Clash Nyanpasu 官方出处核验与平台兼容档案
+CLI-HIDDIFY,/clients/hiddify/,Hiddify 官方出处核验与平台兼容档案
+CLI-KARING,/clients/karing/,Karing 官方出处核验与平台兼容档案
+CLI-CLASH-MI,/clients/clash-mi/,Clash Mi 官方出处核验与平台兼容档案
+CLI-CLASH-PARTY,/clients/clash-party/,Clash Party 官方出处核验与平台兼容档案
+CLI-V2RAYNG,/clients/v2rayng/,v2rayNG 官方出处核验与平台兼容档案
+CLI-CLASH-META-FOR-ANDROID,/clients/clash-meta-for-android/,Clash Meta for Android 官方出处核验与平台兼容档案
+CLI-NEKOBOX-ANDROID,/clients/nekobox-android/,NekoBox for Android 官方出处核验与平台兼容档案
+CLI-SING-BOX-ANDROID,/clients/sing-box-android/,sing-box for Android 官方出处核验与平台兼容档案
+CLI-SHADOWROCKET,/clients/shadowrocket/,Shadowrocket 官方出处核验与平台兼容档案
+CLI-STASH,/clients/stash/,Stash 官方出处核验与平台兼容档案
+CLI-QUANTUMULT-X,/clients/quantumult-x/,Quantumult X 官方出处核验与平台兼容档案
+CLI-SURGE-IOS,/clients/surge-ios/,Surge 5 官方出处核验与平台兼容档案
+CLI-SING-BOX-IOS,/clients/sing-box-ios/,sing-box for iOS 官方出处核验与平台兼容档案
+CLI-STREISAND,/clients/streisand/,Streisand 官方出处核验与平台兼容档案
+CLI-POTATSO,/clients/potatso/,Potatso 官方出处核验与平台兼容档案
+CLI-ONECLICK,/clients/oneclick/,OneClick 官方出处核验与平台兼容档案
+CLI-SURGE-MAC,/clients/surge-mac/,Surge Mac 官方出处核验与平台兼容档案
+CLI-SING-BOX-MACOS,/clients/sing-box-macos/,sing-box for macOS 官方出处核验与平台兼容档案
+CLI-V2RAYA,/clients/v2raya/,v2rayA 官方出处核验与平台兼容档案
+CLI-SING-BOX-DESKTOP,/clients/sing-box-desktop/,sing-box for Desktop 官方出处核验与平台兼容档案
+CLI-OPENCLASH,/clients/openclash/,OpenClash 官方出处核验与平台兼容档案
+CLI-PASSWALL2,/clients/passwall2/,PassWall2 官方出处核验与平台兼容档案
+CLI-NIKKI,/clients/nikki/,Nikki 官方出处核验与平台兼容档案
+CLI-HOMEPROXY,/clients/homeproxy/,HomeProxy 官方出处核验与平台兼容档案
+JC-002,/brands/jc-002/,JC-002 套餐快照、周期跨度、冲突冻结与核对要点
+JC-003,/brands/jc-003/,JC-003 套餐快照、周期跨度、冲突冻结与核对要点
+JC-004,/brands/jc-004/,JC-004 套餐快照、周期跨度、冲突冻结与核对要点
+JC-005,/brands/jc-005/,JC-005 套餐快照、周期跨度、冲突冻结与核对要点
+JC-006,/brands/jc-006/,JC-006 套餐快照、周期跨度、冲突冻结与核对要点
+JC-007,/brands/jc-007/,JC-007 套餐快照、周期跨度、冲突冻结与核对要点
+JC-008,/brands/jc-008/,JC-008 套餐快照、周期跨度、冲突冻结与核对要点
+JC-009,/brands/jc-009/,JC-009 套餐快照、周期跨度、冲突冻结与核对要点
+JC-010,/brands/jc-010/,JC-010 套餐快照、周期跨度、冲突冻结与核对要点
+JC-011,/brands/jc-011/,JC-011 套餐快照、周期跨度、冲突冻结与核对要点
+JC-012,/brands/jc-012/,JC-012 套餐快照、周期跨度、冲突冻结与核对要点
+JC-013,/brands/jc-013/,JC-013 套餐快照、周期跨度、冲突冻结与核对要点
+JC-014,/brands/jc-014/,JC-014 套餐快照、周期跨度、冲突冻结与核对要点
+JC-015,/brands/jc-015/,JC-015 套餐快照、周期跨度、冲突冻结与核对要点
+JC-016,/brands/jc-016/,JC-016 套餐快照、周期跨度、冲突冻结与核对要点
+JC-017,/brands/jc-017/,JC-017 套餐快照、周期跨度、冲突冻结与核对要点
+JC-018,/brands/jc-018/,JC-018 套餐快照、周期跨度、冲突冻结与核对要点
+JC-019,/brands/jc-019/,JC-019 套餐快照、周期跨度、冲突冻结与核对要点
+JC-020,/brands/jc-020/,JC-020 套餐快照、周期跨度、冲突冻结与核对要点
+JC-021,/brands/jc-021/,JC-021 套餐快照、周期跨度、冲突冻结与核对要点
+JC-022,/brands/jc-022/,JC-022 套餐快照、周期跨度、冲突冻结与核对要点
+JC-023,/brands/jc-023/,JC-023 套餐快照、周期跨度、冲突冻结与核对要点
+JC-024,/brands/jc-024/,JC-024 套餐快照、周期跨度、冲突冻结与核对要点
+JC-025,/brands/jc-025/,JC-025 套餐快照、周期跨度、冲突冻结与核对要点
+JC-026,/brands/jc-026/,JC-026 套餐快照、周期跨度、冲突冻结与核对要点
+JC-027,/brands/jc-027/,JC-027 套餐快照、周期跨度、冲突冻结与核对要点
+JC-028,/brands/jc-028/,JC-028 套餐快照、周期跨度、冲突冻结与核对要点
+JC-029,/brands/jc-029/,JC-029 套餐快照、周期跨度、冲突冻结与核对要点
+JC-030,/brands/jc-030/,JC-030 套餐快照、周期跨度、冲突冻结与核对要点
+JC-031,/brands/jc-031/,JC-031 套餐快照、周期跨度、冲突冻结与核对要点
+JC-032,/brands/jc-032/,JC-032 套餐快照、周期跨度、冲突冻结与核对要点
+JC-033,/brands/jc-033/,JC-033 套餐快照、周期跨度、冲突冻结与核对要点
+JC-034,/brands/jc-034/,JC-034 套餐快照、周期跨度、冲突冻结与核对要点
+JC-035,/brands/jc-035/,JC-035 套餐快照、周期跨度、冲突冻结与核对要点
+JC-036,/brands/jc-036/,JC-036 套餐快照、周期跨度、冲突冻结与核对要点
+JC-037,/brands/jc-037/,JC-037 套餐快照、周期跨度、冲突冻结与核对要点
+JC-038,/brands/jc-038/,JC-038 套餐快照、周期跨度、冲突冻结与核对要点
+JC-039,/brands/jc-039/,JC-039 套餐快照、周期跨度、冲突冻结与核对要点
+JC-040,/brands/jc-040/,JC-040 套餐快照、周期跨度、冲突冻结与核对要点
+JC-041,/brands/jc-041/,JC-041 套餐快照、周期跨度、冲突冻结与核对要点
+JC-042,/brands/jc-042/,JC-042 套餐快照、周期跨度、冲突冻结与核对要点
+JC-043,/brands/jc-043/,JC-043 套餐快照、周期跨度、冲突冻结与核对要点
+JC-044,/brands/jc-044/,JC-044 套餐快照、周期跨度、冲突冻结与核对要点
+JC-045,/brands/jc-045/,JC-045 套餐快照、周期跨度、冲突冻结与核对要点
+JC-046,/brands/jc-046/,JC-046 套餐快照、周期跨度、冲突冻结与核对要点
+JC-047,/brands/jc-047/,JC-047 套餐快照、周期跨度、冲突冻结与核对要点
+JC-048,/brands/jc-048/,JC-048 套餐快照、周期跨度、冲突冻结与核对要点
+JC-049,/brands/jc-049/,JC-049 套餐快照、周期跨度、冲突冻结与核对要点
+JC-050,/brands/jc-050/,JC-050 套餐快照、周期跨度、冲突冻结与核对要点
+JC-051,/brands/jc-051/,JC-051 套餐快照、周期跨度、冲突冻结与核对要点
+JC-052,/brands/jc-052/,JC-052 套餐快照、周期跨度、冲突冻结与核对要点
+JC-053,/brands/jc-053/,JC-053 套餐快照、周期跨度、冲突冻结与核对要点
+JC-054,/brands/jc-054/,JC-054 套餐快照、周期跨度、冲突冻结与核对要点
+JC-055,/brands/jc-055/,JC-055 套餐快照、周期跨度、冲突冻结与核对要点
+JC-056,/brands/jc-056/,JC-056 套餐快照、周期跨度、冲突冻结与核对要点
+JC-057,/brands/jc-057/,JC-057 套餐快照、周期跨度、冲突冻结与核对要点
+JC-058,/brands/jc-058/,JC-058 套餐快照、周期跨度、冲突冻结与核对要点
+JC-059,/brands/jc-059/,JC-059 套餐快照、周期跨度、冲突冻结与核对要点
+JC-060,/brands/jc-060/,JC-060 套餐快照、周期跨度、冲突冻结与核对要点
+JC-061,/brands/jc-061/,JC-061 套餐快照、周期跨度、冲突冻结与核对要点
+JC-062,/brands/jc-062/,JC-062 套餐快照、周期跨度、冲突冻结与核对要点
+JC-063,/brands/jc-063/,JC-063 套餐快照、周期跨度、冲突冻结与核对要点
+JC-064,/brands/jc-064/,JC-064 套餐快照、周期跨度、冲突冻结与核对要点
+JC-065,/brands/jc-065/,JC-065 套餐快照、周期跨度、冲突冻结与核对要点
+JC-066,/brands/jc-066/,JC-066 套餐快照、周期跨度、冲突冻结与核对要点
+JC-067,/brands/jc-067/,JC-067 套餐快照、周期跨度、冲突冻结与核对要点
+JC-068,/brands/jc-068/,JC-068 套餐快照、周期跨度、冲突冻结与核对要点
+JC-069,/brands/jc-069/,JC-069 套餐快照、周期跨度、冲突冻结与核对要点
+JC-070,/brands/jc-070/,JC-070 套餐快照、周期跨度、冲突冻结与核对要点
+JC-071,/brands/jc-071/,JC-071 套餐快照、周期跨度、冲突冻结与核对要点
+JC-072,/brands/jc-072/,JC-072 套餐快照、周期跨度、冲突冻结与核对要点
+JC-073,/brands/jc-073/,JC-073 套餐快照、周期跨度、冲突冻结与核对要点
+JC-074,/brands/jc-074/,JC-074 套餐快照、周期跨度、冲突冻结与核对要点
+JC-075,/brands/jc-075/,JC-075 套餐快照、周期跨度、冲突冻结与核对要点
+JC-076,/brands/jc-076/,JC-076 套餐快照、周期跨度、冲突冻结与核对要点
+JC-077,/brands/jc-077/,JC-077 套餐快照、周期跨度、冲突冻结与核对要点
+JC-078,/brands/jc-078/,JC-078 套餐快照、周期跨度、冲突冻结与核对要点
+JC-079,/brands/jc-079/,JC-079 套餐快照、周期跨度、冲突冻结与核对要点

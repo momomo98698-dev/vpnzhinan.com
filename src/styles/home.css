@@ -1,0 +1,664 @@
+/* Homepage Plan A V1.1 — 1:1 Fidelity Match to Approved Watercolor Confirmation Image */
+
+/* Module 02: Hero */
+.hero-section {
+  padding: 12px 0 8px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+  gap: 8px;
+  align-items: center;
+}
+.hero-copy {
+  padding-top: 4px;
+  z-index: 3;
+}
+.hero-copy h1 {
+  font-size: clamp(2.45rem, 5.2vw, 4.15rem);
+  font-weight: 900;
+  line-height: 1.08;
+  color: #10291D;
+  margin-bottom: 14px;
+  letter-spacing: -0.02em;
+}
+.hero-h1-accent {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+.hero-h1-accent::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 0;
+  height: 10px;
+  background: linear-gradient(90deg, #FACC15 0%, #FDE047 62%, rgba(250, 204, 21, 0.25) 100%);
+  border-radius: 99px;
+  transform: rotate(-1.2deg);
+  z-index: -1;
+}
+.hero-subtitle {
+  font-size: clamp(0.98rem, 1.4vw, 1.16rem);
+  color: #2B392E;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+.hero-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0 0 18px;
+}
+.hero-check-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #1B2C20;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.hero-check-link:hover {
+  color: var(--brand-green);
+  transform: translateY(-1px);
+}
+.check-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #36723B;
+  color: #fff;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 38px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #FEE35C 0%, #F7CE38 100%);
+  border: 1.5px solid #D9B024;
+  color: #10291D;
+  font-size: 1.32rem;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(190, 148, 22, 0.25), inset 0 2px 0 rgba(255,255,255,0.6);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.hero-cta-btn:hover {
+  color: #10291D;
+  transform: translateY(-2px);
+  box-shadow: 0 9px 18px rgba(190, 148, 22, 0.34);
+}
+
+/* Right Hero Map Watercolor Composite + 3 Real Clickable Yellow Wooden Arrow Links */
+.hero-art-stage {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin-left: auto;
+}
+.hero-map-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 98%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 98%, transparent 100%);
+}
+.signpost-hitbox {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 900;
+  color: #1F2418;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+.signpost-hitbox:hover {
+  color: #14532D;
+  transform: scale(1.06);
+}
+/* Exact alignment onto the 3 repainted wooden arrow blades on hero-map-cleaned.png (650x322) */
+.sp-1 { left: 65.4%; top: 13.0%; width: 23.4%; height: 11.8%; transform: rotate(-2.5deg); font-size: clamp(0.86rem, 1.85vw, 1.42rem); }
+.sp-2 { left: 63.8%; top: 33.2%; width: 26.8%; height: 11.6%; transform: rotate(-2.0deg); font-size: clamp(0.82rem, 1.6vw, 1.28rem); }
+.sp-3 { left: 67.6%; top: 53.0%; width: 21.6%; height: 12.0%; transform: rotate(-2.2deg); font-size: clamp(0.86rem, 1.8vw, 1.38rem); }
+.sp-1:hover { transform: rotate(-2.5deg) scale(1.06); }
+.sp-2:hover { transform: rotate(-2.0deg) scale(1.06); }
+.sp-3:hover { transform: rotate(-2.2deg) scale(1.06); }
+
+/* Module 03: Scenario Exploration Band */
+.scenario-band {
+  position: relative;
+  padding: 6px 0 22px;
+  background: linear-gradient(180deg, rgba(253,247,235,0) 0%, rgba(235,242,230,0.45) 55%, rgba(253,247,235,0.95) 100%);
+}
+.scenario-mist-bg {
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 50%;
+  max-width: 600px;
+  opacity: 0.72;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.scenario-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 69%) minmax(0, 31%);
+  gap: 20px;
+  align-items: start;
+}
+
+/* Deep green hand-brushed ribbon title */
+.brush-ribbon {
+  display: inline-block;
+  background: linear-gradient(100deg, #275A3A 0%, #316944 55%, #3C784E 100%);
+  color: #FCF9EF;
+  padding: 10px 28px 12px 22px;
+  margin-bottom: 6px;
+  border-radius: 6px 14px 8px 10px;
+  transform: rotate(-1.1deg);
+  box-shadow: 0 3px 10px rgba(20, 83, 45, 0.16);
+  clip-path: polygon(0% 10%, 98% 0%, 100% 22%, 97% 86%, 84% 96%, 40% 93%, 2% 100%, 0% 60%);
+}
+.brush-ribbon h2 {
+  color: #FCF9EF;
+  font-size: clamp(1.12rem, 1.9vw, 1.52rem);
+  line-height: 1.28;
+  margin: 0;
+  font-weight: 800;
+}
+
+.trail-stage {
+  position: relative;
+  padding: 8px 0 6px 112px;
+  min-height: 295px;
+}
+.hiker-art {
+  position: absolute;
+  left: -18px;
+  bottom: 0;
+  width: 136px;
+  height: auto;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+.trail-svg {
+  position: absolute;
+  left: 90px;
+  right: 12px;
+  top: 26px;
+  width: calc(100% - 102px);
+  height: 256px;
+  pointer-events: none;
+  z-index: 0;
+}
+.scenario-rows {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 22px;
+}
+.scenario-row-1,
+.scenario-row-2 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.scenario-row-2 {
+  padding-left: 34px;
+}
+.scenario-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #1A281E;
+  transition: transform 0.18s ease;
+}
+.scenario-node:hover {
+  transform: translateY(-4px);
+  color: var(--brand-green);
+}
+.scenario-node-img {
+  width: 82px;
+  height: 60px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin-bottom: 4px;
+}
+.scenario-node-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.pin-dot {
+  width: 18px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.scenario-node-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #15251A;
+}
+
+/* Torn-edge Cream Paper Decision Ticket Card */
+.ticket-card-wrap {
+  position: relative;
+  padding-top: 18px;
+}
+.ticket-seal-svg {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 2px 4px rgba(16, 41, 29, 0.18));
+}
+.ticket-card {
+  position: relative;
+  background: linear-gradient(180deg, #FBF4DF 0%, #F4E9CC 100%);
+  border: 1px solid #E2D5B3;
+  border-radius: 6px;
+  padding: 28px 20px 30px;
+  box-shadow: var(--shadow-ticket);
+  overflow: hidden;
+  clip-path: polygon(
+    0% 2%, 3% 0%, 8% 2%, 14% 0%, 20% 2%, 28% 0%, 36% 2%, 44% 0%, 52% 2%, 60% 0%, 68% 2%, 76% 0%, 84% 2%, 92% 0%, 100% 2%,
+    98% 12%, 100% 24%, 98% 36%, 100% 48%, 98% 60%, 100% 72%, 98% 84%, 100% 96%,
+    96% 100%, 88% 98%, 80% 100%, 72% 98%, 64% 100%, 56% 98%, 48% 100%, 40% 98%, 32% 100%, 24% 98%, 16% 100%, 8% 98%, 0% 100%,
+    2% 88%, 0% 74%, 2% 60%, 0% 46%, 2% 32%, 0% 18%
+  );
+}
+.ticket-card h3 {
+  text-align: center;
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #10291D;
+  margin: 0 0 14px;
+  position: relative;
+  z-index: 2;
+}
+.ticket-title-span {
+  position: relative;
+  display: inline-block;
+}
+.ticket-title-span::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  bottom: -2px;
+  height: 7px;
+  background: linear-gradient(90deg, rgba(250,204,21,0.15) 0%, #FACC15 35%, #FDE047 85%, rgba(250,204,21,0.1) 100%);
+  border-radius: 99px;
+  z-index: -1;
+}
+.ticket-checklist {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ticket-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #213025;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(138, 122, 82, 0.16);
+}
+.ticket-checklist li:last-child { border-bottom: none; }
+.sq-check {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  background: #36723B;
+  color: #fff;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.ticket-hills-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  opacity: 0.55;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* Module 04 & 05: Soft Parchment Editorial Index Cards */
+.panels-section {
+  padding: 12px 0 14px;
+}
+.panels-row-commerce {
+  display: grid;
+  grid-template-columns: minmax(0, 56%) minmax(0, 44%);
+  gap: 20px;
+  align-items: stretch;
+}
+.panels-row-knowledge {
+  display: grid;
+  grid-template-columns: minmax(0, 52%) minmax(0, 48%);
+  gap: 20px;
+  align-items: stretch;
+}
+.parchment-panel {
+  background: rgba(255, 252, 245, 0.85);
+  border: 1.5px solid #D3D8C8;
+  border-radius: 16px;
+  padding: 18px 22px 16px;
+  box-shadow: 0 2px 8px rgba(16, 41, 29, 0.04);
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #E3E1D4;
+}
+.panel-head-icon {
+  width: 48px;
+  height: 46px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  flex-shrink: 0;
+}
+.panel-head-svg {
+  width: 44px;
+  height: 44px;
+  color: #36723B;
+  flex-shrink: 0;
+}
+.panel-head h2 {
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: #10291D;
+  margin: 0 0 2px;
+}
+.panel-sub {
+  font-size: 0.86rem;
+  color: #465347;
+  margin: 0;
+}
+
+/* Clean 2-col divider list (matching reference exact 6+2 and 4+4 structure!) */
+.index-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 26px;
+}
+.index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.index-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid #E6E3D7;
+  text-decoration: none;
+  color: #18291D;
+  font-weight: 800;
+  font-size: 1rem;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.index-list li:last-child .index-link {
+  border-bottom: none;
+}
+.index-link:hover {
+  color: var(--brand-green);
+  transform: translateX(3px);
+}
+.index-link-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.index-link-icon {
+  width: 22px;
+  height: 22px;
+  color: #356E3C;
+  flex-shrink: 0;
+}
+.chevron {
+  color: #3E4E42;
+  font-size: 1.05rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Right Module 04: Guangsuyun Commercial Card (exact match) */
+.gsy-panel {
+  background: #FCF8EE;
+  border: 1.5px solid #C9D3C0;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(16, 41, 29, 0.04);
+}
+.gsy-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 18px 6px;
+}
+.gsy-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.gsy-brand h2 {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: #10291D;
+  margin: 0;
+}
+.gsy-promo-pill {
+  background: #FDE582;
+  color: #4D3803;
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.gsy-hills-band {
+  position: relative;
+  min-height: 76px;
+  overflow: hidden;
+  background: #FAF6E9;
+}
+.gsy-hills-img {
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+}
+.gsy-profile-btn {
+  position: absolute;
+  right: 16px;
+  top: 10px;
+  background: rgba(255, 252, 245, 0.96);
+  border: 1.5px solid #2D5A37;
+  color: #14361F;
+  border-radius: var(--radius-pill);
+  padding: 5px 15px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(16, 41, 29, 0.08);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.gsy-profile-btn:hover {
+  background: var(--bg-sage-soft);
+  transform: translateY(-1px);
+}
+.gsy-body {
+  padding: 14px 18px 16px;
+  background: #F5F1E3;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.gsy-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #10291D;
+  margin-bottom: 10px;
+}
+.gsy-metrics-box {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #FAF7EE;
+  border: 1.5px dashed #C7C3B2;
+  border-radius: 12px;
+  padding: 16px 8px;
+  text-align: center;
+}
+.gsy-metric {
+  padding: 4px 8px;
+  border-right: 1px dashed #CBC6B6;
+}
+.gsy-metric:last-child { border-right: none; }
+.gsy-metric-k {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #424E42;
+  margin-bottom: 4px;
+}
+.gsy-metric-v {
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #10291D;
+  font-variant-numeric: tabular-nums;
+}
+.gsy-metric-sub {
+  font-size: 0.75rem;
+  color: #3E4E42;
+  margin-top: 2px;
+}
+.gsy-disclosure-foot {
+  margin-top: 10px;
+  font-size: 0.76rem;
+  color: #3A493E;
+  text-align: center;
+  line-height: 1.45;
+}
+.gsy-disclosure-foot a {
+  color: var(--brand-green);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Research & Articles single-column list */
+.research-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.research-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid #E6E3D7;
+  text-decoration: none;
+  color: #18291D;
+  font-weight: 700;
+  font-size: 0.94rem;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.research-list li:last-child .research-link { border-bottom: none; }
+.research-link:hover { color: var(--brand-green); transform: translateX(3px); }
+
+.quick-util-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #C7C2B0;
+  font-size: 0.84rem;
+  color: #3E4E42;
+}
+.quick-util-strip a {
+  color: var(--brand-green);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.quick-util-strip a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile & Tablet Adaptation */
+@media (max-width: 1020px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 14px; }
+  .hero-art-stage { max-width: 580px; margin: 0 auto; }
+  .scenario-layout { grid-template-columns: 1fr; }
+  .panels-row-commerce, .panels-row-knowledge { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .hero-copy { text-align: left; }
+  .hero-cta-btn { width: 100%; }
+  .trail-stage { padding: 8px 0 0 0; min-height: auto; }
+  .hiker-art, .trail-svg, .scenario-mist-bg { display: none; }
+  .scenario-rows { gap: 10px; }
+  .scenario-row-1, .scenario-row-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+    padding-left: 0;
+  }
+  .scenario-node {
+    background: rgba(255, 252, 245, 0.78);
+    border: 1px solid #D9DFCE;
+    border-radius: 14px;
+    padding: 10px 6px;
+  }
+  .scenario-node-img { width: 68px; height: 50px; }
+  .index-cols { grid-template-columns: 1fr; }
+  .gsy-metrics-box { grid-template-columns: 1fr; gap: 10px; }
+  .gsy-metric { border-right: none; border-bottom: 1px dashed #CBC6B6; padding: 8px 4px; }
+  .gsy-metric:last-child { border-bottom: none; }
+}

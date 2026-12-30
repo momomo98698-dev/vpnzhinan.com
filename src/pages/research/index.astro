@@ -1,0 +1,96 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import articlesIndex from '../../data/approved/articles-index.json';
+import research from '../../data/approved/cost-research.json';
+import { itemListSchema } from '../../lib/seo/schema';
+
+const researchListSchema = itemListSchema({
+  name: 'VPN指南原创研究与核心专题索引',
+  description: '可复算研究与核心选购专题入口列表。',
+  path: '/research/',
+  items: [
+    { name: research.title, path: '/research/usage-cost/' },
+    ...articlesIndex.map((a) => ({ name: a.title, path: a.href })),
+  ],
+});
+
+const faq = [
+  { question: '原创研究频道为什么先做成本复算，而不直接发速度排行榜？', answer: '因为消费成本可以基于确认数据库与公开确定性算式完全复现；而在缺乏自有且获授权的多地区监测环境前，强行发布速度与稳定率榜单无法验证且易误导读者。' },
+  { question: '读者如何自行复核本频道的每一项研究结论？', answer: '你可以直接从研究详情页下载完整输出 CSV 与输入模板，并在本地项目目录执行 npm run research:recalculate 重算校验，核对全部假设与局限边界。' },
+  { question: '商业推广品牌能否修改或干预本站的研究结果？', answer: '不能。研究脚本与输入数据均与推广开关物理隔离；在 PROMO_ENABLED=false 无推广构建下，全部研究表格、图表与中位数结果分毫不差。' },
+];
+---
+<TopicLayout
+  title="原创研究与数据方法｜VPN指南（VPN Compass）"
+  h1="原创研究"
+  description="仅发布具备可复算脚本、公开口径与明确局限的研究成果。无授权测试环境时，网络性能结论保持未测/BLOCKED 状态，绝不伪造测速榜单。"
+  path="/research/"
+  topicCode="RESEARCH"
+  groupLabel="原创研究"
+  ogImage="/images/og/research.png"
+  shortAnswer="本站首期原创研究聚焦可验证的消费成本模型（RES-2026-USAGE-COST-01），提供 CSV 数据、输入模板与本地复算脚本；网络性能实测因无授权环境标为 BLOCKED。"
+  badgeVariant="approved"
+  badgeLabel="可复算研究 · 性能未测"
+  evidenceIds={['EV-RES-COST', 'EV-METHOD-V1', 'EV-GOOGLE-HELPFUL']}
+  schemas={[researchListSchema]}
+  faq={faq}
+  toc={[
+    { id: 'published', label: '已发布可复算研究' },
+    { id: 'standard', label: '我们如何界定一项合格研究' },
+    { id: 'blocked-scope', label: '当前哪些方向诚实标为暂缓或未测' },
+    { id: 'articles', label: '首批六大内容与专题入口' },
+  ]}
+  relatedLinks={[
+    { label: '使用频率与消费成本研究', href: '/research/usage-cost/' },
+    { label: 'VPN 费用试算器', href: '/tools/cost/' },
+    { label: '评测方法', href: '/methodology/' },
+    { label: '品牌数据库总览', href: '/brands/' },
+  ]}
+>
+  <section id="published">
+    <h2>已发布可复算研究</h2>
+    <p>与常见的“主观排行榜”或“软文种草合集”不同，VPN 指南的研究频道只收录有明确输入快照、确定性计算公式、开放原始输出表格且允许任何读者在本地重跑核对的项目。</p>
+    <div class="card card-sage">
+      <span class="badge badge-approved">{research.researchId}</span>
+      <h3 style="margin-top:8px;"><a href="/research/usage-cost/">{research.title}</a></h3>
+      <p>{research.sampleDefinition}</p>
+      <p style="font-size:0.88rem;color:var(--ink-muted);">
+        计算版本：v{research.calculationVersion} · 复核日期：{research.reviewDate} · 性能测试：{research.performanceTestsStatus}
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="/research/usage-cost/" class="btn btn-secondary">阅读完整研究 →</a>
+        <a href="/data/usage-cost-study.csv" class="btn btn-outline">下载 CSV 结果 ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="standard">
+    <h2>我们如何界定一项合格的原创研究？</h2>
+    <p>网络消费领域充斥着大量看似专业、实则无法回溯的结论。为了防止把广告宣传或偶然截图包装成行业规律，本站每项正式发布的研究都必须同时满足五条公开纪律：第一，清晰写明样本边界与排除条件（例如为什么要剔除定制离群价与币种混算）；第二，保留原始引用证据和资料快照日期，拒绝把去年的促销价冒充今天实时收银台价；第三，公开全部计算公式与舍入规则，把未知值老实留空而非默填零元；第四，明确列举该研究无法回答的局限范围；第五，将推广位与研究结论严格隔离，确保关闭任何商业合作后输出数字分毫不差。</p>
+    <p>对读者而言，这种克制的好处在于“可质疑、可复算”。如果你觉得某个假设不符合你的个人情况，只需要下载配套输入模板、改掉你的预计使用月份或真实流量倍率，就能立刻算出属于你自己的真实成本结论。</p>
+  </section>
+
+  <section id="blocked-scope">
+    <h2>当前哪些方向诚实标注为暂缓或未执行？</h2>
+    <ul>
+      <li><strong>多地区连续速度、抖动与丢包实测（BLOCKED）：</strong>由于现阶段未部署自有且经明确授权的跨地区监测探针，本站不会编造延迟曲线、稳定率百分比或下载峰值榜单。待具备可核验实验环境后才会单独开题。</li>
+      <li><strong>分市场实时搜索排名追踪（BLOCKED / NOT_RUN）：</strong>直接采样受访问边界限制的市场快照均保留缺口说明，绝不用普通公开网页搜索充当特定地区前十排名。</li>
+      <li><strong>第三方无日志安全审计复核（仅引用已公开报告）：</strong>本站不开展渗透测试，也不替任何服务商担保服务器后端零留存；所有隐私相关说明均区分“服务商自我声明”与“外部独立报告摘要”。</li>
+      <li><strong>搜索量、点击单价与商业转化数据（留空待授权）：</strong>在未接入正式站长授权导出数据之前，相关研究字段严格保持未知，不凭猜测填造热度数值。</li>
+    </ul>
+  </section>
+
+  <section id="articles">
+    <h2>首批六大内容与专题入口</h2>
+    <p>除了上方定量成本研究外，我们同步整理了六个覆盖需求判断、品类区别、免费风险、远程办公、测速方法与隐私审计的核心阅读入口，帮助读者把理论框架和日常选购决定衔接起来。</p>
+    <div class="article-feed" style="display:grid;gap:12px;">
+      {articlesIndex.map((a) => (
+        <a href={a.href} class="card" style="padding:16px;text-decoration:none;">
+          <span class="badge badge-info">{a.category}</span>
+          <h3 style="margin:6px 0 4px;">{a.title}</h3>
+          <p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">{a.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</TopicLayout>

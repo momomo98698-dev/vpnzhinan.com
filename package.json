@@ -1,0 +1,58 @@
+{
+  "name": "vpnzhinan-com",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "VPN指南 (VPN Compass) — vpnzhinan.com 原创需求判断、消费选购、技术知识及研究平台",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/unit.test.mjs",
+    "data:import": "node scripts/import-brands.mjs",
+    "data:validate": "node scripts/validate-data.mjs",
+    "data:audit": "node scripts/audit-data.mjs",
+    "research:recalculate": "node scripts/recalculate-research.mjs",
+    "serp:import": "node scripts/serp-import.mjs",
+    "serp:diff": "node scripts/serp-diff.mjs",
+    "keywords:discover": "node scripts/keywords-discover.mjs",
+    "keywords:expand": "node scripts/keywords-expand-120k.mjs",
+    "keywords:cluster": "node scripts/keywords-cluster.mjs",
+    "keywords:audit": "node scripts/keywords-audit.mjs",
+    "keywords:benchmark": "node scripts/keywords-benchmark.mjs",
+    "pages:matrix": "node scripts/pages-matrix.mjs",
+    "pages:upgrade-plan": "node scripts/pages-matrix.mjs --upgrade-plan",
+    "content:count": "node scripts/content-audit.mjs --count-only",
+    "content:audit": "node scripts/content-audit.mjs",
+    "links:recommend": "node scripts/links-audit.mjs --recommend",
+    "links:graph": "node scripts/links-audit.mjs --graph",
+    "links:audit": "node scripts/links-audit.mjs --audit",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "strict:audit": "node scripts/strict-audit-v43.mjs --enforce",
+    "reports:ch26": "node scripts/generate-ch26-reports.mjs",
+    "cross-site:audit": "node scripts/cross-site-audit.mjs",
+    "privacy:audit": "node scripts/privacy-audit.mjs",
+    "build:preview": "node scripts/build-site.mjs --mode=preview",
+    "build:production": "node scripts/build-site.mjs --mode=production",
+    "build:no-promo": "node scripts/build-site.mjs --mode=no-promo",
+    "build": "npm run build:production",
+    "search:index": "node scripts/search-index.mjs",
+    "preview:serve": "node scripts/preview-server.mjs",
+    "test:e2e": "node scripts/test-e2e.mjs",
+    "growth:weekly": "node scripts/growth-weekly.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "release:check": "node scripts/release-check.mjs",
+    "package:private": "node scripts/package-private-zip.mjs"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "pagefind": "^1.6.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3"
+  }
+}

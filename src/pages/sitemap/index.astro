@@ -1,0 +1,108 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import topics from '../../data/approved/topics-24.json';
+import clientRich from '../../data/approved/client-entities-rich.json';
+import brandProfiles from '../../data/approved/brand-profiles-all.json';
+
+const gA = topics.filter((t) => t.groupId === 'A');
+const gB = topics.filter((t) => t.groupId === 'B');
+const gC = topics.filter((t) => t.groupId === 'C');
+const platformPages = [
+  { name: 'Windows 客户端选型', href: '/clients/windows/' },
+  { name: 'macOS 客户端选型', href: '/clients/macos/' },
+  { name: 'Android 客户端选型', href: '/clients/android/' },
+  { name: 'iOS / iPadOS 客户端选型', href: '/clients/ios/' },
+  { name: 'Linux 客户端选型', href: '/clients/linux/' },
+  { name: 'OpenWrt 软路由组件选型', href: '/clients/openwrt/' },
+];
+const totalIndexable = 14 + 4 + 6 + topics.length + clientRich.clients.length + brandProfiles.profiles.length;
+---
+<TopicLayout
+  title="HTML网站地图｜VPN指南（vpnzhinan.com）"
+  h1="HTML 网站地图"
+  description="VPN指南（vpnzhinan.com）全部公开专题、新增高意图入口、六大平台与 28 款客户端实体档案、原创研究与治理页面的完整总览。"
+  path="/sitemap/"
+  topicCode="SITEMAP"
+  groupLabel="全站导航总览"
+  shortAnswer={`本页列出全站所有已上线公开页面（共 ${totalIndexable} 个可索引规范页，另有 noindex 站内搜索与 404 错误页）。`}
+  badgeVariant="approved"
+  badgeLabel="完整静态 HTML 链接"
+  pagefindIgnore={true}
+>
+  <section>
+    <h2>核心入口与工具</h2>
+    <ul>
+      <li><a href="/">首页 — 我真的需要 VPN 吗？</a></li>
+      <li><a href="/guide/how-to-choose-vpn/">万字核心支柱 — VPN选购完全指南</a></li>
+      <li><a href="/tools/">工具中心</a></li>
+      <li><a href="/tools/chooser/">VPN 类型向导</a></li>
+      <li><a href="/tools/cost/">VPN 费用试算器</a></li>
+      <li><a href="/research/">原创研究总览</a></li>
+      <li><a href="/research/usage-cost/">原创研究 — 使用频率与实际消费成本</a></li>
+      <li><a href="/brands/">品牌资料入口（79 家入库治理说明）</a></li>
+      <li><a href="/brands/guangsuyun/">光速云（JC-001）品牌档案</a></li>
+      <li><a href="/search/">站内搜索（noindex，不入 XML Sitemap）</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>新增高意图知识与计费入口</h2>
+    <ul>
+      <li><a href="/learn/protocols/">协议选型：WireGuard、OpenVPN 与常见代理协议对比</a></li>
+      <li><a href="/learn/dns-leak/">DNS 解析、IPv6 双栈与泄漏核查指南</a></li>
+      <li><a href="/learn/bandwidth-multiplier/">流量倍率、30 天刷新与重置规则全解</a></li>
+      <li><a href="/help/import-subscription/">新手首次导入订阅避坑：保护链接防泄露</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>六大平台客户端专题</h2>
+    <ul>
+      {platformPages.map((p) => <li><a href={p.href}>{p.name}</a></li>)}
+    </ul>
+  </section>
+
+  <section>
+    <h2>第一组：选购与使用专题（A01–A08）</h2>
+    <ul>{gA.map((t) => <li><a href={t.canonicalURL}>{t.topicId} {t.displayName}</a> — {t.primaryKeyword}</li>)}</ul>
+  </section>
+
+  <section>
+    <h2>第二组：使用场景专题（B01–B08）</h2>
+    <ul>{gB.map((t) => <li><a href={t.canonicalURL}>{t.topicId} {t.displayName}</a> — {t.primaryKeyword}</li>)}</ul>
+  </section>
+
+  <section>
+    <h2>第三组：知识导读专题（C01–C08）</h2>
+    <ul>{gC.map((t) => <li><a href={t.canonicalURL}>{t.topicId} {t.displayName}</a> — {t.primaryKeyword}</li>)}</ul>
+  </section>
+
+  <section>
+    <h2>28 款客户端实体核查档案（C01–C28）</h2>
+    <ul>
+      {clientRich.clients.map((c) => (
+        <li><a href={c.canonicalPath}>{c.clientId} {c.name}</a>（{c.platforms.join(' / ')}）— {c.primaryQuestion}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>79 家机场品牌独立档案（JC-001–JC-079）</h2>
+    <ul>
+      <li><a href="/brands/guangsuyun/">JC-001 光速云</a>（主推档案 · 推广组）</li>
+      {brandProfiles.profiles.map((b) => (
+        <li><a href={b.canonicalPath}>{b.brandId} {b.name}</a>（{b.group === 'promo_group' ? '推广组' : '中立非推广'} · {b.planCount} 档）</li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>站点治理页面</h2>
+    <ul>
+      <li><a href="/about/">关于本站</a></li>
+      <li><a href="/disclosure/">商业推广披露</a></li>
+      <li><a href="/privacy/">隐私说明</a></li>
+      <li><a href="/contact/">联系与纠错</a></li>
+    </ul>
+  </section>
+</TopicLayout>

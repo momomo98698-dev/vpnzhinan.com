@@ -1,0 +1,126 @@
+{
+  "executedAt": "2026-12-30",
+  "isolationNote": "合成样本在独立临时库运行并在结束后立即清除，未进入公开页面、正式词库或 Pagefind 索引。",
+  "hardwareAndEnv": {
+    "os": "darwin 22.6.0 (x64)",
+    "cpu": "Intel(R) Core(TM) i7-7820HQ CPU @ 2.90GHz",
+    "cores": 8,
+    "totalRamGB": 16,
+    "nodeVersion": "v24.11.1",
+    "sqliteVersion": "3.50.4"
+  },
+  "rowCountPerRound": 50000,
+  "rounds": 3,
+  "seedBase": 20261230,
+  "peakRssMB": 419.04,
+  "roundResults": [
+    {
+      "round": 1,
+      "rowCount": 50000,
+      "dupReimportInserted": 0,
+      "importMs": 2578.43,
+      "dedupReimportMs": 12.78,
+      "clusterAndMapMs": 3986.54,
+      "ftsBuildMs": 942.01,
+      "filterP50Ms": 0.51,
+      "filterP95Ms": 2.61,
+      "paginationP50Ms": 2.2,
+      "paginationP95Ms": 7.88,
+      "ftsP50Ms": 0.32,
+      "ftsP95Ms": 2.2,
+      "conflictQueryMs": 0.32,
+      "conflictCount": 500,
+      "entityQueryMs": 0.8,
+      "entityCount": 4957,
+      "incrementalUpdate1000Ms": 61.72,
+      "csvExportMs": 1266.81
+    },
+    {
+      "round": 2,
+      "rowCount": 50000,
+      "dupReimportInserted": 0,
+      "importMs": 3479.82,
+      "dedupReimportMs": 12.81,
+      "clusterAndMapMs": 3099.84,
+      "ftsBuildMs": 813.19,
+      "filterP50Ms": 0.22,
+      "filterP95Ms": 0.72,
+      "paginationP50Ms": 1.27,
+      "paginationP95Ms": 2.24,
+      "ftsP50Ms": 0.1,
+      "ftsP95Ms": 0.23,
+      "conflictQueryMs": 0.43,
+      "conflictCount": 500,
+      "entityQueryMs": 0.62,
+      "entityCount": 5001,
+      "incrementalUpdate1000Ms": 31.56,
+      "csvExportMs": 835.4
+    },
+    {
+      "round": 3,
+      "rowCount": 50000,
+      "dupReimportInserted": 0,
+      "importMs": 2533.79,
+      "dedupReimportMs": 12.45,
+      "clusterAndMapMs": 3808.52,
+      "ftsBuildMs": 943.32,
+      "filterP50Ms": 0.35,
+      "filterP95Ms": 2.62,
+      "paginationP50Ms": 2.25,
+      "paginationP95Ms": 5.55,
+      "ftsP50Ms": 0.23,
+      "ftsP95Ms": 0.47,
+      "conflictQueryMs": 0.17,
+      "conflictCount": 500,
+      "entityQueryMs": 0.4,
+      "entityCount": 5116,
+      "incrementalUpdate1000Ms": 66.19,
+      "csvExportMs": 830.82
+    }
+  ],
+  "budgets": [
+    {
+      "metric": "50000行批量导入",
+      "budget": "< 60000 ms",
+      "actualMax": "3479.82 ms",
+      "status": "PASS"
+    },
+    {
+      "metric": "常规索引筛选 P95",
+      "budget": "<= 300 ms",
+      "actualMax": "2.62 ms",
+      "status": "PASS"
+    },
+    {
+      "metric": "分页查询 P95",
+      "budget": "<= 200 ms",
+      "actualMax": "7.88 ms",
+      "status": "PASS"
+    },
+    {
+      "metric": "50000行 CSV 导出",
+      "budget": "< 30000 ms",
+      "actualMax": "1266.81 ms",
+      "status": "PASS"
+    },
+    {
+      "metric": "完整离线聚类与映射",
+      "budget": "< 300000 ms",
+      "actualMax": "3986.54 ms",
+      "status": "PASS"
+    },
+    {
+      "metric": "峰值内存 RSS",
+      "budget": "<= 1024 MB",
+      "actualMax": "419.04 MB",
+      "status": "PASS"
+    },
+    {
+      "metric": "重复导入幂等（新增=0）",
+      "budget": "0",
+      "actualMax": "0",
+      "status": "PASS"
+    }
+  ],
+  "overallStatus": "PASS"
+}

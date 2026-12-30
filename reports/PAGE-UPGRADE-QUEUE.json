@@ -1,0 +1,33 @@
+{
+  "updatedAt": "2026-12-30",
+  "queue": [
+    {
+      "queueId": "UP-01",
+      "url": "/pricing/",
+      "priority": "P1",
+      "reason": "补充 USD 与 CNY 分币种真实核验后扩展报价样本",
+      "status": "queued"
+    },
+    {
+      "queueId": "UP-02",
+      "url": "/clients/",
+      "priority": "P1",
+      "reason": "按官方仓库发布记录补证六平台独立实机核验表",
+      "status": "queued"
+    },
+    {
+      "queueId": "UP-03",
+      "url": "/brands/guangsuyun/",
+      "priority": "P1",
+      "reason": "如获授权测试环境，补入可比晚高峰实测样本并复核退款政策",
+      "status": "blocked_no_env"
+    },
+    {
+      "queueId": "UP-04",
+      "url": "/use/light/",
+      "priority": "P2",
+      "reason": "待有授权 SERP 后补充台湾繁体术语对照版本",
+      "status": "queued"
+    }
+  ]
+}

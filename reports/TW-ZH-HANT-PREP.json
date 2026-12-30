@@ -1,0 +1,10 @@
+{
+  "updatedAt": "2026-12-30",
+  "market": "zh-TW (P1)",
+  "status": "PREPARED_NOT_PUBLISHED",
+  "glossaryEntries": 10,
+  "candidateQueriesTW": 6,
+  "serpSnapshotStatus": "BLOCKED",
+  "searchVolumeKnown": false,
+  "note": "已建立台湾繁体中文独立术语对照与候选队列，不混入简体中文词库，不生成未验证的繁体薄页。"
+}

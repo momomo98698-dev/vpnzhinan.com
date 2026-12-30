@@ -1,0 +1,135 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import research from '../../data/approved/cost-research.json';
+
+const agg = research.dbAggregate;
+const faq = [
+  { question: 'VPN 一个月到底多少钱算合理？', answer: '根据项目方确认库 V4.1.1（仅 CNY 无冲突非定制报价，不含 USD）的中位数统计：常规月付档中位数为 40.00 元/月，年付首付中位数为 97.50 元/年（折合 8.13 元/月，但通常不可单月购买），一次性总量包中位数为 149.00 元/次。不同服务类型、流量与审计标准不可直接混比。' },
+  { question: '美元计价和人民币计价怎么放在一起比？', answer: '本站默认按币种严格分组，不直接混排或使用无日期的固定汇率。若需要跨币种比较，请在费用试算器中按当日可核实的真实付款汇率分开核算。' },
+  { question: '为什么特价年付有时反而不算在“真实月付”排名里？', answer: '因为很多年付档根本不支持单月购买，用户在下单瞬间必须一次性付清整年现金并承担全年存续风险。将其折算月均混进可单月停付榜单会严重扭曲消费者预期。' },
+];
+---
+<TopicLayout
+  title="VPN价格与套餐成本｜首付、折算月均与实际月付中位数 — VPN指南"
+  h1="VPN 套餐价格：先看首付，再算月均"
+  description="拆解 VPN 和代理订阅的常见价格结构：严格区分首次付款总额、折算月均与真实单月可购资格，公开私有库 CNY 与 USD 独立币种中位数分布。"
+  path="/pricing/"
+  topicCode="A05"
+  groupLabel="选购与使用 · T / P0"
+  ogImage="/images/og/pricing.png"
+  shortAnswer="看价格必须同时看四个数字：币种、今日首付总额、最低付款周期、次期续费金额。年付 96 元折合 8 元/月，但不能放进“真实月付榜”；一次性总量包不虚构周期月均价。"
+  evidenceIds={['EV-CALC-V1.1', 'EV-REF-PROTON', 'EV-DB-JC-001', 'EV-RES-COST']}
+  faq={faq}
+  toc={[
+    { id: 'formula', label: '看懂套餐价的三个核心公式' },
+    { id: 'four-numbers', label: '结账前必须核对的四个价格字段' },
+    { id: 'median', label: 'CNY 报价中位数与 USD 独立分组' },
+    { id: 'unit-trap', label: '别用“每吉字节单价”独自决定买什么' },
+    { id: 'outliers', label: '为什么统计前要剔除冲突档与定制极值' },
+    { id: 'currency', label: '容易被忽略的四项附加支出' },
+    { id: 'verify-checkout', label: '比价时的三条防误导纪律' },
+    { id: 'budget-bands', label: '按预算上限反推合理选型区间' },
+  ]}
+  relatedLinks={[
+    { label: '打开 VPN 费用试算器', href: '/tools/cost/' },
+    { label: '月付与年付临界分析', href: '/billing/' },
+    { label: '使用频率与消费成本研究', href: '/research/usage-cost/' },
+    { label: '光速云 7 条套餐核对', href: '/brands/guangsuyun/' },
+    { label: '流量倍率与重置规则全解', href: '/learn/bandwidth-multiplier/' },
+  ]}
+>
+  <section id="formula">
+    <h2>看懂套餐价的三个核心公式</h2>
+    <p>消费者在对比 VPN 与代理订阅价格时，最常犯的错误就是把不同计费周期、不同计费口径甚至不同货币的数字直接拿来排大小。只要统一使用下面三个简单透明的算式，就能把绝大多数营销页里包装出来的视觉错觉还原成真实账单。</p>
+    <ul>
+      <li><strong>周期月均折算</strong> = 同周期应付总额 ÷ 包含月数（例如 96 ÷ 12 = 8.00 元/月，仅作摊销参考，不代表可单月支付）。</li>
+      <li><strong>实际使用月成本</strong> = 覆盖实际所需期限的应付总额 ÷ 实际使用月份（例如买 96 元年付只用 3 个月，实际月成本为 <strong>32.00 元/月</strong>）。</li>
+      <li><strong>流量倍率计费</strong> = 实际传输量 × 适用倍率（例如 10 GB × 2 倍 = 20 GB；已计费 20 GB 不再重复乘）。</li>
+    </ul>
+    <p>如果你手里正拿着两三家候选套餐拿不准主意，可以直接把首付、月份和预计消耗填进工具：<a href="/tools/cost/" class="btn btn-primary">用费用试算器套入真实数字 →</a></p>
+  </section>
+
+  <section id="four-numbers">
+    <h2>除了标牌大字，结账前必须同时核对这四个价格字段</h2>
+    <p>真正决定你会为这项服务花多少钱的，从来不是卡片正中央用加粗彩字印出来的那个最小数字，而是以下四个彼此牵制的字段：</p>
+    <ol>
+      <li><strong>结算币种：</strong>明确究竟是人民币、美元还是欧元，不同货币各自核算，同时留意海外卡货币转换或支付通道本身有没有额外手续费。</li>
+      <li><strong>今日首付总额：</strong>此时此刻点击确认付款后，真实从账户划走的总金额是多少。如果写着“月均几元”但收银台跳出整年甚至两年扣款总价，你承担的现金占用就是后者而非前者。</li>
+      <li><strong>最低可购周期：</strong>这项优惠是否允许先只买一个月试试水？如果某档位限定必须整年起购，哪怕它的月均数字漂亮到令人心动，也绝对没有资格混进“真实月付价格对比榜”。</li>
+      <li><strong>次期续费条件：</strong>第一期用完以后，自动扣费或手动续费究竟按今天的首单折扣价算，还是默默恢复到更高的标牌原价？在公开页找不到续费价格时，一律按“待核验”保守记录，切忌默认明年照旧打折。</li>
+    </ol>
+  </section>
+
+  <section id="median">
+    <h2>项目方确认库 V4.1.1 无冲突 CNY 报价分布</h2>
+    <p>统计口径：已排除 {agg.excludedConflictsCount} 条双值/冲突档位、{agg.excludedCustomCount} 条定制/展示价档位与 USD 报价。数据快照日期：<code>{research.dataSnapshotDate}</code>（非实时收银台报价）。从分布规律能清楚看到：市场里的单月付门槛明显高于年付的折算月均，而那份价差实质上正是你购买“随时停付、即时止损自由权”所支付的流动性溢价。</p>
+    <div tabindex="0" role="region" aria-label="CNY 套餐报价中位数" class="table-wrapper">
+      <table>
+        <caption>CNY 分周期报价中位数（仅作市场标价区间参考，不代表性能优劣）</caption>
+        <thead><tr><th>计费类型</th><th>有效样本</th><th>首付中位数</th><th>折算月均中位数</th><th>关键限制</th></tr></thead>
+        <tbody>
+          <tr><th>年付（周期）</th><td>{agg.annualCount}</td><td>{agg.annualFirstPaymentMedian} 元/年</td><td>{agg.annualMonthlyEqMedian} 元/月</td><td>多数不支持单月购买</td></tr>
+          <tr><th>月付（周期）</th><td>{agg.monthlyCount}</td><td>{agg.monthlyFirstPaymentMedian} 元/月</td><td>{agg.monthlyFirstPaymentMedian} 元/月</td><td>试错现金成本低</td></tr>
+          <tr><th>一次性总量包</th><td>{agg.onetimeCount}</td><td>{agg.onetimeFirstPaymentMedian} 元/次</td><td>—（不虚构）</td><td>受总量与存续期限制</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>USD 独立币种分组（不与 CNY 混算）</h3>
+    <p>来自私有库 V4.1.1 中 {research.usdAggregate.brandCount} 个美元计价品牌（共 {research.usdAggregate.offerCount} 条报价分支），未附加无来源汇率换算。保持不同币种分组独立呈现，可以避免无日期的固定汇率在日后产生误导性的跨币种排序：</p>
+    <div tabindex="0" role="region" aria-label="USD 报价分组统计表" class="table-wrapper">
+      <table>
+        <caption>USD 报价区间（原币种展示，快照：{research.dataSnapshotDate}）</caption>
+        <thead><tr><th>付款周期</th><th>分支数</th><th>最低标价</th><th>最高标价</th><th>中位数</th></tr></thead>
+        <tbody>
+          {research.usdAggregate.periods.map((u) => (
+            <tr>
+              <th>{u.billingPeriod}</th>
+              <td>{u.count}</td>
+              <td>${u.minUSD.toFixed(2)}</td>
+              <td>${u.maxUSD.toFixed(2)}</td>
+              <td>${u.medianUSD.toFixed(2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="unit-trap">
+    <h2>为什么不能单凭“每吉字节几分钱”决定下单？</h2>
+    <p>部分老用户喜欢把套餐总价除以标称流量，算一个“每吉字节成本”来评选性价比冠军。这个指标只有在两个严格前提下才成立：第一，你真的用得完接近全部的额度，否则每吉字节再便宜，月底自动清零的那九成容量依然是你白白送出去的钱；第二，两个套餐在可用性、节点倍率、审计透明度与售后响应上处于同一水平线。</p>
+    <p>举个直白例子：如果你一个月最多只用二十吉字节，那么一份“每月三百吉字节、收费六十元”的套餐哪怕折算单价只有两毛一吉字节，对你而言实际支付的每吉字节有效成本却高达三元；反过来，一份“每月五十吉字节、收费二十五元”的方案虽然名义单价看似高了一倍多，却帮你整整省下了三十五元实实在在的现金。消费决策永远应该以“覆盖我真实需求的总现金最低”为核心，而非追求用不上的账面大数字。</p>
+  </section>
+
+  <section id="outliers">
+    <h2>透明统计为什么必须先剔除双值冲突与定制极值？</h2>
+    <p>许多非严谨的价格总结喜欢把表格里能抓到的所有数字一股脑丢进去算个平均数。但在实际数据库审计中，你会频繁碰到两类会彻底扭曲常识的脏样本：一是页面写着“定制企业专线联系客服”、却在后端填了一个极大占位价格（甚至五位数）的展示项，只要混进十条普通个人套餐，平均数就会立刻飙升数倍；二是标注为“待核验、未知或零元测试”的特殊记录，如果误当成零元免费放进计算，又会把整体均价硬生生拉低。</p>
+    <p>正因如此，本站不仅在数据导入阶段把双值冲突行全部打上冻结标签、禁止它们混入公开比价，还在汇总统计里优先采用对极端离群值更稳健的“中位数”而不是容易被一两条奇葩报价带偏的“算术平均数”。当你阅读其他网站的行业均价报道时，不妨顺手多问一句：它有没有排除未核实项、定制价与不同币种？</p>
+  </section>
+
+  <section id="currency">
+    <h2>容易被忽略的四项附加支出</h2>
+    <p>对比套餐标牌价之后，记得再检查这四处常被藏在角落里的真实开销：</p>
+    <ol>
+      <li><strong>第三方客户端费用：</strong>部分苹果移动端代理客户端需在商店另行买断或按年订阅，它属于本地工具费用，与节点服务订阅分开计收。</li>
+      <li><strong>手续费与汇率差：</strong>跨境外币银行卡、不同地区应用商店税费及第三方支付网关可能叠加数个百分点的真实扣款差额。</li>
+      <li><strong>流量重置费用：</strong>部分周期套餐在月度额度提前耗尽后，手动重置需要再付一次接近整期月费的补充成本。</li>
+      <li><strong>续费恢复原价：</strong>首单促销优惠往往仅适用于首次购买，若忘记提前核对次期续费金额或关闭自动扣费，第二期账单常会出现明显跳涨。</li>
+    </ol>
+  </section>
+
+  <section id="verify-checkout">
+    <h2>实际比价时的三条防误导纪律</h2>
+    <ul>
+      <li><strong>同币种、同周期、同需求对比：</strong>绝不把美元按年大包与人民币可停月付排成同一个高低榜单；如果确实需要换算，自己填上当日真实银行结算汇率并注明日期。</li>
+      <li><strong>未知首付永远不当作零元：</strong>碰到只写“限时特惠”或需要注册登录才能看价的条目，先记录为待核验，不凭猜测填数进对比表。</li>
+      <li><strong>保留结账瞬间快照：</strong>真正决定付款时顺手保存一份结算金额、包含月数、流量限制、优惠排除条件与退款说明截图，日后遇上扣费争议或规则调整时才拿得出实打实的核对依据。</li>
+    </ul>
+  </section>
+
+  <section id="budget-bands">
+    <h2>换个更务实的比价起点：先定预算上限，再反推套餐形态</h2>
+    <p>与其在几十家品牌的报价表里来回刷花眼，不如先在心里定下全年愿意为此支出的最高现金上限。如果全年预算严格为零，那就只考虑合规透明品牌的有限免费档或直接维持直连与手机热点，绝不碰来历不明的“无限免费”应用；如果全年预算控制在几十元至百元出头且使用分散，可以重点核对单月可停方案在真正需要月份的累计总价，以及低价年付小包或一次性总量包的适用前提和停服风险；如果每月都有高频办公、多设备协同与严格隐私审计要求，则应留出足够预算覆盖具备清晰注册主体、定期独立审计与书面退款条款的正规月付或确认合算后的年付服务。先定承受上限，再挑匹配形态，远比追逐各种限时倒计时促销更不容易后悔。</p>
+  </section>
+</TopicLayout>

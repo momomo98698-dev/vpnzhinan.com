@@ -1,0 +1,20 @@
+{
+  "events": [
+    {
+      "eventId": "ALG-2026-REF-01",
+      "engine": "Google",
+      "category": "core_update_watch",
+      "date": null,
+      "status": "monitoring_template_only",
+      "note": "无在线自动拉取授权，仅保留本地手工登记结构"
+    },
+    {
+      "eventId": "ALG-2026-REF-02",
+      "engine": "Bing",
+      "category": "webmaster_guideline_review",
+      "date": "2026-12-30",
+      "status": "guideline_registered",
+      "note": "遵循 Bing Webmaster Guidelines，严禁隐藏内容与伪造评分"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "snapshotDate": "2026-12-27",
+  "verificationStatus": "approved",
+  "verificationSource": "project_owner",
+  "stats": {
+    "totalBrands": 79,
+    "promoBrands": 34,
+    "nonPromoBrands": 45,
+    "totalPlans": 560,
+    "promoPlans": 267,
+    "nonPromoPlans": 293,
+    "totalOffers": 716,
+    "promoLinksCount": 34,
+    "nonPromoLinksCount": 0,
+    "p0PlanConflicts": 14,
+    "rawBlocksParsed": 79
+  },
+  "publicProfiles": [
+    {
+      "brandId": "JC-001",
+      "name": "光速云",
+      "path": "/brands/guangsuyun/",
+      "serviceType": "代理订阅服务（机场）",
+      "promoEnabled": true,
+      "measurementStatus": "not_tested",
+      "planCount": 7
+    }
+  ],
+  "stagedPolicy": "数据库其余 78 家档案（33 家推广组与 45 家中立非推广组）已按稳定 ID 完整导入私有 SQLite 台账并完成对账与冲突冻结。因缺乏独立实测与完整核验条款，本期不机械生成 79 个同模板公开评测页，仅在后续获得独立价值与核验证据后按批次开放。"
+}

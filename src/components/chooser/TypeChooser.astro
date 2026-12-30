@@ -1,0 +1,286 @@
+---
+/**
+ * Local-only transparent VPN service type chooser.
+ * Imports the exact pure rule engine (v1.1.0) tested in unit tests.
+ * Zero promotional weight. Zero data collection. Full no-JS fallback table.
+ */
+---
+<div class="card" id="chooser-app">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+    <div>
+      <span class="badge badge-approved">规则版本 v1.1.0 · 零商业权重</span>
+      <span class="badge badge-info">仅本地运行 · 不上传配置</span>
+    </div>
+    <button type="button" id="chooser-reset" class="btn btn-outline" style="min-height:38px;padding:6px 14px;font-size:0.88rem;">重置选项</button>
+  </div>
+
+  <form id="chooser-form" novalidate>
+    <div class="field-grid">
+      <div class="field">
+        <label for="ch-purpose">1. 使用目的（必填）</label>
+        <select id="ch-purpose" name="purpose">
+          <option value="">— 请选择 —</option>
+          <option value="none_or_unsure">暂无明确需求 / 先了解看看</option>
+          <option value="curiosity">单纯好奇概念，日常浏览无障碍</option>
+          <option value="public_wifi_only">公共 Wi-Fi 与日常隐私加密</option>
+          <option value="work_remote">远程办公 / 访问公司内网</option>
+          <option value="routing_flex">需要规则分流、多地区节点与第三方客户端</option>
+          <option value="game_accel">联机游戏延迟优化 / 单一应用加速</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="ch-scenario">2. 主要使用场景（必填）</label>
+        <select id="ch-scenario" name="scenario">
+          <option value="">— 请选择 —</option>
+          <option value="public_wifi">公共网络（咖啡厅/酒店/机场）</option>
+          <option value="work">远程办公 / 团队内网</option>
+          <option value="meeting">视频会议 / 实时通话</option>
+          <option value="devices">多台设备同时使用</option>
+          <option value="mobile">手机为主（iOS / Android）</option>
+          <option value="home">家庭网络 / 路由器覆盖</option>
+          <option value="travel">短期出差 / 旅行</option>
+          <option value="light">轻度偶发使用（一年几次）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="ch-frequency">3. 使用频率（必填）</label>
+        <select id="ch-frequency" name="frequency">
+          <option value="">— 请选择 —</option>
+          <option value="rare">偶发（一年累计 1–3 个月）</option>
+          <option value="seasonal">阶段性（4–6 个月或按需）</option>
+          <option value="daily">长期高频（全年 9–12 个月）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="ch-os">4. 设备系统</label>
+        <select id="ch-os" name="os">
+          <option value="Windows / macOS">Windows / macOS 电脑</option>
+          <option value="iOS / Android">iOS / Android 手机</option>
+          <option value="电脑 + 手机混用">电脑 + 手机混用</option>
+          <option value="Linux">Linux 桌面/终端</option>
+          <option value="OpenWrt / 路由器">OpenWrt / 路由器</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="ch-budget">5. 预算倾向</label>
+        <select id="ch-budget" name="budget">
+          <option value="low">低预算 / 按实际使用付费</option>
+          <option value="mid">适中（重视条款与退款）</option>
+          <option value="zero">零预算（希望免费）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="ch-devices">6. 设备数量</label>
+        <select id="ch-devices" name="deviceCount">
+          <option value="single">1–2 台个人设备</option>
+          <option value="multi">3 台以上或家庭共用</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="ch-skill">7. 客户端与配置管理能力</label>
+        <select id="ch-skill" name="skill">
+          <option value="beginner">希望开箱即用、尽量少配置</option>
+          <option value="intermediate">愿意导入基础订阅或修改开关</option>
+          <option value="advanced">熟悉 Clash/Mihomo、sing-box 规则分流</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="ch-privacy">8. 隐私与审计要求</label>
+        <select id="ch-privacy" name="privacy">
+          <option value="standard">基础加密与清晰条款即可</option>
+          <option value="high_audit">需要公开的独立第三方无日志审计报告</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="ch-employer">9. 是否已有单位/学校提供的网络服务</label>
+        <select id="ch-employer" name="hasEmployerNetwork">
+          <option value="no">没有 / 纯个人使用</option>
+          <option value="yes">有，且本次涉及办公/校园资料</option>
+          <option value="yes_required">单位明确要求使用授权企业网络</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="ch-app">10. 特定应用功能需求</label>
+        <select id="ch-app" name="specificAppNeed">
+          <option value="none">无特殊单一应用要求</option>
+          <option value="rules_clash">需要 YAML 分流规则 / TUN 模式</option>
+          <option value="game">仅用于联机游戏低延迟加速</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <button type="submit" id="chooser-submit" class="btn btn-primary">生成判断结果</button>
+      <span style="font-size:0.84rem;color:var(--ink-muted);">结果完全在当前浏览器计算，不会收集账号、密码或订阅地址。</span>
+    </div>
+  </form>
+
+  <div
+    id="chooser-output"
+    role="region"
+    aria-live="polite"
+    aria-label="类型向导判断结果"
+    style="margin-top:24px;display:none;"
+  ></div>
+</div>
+
+<!-- No-JS static decision fallback table -->
+<section style="margin-top:28px;" id="static-matrix">
+  <h2>无脚本静态需求判断表（无 JavaScript 可直接对照）</h2>
+  <div tabindex="0" role="region" aria-label="六类判断结果静态对照表" class="table-wrapper">
+    <table>
+      <caption>VPN 类型向导六大输出分支与适用边界（v1.1.0）</caption>
+      <thead>
+        <tr>
+          <th>判断结果</th>
+          <th>典型适用情形</th>
+          <th>主要排除理由</th>
+          <th>下一步入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>当前无需明确购买</th>
+          <td>仅浏览常规 HTTPS 网站、暂无明确痛点或单纯好奇</td>
+          <td>避免为概念焦虑支付年付闲置成本</td>
+          <td><a href="/guide/how-to-choose-vpn/">选购完全指南</a></td>
+        </tr>
+        <tr>
+          <th>优先咨询单位提供的网络服务</th>
+          <td>需要访问公司/学校内网、代码库、财务或受管办公系统</td>
+          <td>个人服务无法替代单位证书/合规授权</td>
+          <td><a href="/use/work/">远程办公专题</a></td>
+        </tr>
+        <tr>
+          <th>考虑个人商业 VPN</th>
+          <td>重视公共 Wi-Fi 防护、开箱客户端、公开无日志审计与退款窗口</td>
+          <td>不适合复杂自建 YAML 分流规则需求</td>
+          <td><a href="/vpn/">VPN 推荐</a></td>
+        </tr>
+        <tr>
+          <th>进一步比较代理订阅服务</th>
+          <td>需要多地区节点、规则分流、开源客户端灵活性，或低频按量包</td>
+          <td>若把独立第三方安全审计作为硬性前提，需审慎核查</td>
+          <td><a href="/vpn-vs-airport/">VPN 与机场</a></td>
+        </tr>
+        <tr>
+          <th>考虑特定用途的网络加速服务</th>
+          <td>唯一目标集中在联机游戏区服延迟与丢包优化</td>
+          <td>通用隐私 VPN 往往拖慢非目标进程流量</td>
+          <td><a href="/learn/proxy/">代理与加速器区别</a></td>
+        </tr>
+        <tr>
+          <th>现有信息不足</th>
+          <td>关键项缺失或需求彼此冲突（如“零预算”且“高审计要求”）</td>
+          <td>禁止在信息不足时默认推荐付费服务</td>
+          <td><a href="/methodology/">评测与判断依据</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  import { evaluateServiceType } from '../../lib/decisions/chooser.mjs';
+
+  const form = document.getElementById('chooser-form') as HTMLFormElement | null;
+  const output = document.getElementById('chooser-output');
+  const resetBtn = document.getElementById('chooser-reset');
+
+  function esc(str: string) {
+    return String(str)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function renderResult(res: ReturnType<typeof evaluateServiceType>) {
+    if (!output) return;
+    const toneClass =
+      res.outcomeId === 'no_purchase'
+        ? 'badge-neutral'
+        : res.outcomeId === 'employer_network'
+        ? 'badge-info'
+        : res.outcomeId === 'insufficient_info'
+        ? 'badge-warn'
+        : 'badge-approved';
+
+    output.style.display = 'block';
+    output.innerHTML = `
+      <div class="card-sage" style="border:2px solid var(--brand-green);border-radius:var(--radius-lg);padding:22px;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+          <span class="badge ${toneClass}">${esc(res.badge)}</span>
+          <span class="badge badge-neutral">规则 v${esc(res.ruleVersion)} · 推广权重: 无</span>
+        </div>
+        <h3 style="font-size:1.45rem;margin-bottom:8px;">${esc(res.outcomeLabel)}</h3>
+        <p style="font-size:1rem;">${esc(res.summary)}</p>
+
+        ${res.conflicts.length ? `<div class="callout callout-warn"><div class="callout-title">检测到条件冲突</div><ul>${res.conflicts.map((c: string) => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}
+
+        <div class="grid-12" style="gap:16px;margin-top:14px;">
+          <div style="grid-column:span 6;background:#fff;border:1px solid var(--border-sage);border-radius:12px;padding:14px;">
+            <h4 style="margin-bottom:6px;">判断理由</h4>
+            <ul style="margin:0;padding-left:1.2em;">${res.reasons.map((r: string) => `<li>${esc(r)}</li>`).join('')}</ul>
+          </div>
+          <div style="grid-column:span 6;background:#fff;border:1px solid var(--border-sage);border-radius:12px;padding:14px;">
+            <h4 style="margin-bottom:6px;">排除原因 / 不适用条件</h4>
+            <ul style="margin:0;padding-left:1.2em;">${[...res.excludedReasons, ...res.nonApplicable].map((r: string) => `<li>${esc(r)}</li>`).join('')}</ul>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;background:#FFFDF5;border:1px solid var(--border-paper);border-radius:12px;padding:14px;">
+          <p style="margin:0 0 6px;"><strong>适用范围：</strong>${esc(res.scope.join('；'))}</p>
+          <p style="margin:0 0 6px;"><strong>预估支出计算依据：</strong>${esc(res.costBasis)}</p>
+          <p style="margin:0;"><strong>下单前需核实的问题：</strong>${esc(res.verifyQuestions.join(' / '))}</p>
+        </div>
+
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
+          ${res.nextLinks.map((l: { label: string; href: string }) => `<a href="${esc(l.href)}" class="quick-pill">${esc(l.label)} →</a>`).join('')}
+        </div>
+      </div>
+    `;
+    // Responsive fallback for the 2-col inline summary on narrow viewports
+    if (window.innerWidth <= 720) {
+      output.querySelectorAll('[style*="grid-column:span 6"]').forEach((el) => {
+        (el as HTMLElement).style.gridColumn = 'span 12';
+      });
+    }
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const res = evaluateServiceType({
+      purpose: String(fd.get('purpose') || ''),
+      scenario: String(fd.get('scenario') || ''),
+      frequency: String(fd.get('frequency') || ''),
+      os: String(fd.get('os') || ''),
+      budget: String(fd.get('budget') || ''),
+      deviceCount: String(fd.get('deviceCount') || ''),
+      skill: String(fd.get('skill') || ''),
+      privacy: String(fd.get('privacy') || ''),
+      hasEmployerNetwork: String(fd.get('hasEmployerNetwork') || ''),
+      specificAppNeed: String(fd.get('specificAppNeed') || ''),
+    });
+    renderResult(res);
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    form?.reset();
+    if (output) {
+      output.style.display = 'none';
+      output.innerHTML = '';
+    }
+  });
+</script>

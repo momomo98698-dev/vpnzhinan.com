@@ -1,0 +1,158 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import ResearchCharts from '../../../components/research/ResearchCharts.astro';
+import research from '../../../data/approved/cost-research.json';
+import { datasetSchema } from '../../../lib/seo/schema';
+
+const agg = research.dbAggregate;
+const faq = [
+  { question: '为什么本项成本研究坚持把 CNY 和 USD 分开统计而不直接合并排名？', answer: '因为跨币种直接混算或使用无日期固定汇率会导致报价失真。本站对确认库中 USD 分支单独成表，确保读者只在同币种、同周期、同规则口径下比较。' },
+  { question: '全年只用 1 至 3 个月时，研究结论倾向哪种计费方式？', answer: '在 25 元/月可停档对比 99 元/年档的样例下，1–3 个月内月付累计支出（25–75 元）明显低于年付整年首付（99 元），还能规避后续 9–11 个月的闲置预付损失与存续风险。' },
+  { question: '如果节点倍率为 2×，本研究里的可行性阈值会怎样变化？', answer: '按实际传输量 × 倍率 = 扣减额计算，2× 节点会让 69GB/月套餐的实际可传输内容减半至 34.5GB，一次性 247GB 包实际可传输内容缩水至 123.5GB，须用试算器按真实倍率重算。' },
+];
+---
+<TopicLayout
+  title="使用频率与消费成本原创研究｜RES-2026-USAGE-COST-01 — VPN指南"
+  h1="不同使用频率与付款周期如何影响实际消费成本"
+  description="基于项目方确认数据库（V4.1.1）无冲突 CNY 报价与 JC-001 三类典型计费档，复算 1–12 个月实际现金支出、临界区间、闲置预付成本与风险边界。"
+  path="/research/usage-cost/"
+  topicCode={research.researchId}
+  groupLabel="原创成本研究"
+  ogImage="/images/og/research.png"
+  shortAnswer="全年仅用 1–3 个月时，按月可停档（25元/月）现金支出低于年付（99元/年）；从第 4 个月起，若月用量 ≤69GB，年付总支出开始低于月付。一次性总量包在“长跨度低总量”下避免闲置流失，但超额需另行补购。"
+  updatedAt={research.reviewDate}
+  badgeVariant="approved"
+  badgeLabel="可复算 · 含 CSV 下载"
+  evidenceIds={['EV-DB-JC-001-P01', 'EV-DB-JC-001', 'EV-CALC-V1.1', 'EV-RES-COST']}
+  faq={faq}
+  limitations={research.limitations}
+  schemas={[
+    datasetSchema({
+      name: research.title,
+      description: research.sampleDefinition,
+      path: '/research/usage-cost/',
+      distributionUrl: '/data/usage-cost-study.csv',
+    }),
+  ]}
+  toc={[
+    { id: 'bg', label: '研究背景与核心问题' },
+    { id: 'findings', label: '核心发现' },
+    { id: 'charts', label: '可视化复算图（G15/G13）' },
+    { id: 'db-stats', label: '私有库 CNY 报价分布' },
+    { id: 'curve-read', label: '如何读懂临界月份与闲置成本曲线' },
+    { id: 'matrix', label: '完整无脚本复算表' },
+    { id: 'sensitivity', label: '流量倍率与优惠资格的敏感性讨论' },
+    { id: 'method', label: '方法、假设与复算脚本' },
+  ]}
+  relatedLinks={[
+    { label: '打开费用试算器自定义输入', href: '/tools/cost/' },
+    { label: '轻度使用专题', href: '/use/light/' },
+    { label: '月付与年付', href: '/billing/' },
+    { label: '光速云品牌档案', href: '/brands/guangsuyun/' },
+  ]}
+>
+  <section id="bg">
+    <h2>研究背景：为什么我们决定先做“消费成本复算”，而非虚假测速榜？</h2>
+    <p>打开网络服务选购文章，最常见的两种写法是：一种照搬商家标称月均单价拼凑一张“省钱榜”，却对整年首付金额和流量清零规则只字不提；另一种放上几张来源不明的节点速度截图，声称替读者测出了全网最快方案。但在真实世界里，跨地域延迟与吞吐极度依赖个人宽带运营商和实时环境，缺乏多点长期授权监测节点时强行发布“性能冠军”，既不可复现也容易误导读者。</p>
+    <p>相比之下，消费成本结构却是一门完全可以公开复算、由读者自行检验的硬账。只要把同一套确认数据库里的真实计费规则输入确定性函数，不论谁在何时运行复算脚本，都会得到完全一致的结果。本项原创研究正是围绕消费者最容易买亏的问题展开：当你一年只使用一个月、三个月、六个月或者满十二个月，并且月均流量从轻度十吉字节跨到重度一百吉字节以上时，月付周期档、低价年付档和一次性总量包各自会带来怎样的真实总支出与闲置预付损失？</p>
+  </section>
+
+  <section id="findings">
+    <h2>核心发现</h2>
+    <p>下列发现直接来源于项目方确认库快照与确定性算式重算结果，不含任何未经验证的性能或排名推断：</p>
+    <ol>
+      {research.keyFindings.map((f) => <li>{f}</li>)}
+    </ol>
+    <p>把这些发现浓缩成一句消费常识就是：真正吞掉普通消费者预算的，往往不是标牌上那几块钱的月均差价，而是“为了降低账面月均去购买了远超真实使用跨度的长周期锁期”，或者“在没核对真实月峰值和节点倍率之前就低估了超额补购代价”。</p>
+  </section>
+
+  <section id="charts">
+    <h2>可视化复算图</h2>
+    <p>下方三组可访问矢量图表分别展示：全年一至十二个月连续累计支出交叉曲线、六种典型使用频率下三类计费档的有效月成本对照，以及项目方确认库中十四条冻结冲突记录的类别分布。即使浏览器禁用脚本，所有数据依然以静态图形和下方完整明细表形式呈现。</p>
+    <ResearchCharts />
+  </section>
+
+  <section id="db-stats">
+    <h2>项目方确认库 V4.1.1 无冲突 CNY 报价分布</h2>
+    <p>{agg.scope}（已排除 {agg.excludedConflictsCount} 条冲突/待确认行、{agg.excludedCustomCount} 条定制/展示行及 USD 报价，不做跨币种混算）。之所以把统计严格限制在无冲突的人民币常规个人档位里，是为了防止双值错漏、离群企业定制价以及无日期汇率换算污染中位数参考线。</p>
+    <div tabindex="0" role="region" aria-label="CNY 报价中位数统计表" class="table-wrapper">
+      <table>
+        <caption>CNY 有效报价分布摘要（资料快照：{research.dataSnapshotDate}）</caption>
+        <thead>
+          <tr><th>计费类型</th><th>样本数</th><th>首付中位数</th><th>折算月均中位数</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>年付（周期）</th><td>{agg.annualCount}</td><td>{agg.annualFirstPaymentMedian} 元/年</td><td>{agg.annualMonthlyEqMedian} 元/月</td><td>多数不支持单月购买</td></tr>
+          <tr><th>月付（周期）</th><td>{agg.monthlyCount}</td><td>{agg.monthlyFirstPaymentMedian} 元/月</td><td>{agg.monthlyFirstPaymentMedian} 元/月</td><td>具备单月试错灵活性</td></tr>
+          <tr><th>一次性总量包</th><td>{agg.onetimeCount}</td><td>{agg.onetimeFirstPaymentMedian} 元/次</td><td>—（不虚构）</td><td>受总量上限与运营期限制</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>从这套分布中还能观察到一个极具启发性的行业定价规律：无论单个品牌怎么宣传，绝大多数常规个人月付档的首付门槛都显著高于年付档折算下来的月均单价。这说明市场本身就在对“灵活退出权”明码标价——你愿意一次性预付一整年现金，商家才愿意给出折扣；而你选择按月买断随时止损的能力，自然要为这份流动性支付更高的当期月费。因此在判断划算与否之前，必须先估准自己的真实使用月数。</p>
+  </section>
+
+  <section id="curve-read">
+    <h2>如何读懂临界月份、闲置成本与“超额断崖”</h2>
+    <p>阅读累计支出交叉曲线时，有三个几何位置值得重点留意。第一个是“零起点与首付台阶”：可单月停付方案从低台阶起步，每增加一个实际需要月份就向上迈一格；而年付方案和一次性总量包在第一个月就已经一次性跨上了整期首付高台。只要你的使用期限落在交叉点左侧，月付的累计现金支出就始终低于预付方案。</p>
+    <p>第二个是“未使用月份形成的闲置区”：例如买了九十九元整年档却只用了前两个月，曲线右侧多出来的十个月折合超过八十二元，实质上就是提前沉淀进去却没有转化为使用价值的预付闲置成本。当你看到宣传页写着月均八块二毛五时，不要忘了只有在真正用满十二个月的前提下，那个摊销数字才完全兑现。</p>
+    <p>第三个容易忽略的拐点叫“容量超额断崖”：低价年付档往往只包含较克制的月度额度，一旦某个项目忙月你的真实流量突破了上限，账面便宜就会瞬间失效——你必须要么忍受停用、要么花额外费用手动重置额度、要么临时补买第二份月付包。这也是为什么我们在明细表里特意把可行性检查与金额计算并列展示，而不是只抛出一串冷冰冰的数字。</p>
+  </section>
+
+  <section id="matrix">
+    <h2>完整复算明细表（6 档使用频率 × 3 类计费档）</h2>
+    <p>下方明细表与公开下载的表格文件完全一致，把六种典型使用习惯分别代入同一组计费模型，帮助读者直接对照自己的实际场景寻找最贴近的一行。</p>
+    <div tabindex="0" role="region" aria-label="使用频率与套餐成本复算明细" class="table-wrapper">
+      <table>
+        <caption>输出 CSV 镜像表（共 {research.results.length} 条记录，币种：CNY）</caption>
+        <thead>
+          <tr>
+            <th>场景</th>
+            <th>套餐</th>
+            <th>首付</th>
+            <th>总支出</th>
+            <th>实际月成本</th>
+            <th>可行性与限制</th>
+          </tr>
+        </thead>
+        <tbody>
+          {research.results.map((r) => (
+            <tr>
+              <th>{r.scenarioName}</th>
+              <td>{r.planId}</td>
+              <td>{r.firstPayment} 元</td>
+              <td>{r.totalSpendForUsage ?? '待核验'} 元</td>
+              <td>{r.actualMonthlyCost !== null ? `${r.actualMonthlyCost} 元/月` : '待核验'}</td>
+              <td>{r.feasible ? r.feasibilityNote : `⚠ ${r.feasibilityNote}`}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <a href="/data/usage-cost-study.csv" class="btn btn-secondary">下载完整研究结果 CSV ↓</a>
+      &nbsp;
+      <a href="/data/usage-cost-input-template.csv" class="btn btn-outline">下载输入模板 CSV ↓</a>
+    </p>
+  </section>
+
+  <section id="sensitivity">
+    <h2>流量倍率与优惠资格的敏感性讨论</h2>
+    <p>本研究的主计算矩阵默认采用一倍基础流量假设，并且不提前计入未经结账实测核实的优惠码折扣。这么做是为了守住最保守、最不易高估优惠的基准线。在实际消费中，两个外部变量会让上述临界点发生剧烈位移：</p>
+    <ul>
+      <li><strong>高倍率节点折算效应：</strong>当你选用了二倍计费线路时，同样二十吉字节的真实网页与视频传输量会瞬间扣掉四十吉字节的套餐额度。对于按月刷新的小额度年付包，这意味着原本够用的场景可能直接撞上超额断崖；对于一次性总量包，原本号称足够支撑两年的余量则会自动缩水成一年。</li>
+      <li><strong>优惠码排除与续费回弹：</strong>在项目方数据库记录中，部分特价年付档和一次性总量包被明确排除在常规促销折扣之外。如果消费者误把通用九折算进不可用折扣的套餐里，或者忽视了次年恢复原价续费，长期总支出模型会立刻偏离预期。</li>
+      <li><strong>跨币种与附加软件费：</strong>部分苹果用户需要单独购买客户端应用授权，海外卡支付则可能产生额外汇率差或手续费。这些一次性固定开支在极短期的总账里占比极高，建议在试算器里一并留意。</li>
+    </ul>
+  </section>
+
+  <section id="method">
+    <h2>研究方法、假设与复算脚本</h2>
+    <p>所有中间算式全部保留浮点精度，仅在最终展示表格和报告时四舍五入至两位小数；碰到缺少有效使用月份、除数为零、首付未知或资料存在冲突时，程序一律输出待核验状态，绝不会静默把未知当作零元计算。</p>
+    <ul>
+      {research.assumptions.map((a) => <li>{a}</li>)}
+    </ul>
+    <p><strong>性能测试状态：</strong>{research.performanceTestsStatus}</p>
+    <p><strong>适用样本界限：</strong>尽管复算演示采用了项目方已确认的典型三档计费结构作为计算样例，本页所有结论均围绕通用计费形态展开，绝不构成对单一商家的推荐排序或服务质量背书；将样例替换为任何同构套餐同样适用。</p>
+    <p><strong>本地复算命令：</strong>在项目根目录执行 <code>npm run research:recalculate</code>，所有数值均通过 <code>src/lib/calculations/cost.mjs</code>（v{research.calculationVersion}）确定性重算并同步更新公开数据文件。</p>
+  </section>
+</TopicLayout>

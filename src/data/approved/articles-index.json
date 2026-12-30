@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ART-01",
+    "title": "VPN选购完全指南：从需求、价格到退款的完整路径",
+    "href": "/guide/how-to-choose-vpn/",
+    "category": "万字核心支柱 · S++",
+    "summary": "十章系统拆解「我真的需要 VPN 吗」、服务类型边界、成本复算、客户端要求、隐私审计与购买风险。",
+    "updatedAt": "2026-12-30",
+    "status": "原创主支柱"
+  },
+  {
+    "id": "ART-02",
+    "title": "VPN与机场区别及选择条件",
+    "href": "/vpn-vs-airport/",
+    "category": "对比指南 · S+",
+    "summary": "从客户端生态、覆盖范围、审计披露、计费方式与管理责任对比两类服务的真实差异。",
+    "updatedAt": "2026-12-30",
+    "status": "专题主承接"
+  },
+  {
+    "id": "ART-03",
+    "title": "免费VPN与付费VPN的使用限制",
+    "href": "/free-vs-paid/",
+    "category": "风险辨析 · S",
+    "summary": "区分正规免费额度与高风险无限制免费应用，核对商业变现逻辑与隐性成本。",
+    "updatedAt": "2026-12-30",
+    "status": "专题主承接"
+  },
+  {
+    "id": "ART-04",
+    "title": "远程办公使用VPN的需求判断",
+    "href": "/use/work/",
+    "category": "场景判断 · S",
+    "summary": "区分单位授权企业 VPN 与个人消费级服务，避免违规接入受管内网。",
+    "updatedAt": "2026-12-30",
+    "status": "专题主承接"
+  },
+  {
+    "id": "ART-05",
+    "title": "VPN速度怎么看：测试方法与影响因素",
+    "href": "/learn/speed/",
+    "category": "方法知识 · A",
+    "summary": "说明延迟、抖动、吞吐量、丢包与失败样本的区别，以及为何单张截图不能代表稳定性。",
+    "updatedAt": "2026-12-30",
+    "status": "专题主承接"
+  },
+  {
+    "id": "ART-06",
+    "title": "日志审计与隐私政策如何判断",
+    "href": "/learn/audit/",
+    "category": "隐私信任 · A",
+    "summary": "分辨服务商自我声明与独立第三方审计报告，提供 5 项范围核查清单。",
+    "updatedAt": "2026-12-30",
+    "status": "专题主承接"
+  }
+]

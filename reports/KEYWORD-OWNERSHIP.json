@@ -1,0 +1,53 @@
+{
+  "crossSiteAuditStatus": "NOT_RUN",
+  "ownership": [
+    {
+      "clusterId": "CL-NEED",
+      "intent": "需求判断是否需要VPN",
+      "ownerDomain": "vpnzhinan.com",
+      "primaryUrl": "/",
+      "status": "owned_planned",
+      "crossSiteConflict": "NOT_RUN"
+    },
+    {
+      "clusterId": "CL-GUIDE",
+      "intent": "VPN选购完全指南",
+      "ownerDomain": "vpnzhinan.com",
+      "primaryUrl": "/guide/how-to-choose-vpn/",
+      "status": "owned_planned",
+      "crossSiteConflict": "NOT_RUN"
+    },
+    {
+      "clusterId": "CL-COST",
+      "intent": "VPN价格与月付年付实际成本",
+      "ownerDomain": "vpnzhinan.com",
+      "primaryUrl": "/pricing/",
+      "status": "owned_planned",
+      "crossSiteConflict": "NOT_RUN"
+    },
+    {
+      "clusterId": "CL-BILL",
+      "intent": "VPN月付还是年付划算",
+      "ownerDomain": "vpnzhinan.com",
+      "primaryUrl": "/billing/",
+      "status": "owned_planned",
+      "crossSiteConflict": "NOT_RUN"
+    },
+    {
+      "clusterId": "CL-DIFF",
+      "intent": "VPN和机场区别",
+      "ownerDomain": "vpnzhinan.com",
+      "primaryUrl": "/vpn-vs-airport/",
+      "status": "owned_planned",
+      "crossSiteConflict": "NOT_RUN"
+    },
+    {
+      "clusterId": "CL-LIGHT",
+      "intent": "轻度低频使用消费试算",
+      "ownerDomain": "vpnzhinan.com",
+      "primaryUrl": "/use/light/",
+      "status": "owned_planned",
+      "crossSiteConflict": "NOT_RUN"
+    }
+  ]
+}

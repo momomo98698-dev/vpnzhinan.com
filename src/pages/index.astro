@@ -1,0 +1,233 @@
+---
+import '../styles/home.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroMapIllustration from '../components/map/HeroMapIllustration.astro';
+import ScenarioMap from '../components/map/ScenarioMap.astro';
+import GuangsuyunCard from '../components/brand/GuangsuyunCard.astro';
+
+const purchaseCol1 = [
+  { name: 'VPN推荐', href: '/vpn/', icon: 'M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2l-5-4.9 6.9-1z' },
+  { name: '机场推荐', href: '/airport/', icon: 'M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z' },
+  { name: 'VPN与机场', href: '/vpn-vs-airport/', icon: 'M7 7h13m0 0l-3-3m3 3l-3 3M17 17H4m0 0l3-3m-3 3l3 3' },
+  { name: '免费与付费', href: '/free-vs-paid/', icon: 'M12 3c-4.4 0-8 1.3-8 3s3.6 3 8 3 8-1.3 8-3-3.6-3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6' },
+  { name: '套餐价格', href: '/pricing/', icon: 'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM7 7h.01' },
+  { name: '月付与年付', href: '/billing/', icon: 'M3 8h18M7 3v4M17 3v4M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z' },
+];
+const purchaseCol2 = [
+  { name: '退款条件', href: '/refund/', icon: 'M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5' },
+  { name: '评测方法', href: '/methodology/', icon: 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 14l2 2 4-4' },
+];
+
+const knowledgeCol1 = [
+  { name: 'VPN原理', href: '/learn/vpn/', icon: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5' },
+  { name: '代理区别', href: '/learn/proxy/', icon: 'M7 7h13m0 0l-3-3m3 3l-3 3M17 17H4m0 0l3-3m-3 3l3 3' },
+  { name: '客户端', href: '/clients/', icon: 'M3 5h18v11H3zM8 20h8M12 16v4' },
+  { name: '分流规则', href: '/learn/split/', icon: 'M12 3v6m0 0L6 15m6-6l6 6M6 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' },
+];
+const knowledgeCol2 = [
+  { name: '隐私政策', href: '/learn/privacy/', icon: 'M12 2l8 4v6c0 5-3.4 9.7-8 11-4.6-1.3-8-6-8-11V6l8-4zm-3 10l2 2 4-4' },
+  { name: '日志审计', href: '/learn/audit/', icon: 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h5' },
+  { name: '连接失败', href: '/help/connect/', icon: 'M12 3L2 20h20L12 3zm0 7v4m0 3h.01' },
+  { name: '速度判断', href: '/learn/speed/', icon: 'M4 17a8 8 0 1 1 16 0M12 14l4-4' },
+];
+
+const researchItems = [
+  { title: 'VPN 选购指南：从需求、价格到退款的完整思路', href: '/guide/how-to-choose-vpn/' },
+  { title: 'VPN 与机场的区别与联系：该如何选择？', href: '/vpn-vs-airport/' },
+  { title: '免费 VPN 和付费 VPN：优缺点、风险与适用场景', href: '/free-vs-paid/' },
+  { title: '远程办公使用 VPN 的实践与常见问题', href: '/use/work/' },
+  { title: 'VPN 速度怎么判断？测试方法与影响因素解析', href: '/learn/speed/' },
+  { title: '日志审计与隐私政策：如何判断服务是否可信？', href: '/learn/audit/' },
+];
+---
+<BaseLayout
+  title="VPN指南｜VPN怎么选？机场区别、套餐价格与使用指南"
+  description="从使用目的、设备、预算和隐私要求出发，了解VPN与机场的区别，比较实际费用，通过类型向导找到适合自己的网络服务方案。"
+  path="/"
+  bodyClass="home-page"
+>
+  <!-- Module 02: Core Hero -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>我真的需要<br /><span class="hero-h1-accent">VPN 吗？</span></h1>
+          <p class="hero-subtitle">不同场景、预算与需求，选对类型才更省心。</p>
+
+          <div class="hero-checks" aria-label="三个辅助入口">
+            <a href="/vpn/" class="hero-check-link">
+              <span class="check-dot" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg>
+              </span>
+              怎么选
+            </a>
+            <a href="/pricing/" class="hero-check-link">
+              <span class="check-dot" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg>
+              </span>
+              花多少钱
+            </a>
+            <a href="/methodology/" class="hero-check-link">
+              <span class="check-dot" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg>
+              </span>
+              看依据
+            </a>
+          </div>
+
+          <a href="/tools/chooser/" class="hero-cta-btn">帮我选类型 <span aria-hidden="true">›</span></a>
+        </div>
+
+        <HeroMapIllustration />
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 03: Watercolor Scenario Trail + Ticket Decision Card -->
+  <ScenarioMap />
+
+  <!-- Module 04: Purchase Index + Guangsuyun Commercial Card -->
+  <section class="panels-section" id="purchase-and-commerce">
+    <div class="container">
+      <div class="panels-row-commerce">
+        <div class="parchment-panel">
+          <div class="panel-head">
+            <img src="/images/home/icon-signpost.webp" alt="" width="70" height="68" aria-hidden="true" class="panel-head-icon" />
+            <div>
+              <h2>选购与使用文章索引</h2>
+              <p class="panel-sub">从推荐到价格、从付费到退款，一站式了解选购要点。</p>
+            </div>
+          </div>
+
+          <div class="index-cols">
+            <ul class="index-list">
+              {purchaseCol1.map((item) => (
+                <li>
+                  <a href={item.href} class="index-link">
+                    <span class="index-link-left">
+                      <svg class="index-link-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d={item.icon} />
+                      </svg>
+                      <span>{item.name}</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">›</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <ul class="index-list">
+              {purchaseCol2.map((item) => (
+                <li>
+                  <a href={item.href} class="index-link">
+                    <span class="index-link-left">
+                      <svg class="index-link-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d={item.icon} />
+                      </svg>
+                      <span>{item.name}</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">›</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <GuangsuyunCard />
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 05: Knowledge Guide + Research & Articles -->
+  <section class="panels-section" id="knowledge-and-research">
+    <div class="container">
+      <div class="panels-row-knowledge">
+        <div class="parchment-panel">
+          <div class="panel-head">
+            <svg class="panel-head-svg" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>
+            </svg>
+            <div>
+              <h2>知识导读：核心概念与故障排查</h2>
+              <p class="panel-sub">从原理、区别到使用与排错，建立可靠认知。</p>
+            </div>
+          </div>
+
+          <div class="index-cols">
+            <ul class="index-list">
+              {knowledgeCol1.map((item) => (
+                <li>
+                  <a href={item.href} class="index-link">
+                    <span class="index-link-left">
+                      <svg class="index-link-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d={item.icon} />
+                      </svg>
+                      <span>{item.name}</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">›</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <ul class="index-list">
+              {knowledgeCol2.map((item) => (
+                <li>
+                  <a href={item.href} class="index-link">
+                    <span class="index-link-left">
+                      <svg class="index-link-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d={item.icon} />
+                      </svg>
+                      <span>{item.name}</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">›</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="parchment-panel">
+          <div class="panel-head">
+            <svg class="panel-head-svg" viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18h12M9 18v-2a5 5 0 0 0 3-9M13.5 3.5l2 2-6 6-2-2zM5 21h14"/>
+            </svg>
+            <div>
+              <h2>研究与文章</h2>
+              <p class="panel-sub">基于实际使用与公开资料的研究、评测与指南。</p>
+            </div>
+          </div>
+
+          <ul class="research-list">
+            {researchItems.map((item) => (
+              <li>
+                <a href={item.href} class="research-link">
+                  <span class="index-link-left">
+                    <svg class="index-link-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/>
+                    </svg>
+                    <span>{item.title}</span>
+                  </span>
+                  <span class="chevron" aria-hidden="true">›</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <nav class="quick-util-strip" aria-label="工具与资料直达">
+            <a href="/tools/cost/">费用试算器</a>
+            <span aria-hidden="true">·</span>
+            <a href="/research/">原创研究</a>
+            <span aria-hidden="true">·</span>
+            <a href="/research/usage-cost/">成本复算</a>
+            <span aria-hidden="true">·</span>
+            <a href="/brands/">品牌资料</a>
+            <span aria-hidden="true">·</span>
+            <a href="/search/">站内搜索</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

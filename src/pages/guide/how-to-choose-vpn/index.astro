@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
+import SourceBox from '../../../components/articles/SourceBox.astro';
+import FaqSection from '../../../components/articles/FaqSection.astro';
+import StatusBadge from '../../../components/brand/StatusBadge.astro';
+import PillarPart1 from '../../../components/articles/PillarPart1.astro';
+import PillarPart2 from '../../../components/articles/PillarPart2.astro';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../../lib/seo/schema';
+
+const title = 'VPN选购完全指南：从使用需求、机场区别到价格、隐私与购买判断 — VPN指南';
+const h1 = 'VPN选购完全指南：从使用需求、机场区别到价格、隐私与购买判断';
+const description = '万字原创核心支柱指南（S++ / P0）：十章系统梳理「我真的需要VPN吗」、五类网络工具边界、八大场景分析、免费与付费、首付与倍率成本复算、客户端要求、隐私审计、退款风险与决策清单。';
+const path = '/guide/how-to-choose-vpn/';
+
+const toc = [
+  { id: 'ch1', label: '1. 我是否真的需要 VPN' },
+  { id: 'ch2', label: '2. VPN、机场、代理及加速器区别' },
+  { id: 'ch3', label: '3. 八大高频使用场景分析' },
+  { id: 'ch4', label: '4. 免费与付费理性取舍' },
+  { id: 'ch5', label: '5. 套餐价格、周期与流量倍率' },
+  { id: 'ch6', label: '6. 客户端与多平台设备要求' },
+  { id: 'ch7', label: '7. 隐私政策、日志与安全审计' },
+  { id: 'ch8', label: '8. 购买风险、退款与止损策略' },
+  { id: 'ch9', label: '9. 原创研究与成本复算案例' },
+  { id: 'ch10', label: '10. 决策总结与购买前核对' },
+];
+
+const faq = [
+  { question: '普通人到底有没有必要购买 VPN？', answer: '如果你只浏览常规 HTTPS 网站且没有公共 Wi-Fi 敏感办公、远程内网接入或规则分流需求，现阶段可以暂不购买，先做 30 天真实遇阻记录再决定。' },
+  { question: 'VPN 和代理订阅（机场）应该选哪一个？', answer: '重视开箱即用、官方客户端与公开第三方审计报告优先考察个人商业 VPN；需要精细分流规则、开源客户端或按量低频包再评估代理订阅，但需自行核查条款与风险。' },
+  { question: '买年付低折算价真的比月付划算吗？', answer: '仅当你确定全年覆盖超过临界月份（如 25 元/月 vs 99 元/年需用满 4 个月且单月流量不超上限）并能承担整年预付风险时才更省现金。' },
+  { question: '光速云这类推广品牌会影响本文的客观结论吗？', answer: '不会。本文所有判断逻辑、五类区别与成本公式完全独立于推广合作，推广链接仅位于明确标注的商业区和品牌档案页。' },
+];
+
+const crumbs = [
+  { name: '首页', path: '/' },
+  { name: 'VPN选购完全指南', path },
+];
+
+const schemas = [
+  breadcrumbSchema(crumbs),
+  articleSchema({ title: h1, description, path, datePublished: '2026-12-30', dateModified: '2026-12-30' }),
+  faqSchema(faq),
+];
+---
+<BaseLayout title={title} description={description} path={path} schemas={schemas} ogImage="/images/og/pillar.png">
+  <Breadcrumbs items={crumbs} />
+  <div class="container page-shell">
+    <header class="page-hero">
+      <div class="page-meta-row">
+        <span class="badge badge-approved">S++ 核心支柱 · P0</span>
+        <StatusBadge variant="warn" label="含未测边界声明 · 待真人复核" />
+        <span>更新：<span class="tabular">2026-12-30</span></span>
+      </div>
+      <h1 style="font-size:clamp(1.75rem,3.4vw,2.65rem);">{h1}</h1>
+      <p style="max-width:52em;margin-bottom:0;">{description}</p>
+      <div class="short-answer-box">
+        <strong>阅读导航与核心结论：</strong>选购前只需守住五步顺序——确认真实痛点（允许不购买）→ 分清五类服务边界 → 核算今日首付与实际使用月成本 → 核对客户端兼容与审计原文 → 确认退款渠道后再小额试错。
+      </div>
+    </header>
+
+    <div class="content-grid">
+      <article class="article-prose">
+        <div id="pillar-prose">
+          <PillarPart1 />
+          <PillarPart2 />
+        </div>
+
+        <section style="margin-top:24px;padding:18px;background:var(--bg-sage-soft);border:1.5px solid var(--border-sage);border-radius:var(--radius-md);">
+          <h3 style="margin-bottom:8px;">快速验证与下一步工具</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="/tools/chooser/" class="btn btn-primary">打开 VPN 类型向导 →</a>
+            <a href="/tools/cost/" class="btn btn-secondary">打开费用与倍率试算器 →</a>
+            <a href="/research/usage-cost/" class="btn btn-outline">查看 CSV 复算研究 →</a>
+          </div>
+        </section>
+
+        <FaqSection items={faq} />
+
+        <SourceBox
+          evidenceIds={['EV-EFF-SSD', 'EV-REF-CLASH', 'EV-REF-PROTON', 'EV-REF-APPLE', 'EV-RES-COST', 'EV-CALC-V1.1', 'EV-METHOD-V1', 'EV-DB-JC-001']}
+          updatedAt="2026-12-30"
+          limitations={[
+            '本指南仅基于公开资料、项目方确认数据库快照与确定性数学公式编写，不含未授权的独立测速结论。',
+            '有效汉字统计脚本（npm run content:count）仅统计 #pillar-prose 内去重正文汉字，排除目录、表格、代码、问答与页脚。',
+          ]}
+        />
+      </article>
+
+      <aside class="side-toc" aria-label="万字指南章节目录" data-pagefind-ignore="all">
+        <h3>十章目录</h3>
+        <ul>
+          {toc.map((t) => (
+            <li><a href={`#${t.id}`}>{t.label}</a></li>
+          ))}
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+        <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border-paper);font-size:0.82rem;color:var(--ink-muted);">
+          <strong>相关专题：</strong>
+          <ul style="margin-top:6px;">
+            <li><a href="/vpn-vs-airport/">VPN 与机场对比 →</a></li>
+            <li><a href="/use/light/">轻度使用成本试算 →</a></li>
+            <li><a href="/learn/audit/">日志审计核查 →</a></li>
+            <li><a href="/refund/">退款与取消续费 →</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,73 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import rich from '../../../data/approved/client-entities-rich.json';
+
+const list = rich.clients.filter((c) => c.platforms.includes('macOS'));
+const faq = [
+  { question: 'Apple Silicon（M 系列芯片）的 Mac 装错 Intel 版会怎样？', answer: '虽然部分机型可以靠系统转译环境勉强启动图形界面，但后台守护服务稳定性、内存占用与电池续航都会明显变差，涉及虚拟网卡权限时也更容易出现异常报错。' },
+  { question: '双击安装后提示“无法打开，因为无法验证开发者”怎么处理？', answer: '先回到官方项目主页二次核对安装包来源、校验哈希与苹果芯片架构是否无误；确认完全来自官方正版渠道后，再按系统安全说明核实是否涉及本地放行或商店版本替代，切忌对来历不明的网盘包盲目放行权限。' },
+  { question: 'Surge 等软件的 iOS 购买授权可以直接用在 Mac 版上吗？', answer: '通常不通用。苹果移动商店与桌面独立授权属于各自单独的计费许可证，即便配置文件能同步互通，预算中也必须将两端软件费分开计算。' },
+];
+---
+<TopicLayout
+  title="macOS代理客户端选型｜芯片与权限核对 — VPN指南"
+  h1="macOS 客户端选型：芯片架构、授权边界与系统扩展权限"
+  description="面向 M 系列与 Intel Mac 用户整理客户端选型核对清单、商店与独立授权区别、系统网络扩展授权与菜单栏后台异常排查。"
+  path="/clients/macos/"
+  topicCode="PLT-MAC"
+  groupLabel="客户端平台专题 · 高意图新增入口"
+  ogImage="/images/og/clients.png"
+  shortAnswer="Mac 上选客户端优先盯紧三点：区分 Apple Silicon（arm64）与 Intel（x64）、区分图形界面应用与纯命令行工具、以及核对移动版与桌面版软件授权是否独立收费。"
+  evidenceIds={['EV-CLIENTS-V41']}
+  faq={faq}
+  toc={[
+    { id: 'chip', label: '芯片架构、打包格式与权限对照' },
+    { id: 'entities', label: 'macOS 相关客户端实体档案' },
+    { id: 'ext', label: '为什么 macOS 会反复弹窗要网络扩展或辅助权限' },
+    { id: 'license', label: '桌面软件许可证与更新资格别算糊涂' },
+  ]}
+  relatedLinks={[
+    { label: '返回全部客户端选型总览', href: '/clients/' },
+    { label: 'iOS 客户端选型', href: '/clients/ios/' },
+    { label: 'Windows 客户端选型', href: '/clients/windows/' },
+    { label: 'DNS 解析与双栈核查', href: '/learn/dns-leak/' },
+  ]}
+>
+  <section id="chip">
+    <h2>先点左上角“关于本机”：芯片与安装包后缀对照</h2>
+    <p>苹果桌面生态近几年经历了从传统处理器向自研芯片的全面迁移，加上部分开源软件同时分发图形安装盘、商店版和终端命令行二进制包，第一次上手机器的新手非常容易挑花眼。对照下表先确认硬件再点下载。</p>
+    <div tabindex="0" role="region" aria-label="macOS 客户端核对维度表" class="table-wrapper">
+      <table>
+        <caption>核对芯片、分发渠道与系统最低要求</caption>
+        <thead><tr><th>核对维度</th><th>识别标识</th><th>适用提醒</th><th>常见问题</th></tr></thead>
+        <tbody>
+          <tr><th>Apple Silicon</th><td>arm64 / aarch64</td><td>M1–M4 等自研芯片机型</td><td>误装 x64 会增加转译耗电与延迟</td></tr>
+          <tr><th>Intel Mac</th><td>x64 / x86_64</td><td>早期英特尔处理器机型</td><td>不能直接运行仅含 arm64 的新包</td></tr>
+          <tr><th>图形应用 vs 命令行</th><td>DMG/PKG vs CLI 二进制</td><td>普通用户优先选完整图形封装</td><td>误把命令行压缩包当 App 拖入应用程序</td></tr>
+          <tr><th>桌面商店 vs 官网独立版</th><td>App Store vs 官方分发</td><td>核对沙箱限制及虚拟网卡支持差异</td><td>同名软件的商店版和官网版能力不完全相同</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="entities">
+    <h2>支持 macOS 的代表客户端实体档案（共 {list.length} 款）</h2>
+    <p>下列条目均来自授权编辑资料库，未逐一在真机测速；点击软件名直达独立选型与排障说明。</p>
+    <ul>
+      {list.map((c) => (
+        <li><a href={c.canonicalPath}><strong>{c.name}</strong></a>（<code>{c.clientId}</code>）— {c.primaryQuestion}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="ext">
+    <h2>菜单栏有图标却没接管流量？理解苹果系统代理与扩展权限</h2>
+    <p>桌面苹果系统对底层网络改动管理相当严格。常规系统代理模式只修改当前活跃网络接口的代理参数，一旦切换了外接拓展坞网口或者连接了新的便携热点，某些旧版本可能需要重新触发一次应用开关才会同步挂上新接口。而需要覆盖终端和全部桌面的虚拟网卡接管模式，往往依赖系统网络扩展或受信任辅助守护组件，首次开启时系统会弹出明确授权确认，若误点了拒绝或忘记在隐私与安全设置里放行，软件就会停留在“看似运行、实际零流量”的假象里。</p>
+    <p>特别提醒：升级系统大版本后，偶尔会出现旧版辅助守护进程失配导致无法开关网络的情况。此时先打开官网查看对应兼容说明并确认备份了本地配置，不要盲目用终端命令强行删除未知系统目录文件。</p>
+  </section>
+
+  <section id="license">
+    <h2>商业桌面软件的授权、买断与大版本更新资格</h2>
+    <p>苹果桌面生态里存在一批口碑成熟但收费细致的商业工具。消费者在付款前一定要分清三件容易混淆的事：第一，<strong>买了桌面版软件本身不包含任何网络服务订阅或流量</strong>；第二，<strong>已经买断的当前大版本使用权，不等于永远免费升级未来全部新版本</strong>，务必看清维护期条款；第三，<strong>移动端和桌面端往往分开计费</strong>。把这些固定软件开支纳入你的全年总预算，再对照 <a href="/tools/cost/">费用试算器</a> 才能算出真正不漏项的消费成本。</p>
+  </section>
+</TopicLayout>

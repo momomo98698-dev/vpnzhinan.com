@@ -1,0 +1,366 @@
+---
+/**
+ * Local-only multi-period & traffic-multiplier cost calculator.
+ * Shares exact logic with scripts/recalculate-research.mjs & unit tests.
+ */
+import research from '../../data/approved/cost-research.json';
+const cnyAgg = research.dbAggregate;
+---
+<div class="card" id="cost-app" data-cny-monthly={cnyAgg.monthlyFirstPaymentMedian} data-cny-annual={cnyAgg.annualFirstPaymentMedian} data-cny-onetime={cnyAgg.onetimeFirstPaymentMedian}>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+    <div>
+      <span class="badge badge-approved">计算版本 v1.1.0 · 仅显示层舍入</span>
+      <span class="badge badge-info">不同币种不混算</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" class="btn btn-outline preset-btn" data-preset="annual96" style="min-height:36px;padding:4px 12px;font-size:0.82rem;">样例：年付96元</button>
+      <button type="button" class="btn btn-outline preset-btn" data-preset="jc001p01" style="min-height:36px;padding:4px 12px;font-size:0.82rem;">光速云 永久C(147元)</button>
+      <button type="button" class="btn btn-outline preset-btn" data-preset="jc001p02" style="min-height:36px;padding:4px 12px;font-size:0.82rem;">光速云 轻量B(99元/年)</button>
+      <button type="button" class="btn btn-outline preset-btn" data-preset="jc001p03" style="min-height:36px;padding:4px 12px;font-size:0.82rem;">光速云 极速A(25元/月)</button>
+      <button type="button" id="cost-reset" class="btn btn-outline" style="min-height:36px;padding:4px 12px;font-size:0.82rem;">清空</button>
+    </div>
+  </div>
+
+  <form id="cost-form" novalidate>
+    <div class="field-grid">
+      <div class="field">
+        <label for="cc-currency">币种</label>
+        <select id="cc-currency" name="currency">
+          <option value="CNY">CNY（人民币 / 元）</option>
+          <option value="USD">USD（美元）</option>
+          <option value="HKD">HKD（港币）</option>
+          <option value="TWD">TWD（新台币）</option>
+          <option value="MYR">MYR（马来西亚林吉特）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="cc-type">套餐类型</label>
+        <select id="cc-type" name="planType">
+          <option value="recurring">周期套餐（月付/季付/年付）</option>
+          <option value="onetime">一次性总量包（按次付费）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="cc-first">首次支付总额</label>
+        <input id="cc-first" name="firstPayment" type="number" step="any" min="0" placeholder="未知请留空（绝不当 0）" />
+        <span class="field-hint">留空将返回「待核验」，不会当成 0 元。</span>
+      </div>
+
+      <div class="field">
+        <label for="cc-period">最低付款周期</label>
+        <select id="cc-period" name="minimumPeriod">
+          <option value="month">月付（1 个月）</option>
+          <option value="quarter">季付（3 个月）</option>
+          <option value="half_year">半年付（6 个月）</option>
+          <option value="year">年付（12 个月）</option>
+          <option value="two_years">两年付（24 个月）</option>
+          <option value="onetime">按次一次性</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="cc-included">包含月数（周期套餐）</label>
+        <input id="cc-included" name="includedMonths" type="number" step="1" min="1" value="1" />
+      </div>
+
+      <div class="field">
+        <label for="cc-usage-months">实际使用月份</label>
+        <input id="cc-usage-months" name="actualUsageMonths" type="number" step="any" min="0.1" value="3" />
+        <span class="field-hint">填 0 或负数会触发保护提示，禁止除零。</span>
+      </div>
+
+      <div class="field">
+        <label for="cc-renewal">后续单期续费金额（未知留空）</label>
+        <input id="cc-renewal" name="renewalAmount" type="number" step="any" min="0" placeholder="留空表示续费未确认" />
+      </div>
+
+      <div class="field">
+        <label for="cc-allowance">套餐流量额度（GB）</label>
+        <input id="cc-allowance" name="allowanceGB" type="number" step="any" min="0" placeholder="如 69 / 168 / 247" />
+      </div>
+
+      <div class="field">
+        <label for="cc-traffic">待核算流量数值（GB）</label>
+        <input id="cc-traffic" name="usageTrafficGB" type="number" step="any" min="0" value="10" />
+      </div>
+
+      <div class="field">
+        <label for="cc-mult">流量倍率</label>
+        <input id="cc-mult" name="trafficMultiplier" type="number" step="any" min="0.1" value="1" />
+        <span class="field-hint">勾选“已计费流量”后自动禁用倍率，避免重复相乘。</span>
+      </div>
+
+      <div class="field">
+        <label for="cc-billed" style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;margin-top:8px;">
+          <input id="cc-billed" name="alreadyBilled" type="checkbox" style="width:20px;height:20px;min-height:20px;" />
+          输入值已经是“已计费流量”（不再乘倍率）
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="cc-promo">优惠与来源状态</label>
+        <select id="cc-promo" name="promoStatus">
+          <option value="none">无优惠 / 常规报价</option>
+          <option value="excluded">明确不参加优惠打折</option>
+          <option value="expired">促销已过期（自动排除）</option>
+          <option value="conflict">模拟：存在来源冲突（自动冻结）</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <button type="submit" id="cost-submit" class="btn btn-primary">核算实际成本</button>
+    </div>
+  </form>
+
+  <div
+    id="cost-output"
+    role="region"
+    aria-live="polite"
+    aria-label="费用试算结果"
+    style="margin-top:24px;display:none;"
+  ></div>
+</div>
+
+<!-- Static no-JS reference table -->
+<section style="margin-top:28px;">
+  <h2>无脚本参考速算表（常见典型样例 · CNY）</h2>
+  <div tabindex="0" role="region" aria-label="常见套餐首付与实际成本对照表" class="table-wrapper">
+    <table>
+      <caption>不同付款周期在全年仅用 1、3、6、12 个月时的现金支出对照</caption>
+      <thead>
+        <tr>
+          <th>套餐样例</th>
+          <th>首付总额</th>
+          <th>可单月付？</th>
+          <th>折算月均</th>
+          <th>用 1 个月</th>
+          <th>用 3 个月</th>
+          <th>用 6 个月</th>
+          <th>用 12 个月</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>年付 96 元样例</th>
+          <td>96.00 元</td>
+          <td>否</td>
+          <td>8.00 元/月</td>
+          <td>96.00 元</td>
+          <td>96.00 元</td>
+          <td>96.00 元</td>
+          <td>96.00 元</td>
+        </tr>
+        <tr>
+          <th>光速云 · 轻量B版（JC-001-P02）</th>
+          <td>99.00 元</td>
+          <td>否</td>
+          <td>8.25 元/月</td>
+          <td>99.00 元</td>
+          <td>99.00 元</td>
+          <td>99.00 元</td>
+          <td>99.00 元</td>
+        </tr>
+        <tr>
+          <th>光速云 · 极速A版（JC-001-P03）</th>
+          <td>25.00 元</td>
+          <td>是</td>
+          <td>25.00 元/月</td>
+          <td>25.00 元</td>
+          <td>75.00 元</td>
+          <td>150.00 元</td>
+          <td>300.00 元</td>
+        </tr>
+        <tr>
+          <th>光速云 · 永久C包（JC-001-P01，247GB总量）</th>
+          <td>147.00 元</td>
+          <td>否（按次）</td>
+          <td>—（不虚构）</td>
+          <td>147.00 元</td>
+          <td>147.00 元</td>
+          <td>147.00 元（总需求≤247GB）</td>
+          <td>取决于总流量是否超 247GB</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  import { calculatePlanCost, formatNumber } from '../../lib/calculations/cost.mjs';
+
+  const form = document.getElementById('cost-form') as HTMLFormElement | null;
+  const output = document.getElementById('cost-output');
+  const billedCb = document.getElementById('cc-billed') as HTMLInputElement | null;
+  const multInput = document.getElementById('cc-mult') as HTMLInputElement | null;
+  const periodSel = document.getElementById('cc-period') as HTMLSelectElement | null;
+  const includedInput = document.getElementById('cc-included') as HTMLInputElement | null;
+  const typeSel = document.getElementById('cc-type') as HTMLSelectElement | null;
+
+  const esc = (s: string) =>
+    String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
+  const periodMonthsMap: Record<string, string> = {
+    month: '1',
+    quarter: '3',
+    half_year: '6',
+    year: '12',
+    two_years: '24',
+  };
+
+  billedCb?.addEventListener('change', () => {
+    if (multInput) multInput.disabled = billedCb.checked;
+  });
+
+  periodSel?.addEventListener('change', () => {
+    if (periodSel.value === 'onetime') {
+      if (typeSel) typeSel.value = 'onetime';
+    } else if (includedInput && periodMonthsMap[periodSel.value]) {
+      includedInput.value = periodMonthsMap[periodSel.value];
+      if (typeSel) typeSel.value = 'recurring';
+    }
+  });
+
+  const presets: Record<string, Record<string, string | boolean>> = {
+    annual96: { currency: 'CNY', planType: 'recurring', firstPayment: '96', minimumPeriod: 'year', includedMonths: '12', actualUsageMonths: '3', renewalAmount: '96', allowanceGB: '60', usageTrafficGB: '10', trafficMultiplier: '2', alreadyBilled: false, promoStatus: 'none' },
+    jc001p01: { currency: 'CNY', planType: 'onetime', firstPayment: '147', minimumPeriod: 'onetime', includedMonths: '', actualUsageMonths: '6', renewalAmount: '', allowanceGB: '247', usageTrafficGB: '30', trafficMultiplier: '1', alreadyBilled: false, promoStatus: 'excluded' },
+    jc001p02: { currency: 'CNY', planType: 'recurring', firstPayment: '99', minimumPeriod: 'year', includedMonths: '12', actualUsageMonths: '3', renewalAmount: '99', allowanceGB: '69', usageTrafficGB: '35', trafficMultiplier: '1', alreadyBilled: false, promoStatus: 'excluded' },
+    jc001p03: { currency: 'CNY', planType: 'recurring', firstPayment: '25', minimumPeriod: 'month', includedMonths: '1', actualUsageMonths: '3', renewalAmount: '25', allowanceGB: '168', usageTrafficGB: '35', trafficMultiplier: '1', alreadyBilled: false, promoStatus: 'none' },
+  };
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = (btn as HTMLElement).dataset.preset || '';
+      const p = presets[key];
+      if (!p || !form) return;
+      (form.elements.namedItem('currency') as HTMLSelectElement).value = String(p.currency);
+      (form.elements.namedItem('planType') as HTMLSelectElement).value = String(p.planType);
+      (form.elements.namedItem('firstPayment') as HTMLInputElement).value = String(p.firstPayment);
+      (form.elements.namedItem('minimumPeriod') as HTMLSelectElement).value = String(p.minimumPeriod);
+      (form.elements.namedItem('includedMonths') as HTMLInputElement).value = String(p.includedMonths);
+      (form.elements.namedItem('actualUsageMonths') as HTMLInputElement).value = String(p.actualUsageMonths);
+      (form.elements.namedItem('renewalAmount') as HTMLInputElement).value = String(p.renewalAmount);
+      (form.elements.namedItem('allowanceGB') as HTMLInputElement).value = String(p.allowanceGB);
+      (form.elements.namedItem('usageTrafficGB') as HTMLInputElement).value = String(p.usageTrafficGB);
+      (form.elements.namedItem('trafficMultiplier') as HTMLInputElement).value = String(p.trafficMultiplier);
+      (form.elements.namedItem('alreadyBilled') as HTMLInputElement).checked = Boolean(p.alreadyBilled);
+      (form.elements.namedItem('promoStatus') as HTMLSelectElement).value = String(p.promoStatus);
+      if (multInput) multInput.disabled = Boolean(p.alreadyBilled);
+      form.requestSubmit();
+    });
+  });
+
+  document.getElementById('cost-reset')?.addEventListener('click', () => {
+    form?.reset();
+    if (multInput) multInput.disabled = false;
+    if (output) { output.style.display = 'none'; output.innerHTML = ''; }
+  });
+
+  const parseOptNum = (raw: string) => {
+    const t = raw.trim();
+    if (t === '') return null;
+    const n = Number(t);
+    return Number.isFinite(n) ? n : NaN;
+  };
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!output) return;
+    const fd = new FormData(form);
+    const promoVal = String(fd.get('promoStatus') || 'none');
+    const result = calculatePlanCost({
+      currency: String(fd.get('currency') || ''),
+      planType: String(fd.get('planType') || 'recurring') as 'recurring' | 'onetime',
+      firstPayment: parseOptNum(String(fd.get('firstPayment') || '')),
+      minimumPeriod: String(fd.get('minimumPeriod') || 'month') as any,
+      includedMonths: parseOptNum(String(fd.get('includedMonths') || '')),
+      actualUsageMonths: parseOptNum(String(fd.get('actualUsageMonths') || '')),
+      renewalAmount: parseOptNum(String(fd.get('renewalAmount') || '')),
+      allowanceGB: parseOptNum(String(fd.get('allowanceGB') || '')),
+      usageTrafficGB: parseOptNum(String(fd.get('usageTrafficGB') || '')),
+      trafficMultiplier: parseOptNum(String(fd.get('trafficMultiplier') || '')),
+      alreadyBilled: fd.get('alreadyBilled') === 'on',
+      promoStatus: (promoVal === 'conflict' ? 'none' : promoVal) as any,
+      sourceConflict: promoVal === 'conflict',
+    });
+
+    const badge =
+      result.status === 'ok'
+        ? '<span class="badge badge-approved">计算完成</span>'
+        : result.status === 'conflict'
+        ? '<span class="badge badge-conflict">来源冲突 · 已冻结</span>'
+        : result.status === 'pending_verification'
+        ? '<span class="badge badge-warn">待核验（缺失必要项）</span>'
+        : '<span class="badge badge-conflict">输入无效</span>';
+
+    const cur = esc(result.currency || '');
+    const fmt = (v: number | null | undefined) => (typeof v === 'number' && Number.isFinite(v) ? `${formatNumber(v, 2)} ${cur}` : '待核验');
+
+    output.style.display = 'block';
+    output.innerHTML = `
+      <div class="card-sage" style="border:2px solid var(--brand-green);border-radius:var(--radius-lg);padding:20px;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+          ${badge}
+          <span class="badge badge-neutral">v${esc(result.calculationVersion)}</span>
+          ${result.monthlyPayableEligible ? '<span class="badge badge-info">可单月购买</span>' : '<span class="badge badge-warn">不可单月购买</span>'}
+        </div>
+
+        ${result.errors.length ? `<div class="callout callout-warn"><strong>异常拦截：</strong>${result.errors.map(esc).join('；')}</div>` : ''}
+
+        <div class="plans-summary-bar" style="margin-top:8px;">
+          <div class="summary-stat">
+            <div class="summary-stat-val">${result.firstPayment !== null ? fmt(result.firstPayment) : '待核验'}</div>
+            <div class="summary-stat-label">实际首付金额</div>
+          </div>
+          <div class="summary-stat">
+            <div class="summary-stat-val">${result.planType === 'onetime' ? '—' : result.monthlyEquivalent !== null ? fmt(result.monthlyEquivalent) : '待核验'}</div>
+            <div class="summary-stat-label">${result.planType === 'onetime' ? '一次性包不虚构月均' : '同周期折算月均'}</div>
+          </div>
+          <div class="summary-stat">
+            <div class="summary-stat-val">${result.actualMonthlyCost !== null ? fmt(result.actualMonthlyCost) : '待核验'}</div>
+            <div class="summary-stat-label">实际使用月份平均成本</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;background:#fff;border:1px solid var(--border-sage);border-radius:12px;padding:14px;font-size:0.92rem;">
+          <p style="margin:0 0 6px;"><strong>指定期限总支出：</strong>${result.totalSpendForUsage !== null ? fmt(result.totalSpendForUsage) : '待核验'}</p>
+          <p style="margin:0 0 6px;"><strong>未使用月份对应预付成本：</strong>${result.unusedPrepaidCost !== null ? fmt(result.unusedPrepaidCost) : '不适用 / 待核验'}</p>
+          ${result.trafficBilling ? `<p style="margin:0 0 6px;"><strong>流量倍率核算：</strong>${esc(result.trafficBilling.formula || result.trafficBilling.reason || '待核验')}</p>` : ''}
+          ${result.formulaSteps?.length ? `<ul style="margin:8px 0 0;padding-left:1.2em;">${result.formulaSteps.map((s: string) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+        </div>
+        ${(() => {
+          const root = document.getElementById('cost-app');
+          if (!root || result.currency !== 'CNY' || result.firstPayment === null || !Number.isFinite(result.firstPayment)) return '';
+          const isOnetime = result.planType === 'onetime';
+          const isAnnual = Number(result.includedMonths) >= 12;
+          const median = Number(isOnetime ? root.dataset.cnyOnetime : isAnnual ? root.dataset.cnyAnnual : root.dataset.cnyMonthly);
+          if (!median || !Number.isFinite(median)) return '';
+          const label = isOnetime ? '一次性总量包' : isAnnual ? '年付首付' : '常规月付';
+          const pct = Math.max(4, Math.min(96, (result.firstPayment / (median * 2)) * 100));
+          const diffPct = ((result.firstPayment - median) / median) * 100;
+          const diffText = Math.abs(diffPct) < 1 ? '接近市场中位数' : diffPct > 0 ? `高于中位数 ${diffPct.toFixed(1)}%` : `低于中位数 ${Math.abs(diffPct).toFixed(1)}%`;
+          return `
+            <div style="margin-top:12px;background:#fff;border:1px solid var(--border-sage);border-radius:12px;padding:12px 14px;" aria-label="与项目方确认库 CNY 中位数位置对比">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.86rem;margin-bottom:8px;">
+                <strong>我的${label}首付 vs 确认库 CNY 中位数（${median.toFixed(2)} 元）</strong>
+                <span class="badge ${diffPct > 15 ? 'badge-warn' : 'badge-approved'}">${esc(diffText)}</span>
+              </div>
+              <div style="position:relative;height:12px;background:linear-gradient(90deg,#DCFCE7 0%,#FEF3C7 55%,#FEE2E2 100%);border-radius:99px;border:1px solid #C9D3C0;">
+                <span style="position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#10291D;" title="市场中位数"></span>
+                <span style="position:absolute;left:${pct.toFixed(1)}%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#14532D;border:2px solid #FACC15;" title="当前方案"></span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:#3E4E42;margin-top:5px;">
+                <span>0 元</span><span>中位数 ${median.toFixed(0)} 元</span><span>${(median * 2).toFixed(0)} 元+</span>
+              </div>
+            </div>
+          `;
+        })()}
+
+        ${result.warnings.length ? `<p style="font-size:0.84rem;color:#78350F;margin:10px 0 0;"><strong>提示：</strong>${result.warnings.map(esc).join(' ')}</p>` : ''}
+        ${result.unknownFields.length ? `<p style="font-size:0.82rem;color:var(--ink-muted);margin:6px 0 0;"><strong>未知 / 待核验字段：</strong>${esc(result.unknownFields.join('、'))}</p>` : ''}
+      </div>
+    `;
+  });
+</script>

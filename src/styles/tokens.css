@@ -1,0 +1,64 @@
+:root {
+  /* Plan A V1.1 — Exact Paper & Forest Watercolor Palette (matched to reference image) */
+  --brand-green: #14532D;
+  --brand-green-mid: #2F6E42;
+  --brand-green-dark: #10291D;
+  --brand-green-soft: #4B8554;
+  --brand-yellow: #FACC15;
+  --brand-yellow-btn: #FDE047;
+  --brand-yellow-warm: #F9D849;
+  --brand-yellow-hover: #EAB308;
+  --brand-yellow-pale: #FEF3C7;
+  --bg-paper: #FDF7EB;
+  --bg-paper-warm: #F6EFE0;
+  --bg-card: #FCF8EF;
+  --bg-card-white: #FFFCF5;
+  --bg-sage: #DBEAD7;
+  --bg-sage-soft: #EBF2E6;
+  --ink-title: #10291D;
+  --ink-body: #23382D;
+  --ink-muted: #4D5E52;
+  --border-sage: #C9D3C0;
+  --border-paper: #DDD6C3;
+  --border-strong: #8AA082;
+
+  /* Status colors (paired with text labels — never color-only) */
+  --st-approved-bg: #DCFCE7;
+  --st-approved-ink: #14532D;
+  --st-warn-bg: #FEF3C7;
+  --st-warn-ink: #78350F;
+  --st-conflict-bg: #FEE2E2;
+  --st-conflict-ink: #7F1D1D;
+  --st-neutral-bg: #E7ECE8;
+  --st-neutral-ink: #2E4036;
+  --st-info-bg: #DBEAFE;
+  --st-info-ink: #1E3A8A;
+
+  /* Observatory chart tokens (per 机场品牌图表样式 V4.1) */
+  --obs-bg: #101827;
+  --obs-panel: #172235;
+  --obs-panel-2: #1E2B40;
+  --obs-border: #334155;
+  --obs-grid: #29374B;
+  --obs-text: #F1F5F9;
+  --obs-muted: #B3C0D1;
+  --obs-neutral: #8CA9D6;
+  --obs-ok: #54C6A0;
+  --obs-warn: #E7B96B;
+  --obs-fail: #F08B94;
+
+  /* Typography */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: "Kaiti SC", "STKaiti", "KaiTi", "Hiragino Sans GB", "PingFang SC", serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Layout & Spacing */
+  --max-width: 1220px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(16, 41, 29, 0.05);
+  --shadow-lift: 0 8px 20px rgba(16, 41, 29, 0.10);
+  --shadow-ticket: 0 6px 20px rgba(92, 74, 42, 0.14);
+}

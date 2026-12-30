@@ -1,0 +1,67 @@
+{
+  "sites": [
+    {
+      "siteId": "site-vpnzhinan-com",
+      "domain": "vpnzhinan.com",
+      "zhName": "VPN指南",
+      "focus": "需求判断、购买前服务类型选择、实际消费成本",
+      "status": "active_local_build"
+    },
+    {
+      "siteId": "site-jichangdata-com",
+      "domain": "jichangdata.com",
+      "zhName": "机场数据",
+      "focus": "套餐数据",
+      "status": "external_no_body_access"
+    },
+    {
+      "siteId": "site-jichangpulse-com",
+      "domain": "jichangpulse.com",
+      "zhName": "机场脉搏",
+      "focus": "稳定性",
+      "status": "external_no_body_access"
+    },
+    {
+      "siteId": "site-jiasuce-com",
+      "domain": "jiasuce.com",
+      "zhName": "加速测",
+      "focus": "设备匹配",
+      "status": "external_no_body_access"
+    },
+    {
+      "siteId": "site-jichangbi-com",
+      "domain": "jichangbi.com",
+      "zhName": "机场比",
+      "focus": "品牌横向比较",
+      "status": "external_no_body_access"
+    },
+    {
+      "siteId": "site-jichangwatch-com",
+      "domain": "jichangwatch.com",
+      "zhName": "机场观察",
+      "focus": "服务变化",
+      "status": "external_no_body_access"
+    },
+    {
+      "siteId": "site-banbencha-com",
+      "domain": "banbencha.com",
+      "zhName": "版本查",
+      "focus": "版本兼容",
+      "status": "external_no_body_access"
+    },
+    {
+      "siteId": "site-ipbiji-com",
+      "domain": "ipbiji.com",
+      "zhName": "IP笔记",
+      "focus": "IP地理知识",
+      "status": "external_no_body_access"
+    },
+    {
+      "siteId": "site-vpnchecklist-com",
+      "domain": "vpnchecklist.com",
+      "zhName": "VPN选购清单",
+      "focus": "试用与购买检查（禁复用六步试用）",
+      "status": "external_no_body_access"
+    }
+  ]
+}

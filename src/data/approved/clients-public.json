@@ -1,0 +1,379 @@
+{
+  "sourceRef": "通用机场代理客户端大全与 SEO/GEO/AEO 知识库 V4.1（经整理，仅作选型参考，不保证实时版本）",
+  "platforms": [
+    {
+      "id": "windows",
+      "name": "Windows",
+      "keyCheck": "区分 x64 / ARM64、安装版与便携版，确认核心组件与系统运行库依赖。",
+      "candidates": [
+        "Clash Verge Rev",
+        "v2rayN",
+        "Clash Nyanpasu",
+        "Clash Party"
+      ],
+      "troubleHint": "界面打开但内核未启动时，先查架构、杀毒拦截与端口占用。"
+    },
+    {
+      "id": "macos",
+      "name": "macOS",
+      "keyCheck": "区分 Apple Silicon (arm64) 与 Intel (x64)、DMG/PKG 与系统最低版本。",
+      "candidates": [
+        "Surge Mac",
+        "sing-box for macOS",
+        "Clash Verge Rev",
+        "FlClash"
+      ],
+      "troubleHint": "安装后无法打开或菜单栏无图标时，核对应用来源与系统权限设置。"
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "keyCheck": "核对包名、发布者签名、CPU ABI 与系统 VPN 权限。",
+      "candidates": [
+        "v2rayNG",
+        "Clash Meta for Android",
+        "FlClash",
+        "sing-box for Android"
+      ],
+      "troubleHint": "锁屏后断线多与省电策略、后台保活或其他 VPN 应用冲突有关。"
+    },
+    {
+      "id": "ios",
+      "name": "iOS / iPadOS",
+      "keyCheck": "区分商店应用一次买断/订阅费用与网络服务订阅费用，两者独立。",
+      "candidates": [
+        "Shadowrocket",
+        "Stash",
+        "Quantumult X",
+        "Surge 5"
+      ],
+      "troubleHint": "商店搜不到可能与账号地区有关；桌面版与移动版授权通常不互通。"
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "keyCheck": "核对 DEB / RPM / AppImage 发行格式、依赖库及系统服务状态。",
+      "candidates": [
+        "v2rayA",
+        "sing-box for Desktop",
+        "v2rayN",
+        "Clash Nyanpasu"
+      ],
+      "troubleHint": "图形界面正常但流量未转发时，检查后台守护进程与系统代理/TUN 权限。"
+    },
+    {
+      "id": "openwrt",
+      "name": "OpenWrt",
+      "keyCheck": "先核对固件分支、包管理器、路由器 CPU 架构、可用闪存空间与恢复备份。",
+      "candidates": [
+        "OpenClash",
+        "PassWall2",
+        "Nikki",
+        "HomeProxy"
+      ],
+      "troubleHint": "缺少内核依赖或空间不足时请停止刷写，保留原有可上网备份。"
+    }
+  ],
+  "clientProfilesCount": 28,
+  "clientProfiles": [
+    {
+      "clientId": "C01",
+      "name": "Clash Verge Rev",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "primaryQuestion": "Clash Verge Rev Windows 安装包怎么选？",
+      "checkAnswer": "先核对系统架构，再对照发行资产；文件后缀相同也可能面向不同处理器。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C02",
+      "name": "v2rayN",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "primaryQuestion": "v2rayN 多核心版本有什么区别？",
+      "checkAnswer": "将界面版本、随附组件和实际调用的核心分别记录，不能由压缩包大小推断功能。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C03",
+      "name": "FlClash",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Android",
+        "iOS"
+      ],
+      "primaryQuestion": "FlClash 手机和电脑配置能通用吗？",
+      "checkAnswer": "先对照格式、路径和平台专属项，分开验证能读取与能运行。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C04",
+      "name": "Clash Nyanpasu",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "primaryQuestion": "Clash Nyanpasu 更新前要备份什么？",
+      "checkAnswer": "分别保存原始配置和本地增强内容，升级前确认哪些设置由新版本继承。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C05",
+      "name": "Hiddify",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Android",
+        "iOS"
+      ],
+      "primaryQuestion": "Hiddify 导入成功为什么没有可用项？",
+      "checkAnswer": "收到内容、解析成功和生成有效条目分别核对，不能把无条目直接判为服务停运。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C06",
+      "name": "Karing",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Android",
+        "iOS"
+      ],
+      "primaryQuestion": "Karing 多个订阅怎么区分？",
+      "checkAnswer": "核对来源标识、更新时间和当前启用项，不依赖同名标签识别来源。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C07",
+      "name": "Clash Mi",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Android",
+        "iOS"
+      ],
+      "primaryQuestion": "Clash Mi 能直接使用 Clash 配置吗？",
+      "checkAnswer": "同为 YAML 只说明表示格式相同，仍要逐项核对客户端和内核能否读取。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C08",
+      "name": "Clash Party",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "primaryQuestion": "Clash Party 旧版改名后如何迁移？",
+      "checkAnswer": "先查维护者发布的迁移声明，再对照旧版配置目录与新版本的导入范围。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C09",
+      "name": "v2rayNG",
+      "platforms": [
+        "Android"
+      ],
+      "primaryQuestion": "v2rayNG 安卓 APK 版本怎么选？",
+      "checkAnswer": "优先核对来源、包名、系统要求和处理器 ABI，未知来源的同名包不可作替代。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C10",
+      "name": "Clash Meta for Android",
+      "platforms": [
+        "Android"
+      ],
+      "primaryQuestion": "Clash Meta for Android 安卓 VPN 权限怎么检查？",
+      "checkAnswer": "分开核对系统授权、其他网络应用占用和后台限制，先记录中断发生在哪一步。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C11",
+      "name": "NekoBox for Android",
+      "platforms": [
+        "Android"
+      ],
+      "primaryQuestion": "NekoBox for Android还在维护吗？",
+      "checkAnswer": "以原仓库归档提示、公告和最后发布记录分项回答，历史版本可下载不能证明仍维护。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C12",
+      "name": "sing-box for Android",
+      "platforms": [
+        "Android"
+      ],
+      "primaryQuestion": "sing-box for Android与命令行版有什么区别？",
+      "checkAnswer": "先区分图形管理界面和核心版本，再核对配置字段及系统权限。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C13",
+      "name": "Shadowrocket",
+      "platforms": [
+        "iOS"
+      ],
+      "primaryQuestion": "Shadowrocket 购买后还需要订阅吗？",
+      "checkAnswer": "应用购买与网络服务分别核对。应用价格本身无法证明包含外部服务权益。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C14",
+      "name": "Stash",
+      "platforms": [
+        "iOS"
+      ],
+      "primaryQuestion": "Stash 覆写与原始配置有什么区别？",
+      "checkAnswer": "将订阅原文和本地更改分开检查，核实刷新时是否保留该版本的本地设置。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C15",
+      "name": "Quantumult X",
+      "platforms": [
+        "iOS"
+      ],
+      "primaryQuestion": "Quantumult X 如何核对规则资源版本？",
+      "checkAnswer": "分别记录应用、远程资源与本地副本的更新时间，不能仅凭应用版本推断规则已更新。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C16",
+      "name": "Surge 5",
+      "platforms": [
+        "iOS"
+      ],
+      "primaryQuestion": "Surge 5 和 Mac 版授权通用吗？",
+      "checkAnswer": "分别核对移动和桌面产品的购买条款。设备间能联动不代表共享许可证。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C17",
+      "name": "sing-box for iOS",
+      "platforms": [
+        "iOS"
+      ],
+      "primaryQuestion": "sing-box for iOS在哪里查看官方分发渠道？",
+      "checkAnswer": "由项目目录定位对应平台，再核对开发者和商店地区。某地区未显示不能推断全球下架。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C18",
+      "name": "Streisand",
+      "platforms": [
+        "iOS"
+      ],
+      "primaryQuestion": "Streisand支持哪些配置类型？",
+      "checkAnswer": "分别确认手动条目、整份配置和订阅来源，某种协议可用不能证明所有输入都能解析。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C19",
+      "name": "Potatso",
+      "platforms": [
+        "iOS"
+      ],
+      "primaryQuestion": "Potatso旧教程现在还适用吗？",
+      "checkAnswer": "对照旧教程日期、当前产品身份和版本记录，收费项目及界面变化要单独说明。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C20",
+      "name": "OneClick",
+      "platforms": [
+        "iOS"
+      ],
+      "primaryQuestion": "OneClick 如何区分同名应用？",
+      "checkAnswer": "先核对产品标识和开发者，再核对图标、平台和地区。同名不能认定为同一软件。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C21",
+      "name": "Surge Mac",
+      "platforms": [
+        "macOS"
+      ],
+      "primaryQuestion": "Surge Mac 更新服务到期后还能用吗？",
+      "checkAnswer": "把已授权版本的使用权和后续版本更新资格分列，按购买时条款与当前版本核对。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C22",
+      "name": "sing-box for macOS",
+      "platforms": [
+        "macOS"
+      ],
+      "primaryQuestion": "sing-box for macOS安装包和命令行工具怎么区分？",
+      "checkAnswer": "按发布渠道、目标架构和应用类型核对，不将命令行程序当作图形应用。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C23",
+      "name": "v2rayA",
+      "platforms": [
+        "Linux"
+      ],
+      "primaryQuestion": "v2rayA管理页面和后台服务有什么区别？",
+      "checkAnswer": "管理界面能打开只说明界面可访问，另查后台状态、版本和本地错误记录。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C24",
+      "name": "sing-box for Desktop",
+      "platforms": [
+        "Linux"
+      ],
+      "primaryQuestion": "sing-box for Desktop与核心包如何辨别？",
+      "checkAnswer": "以项目列出的目标平台和发行资产为依据，源码包、核心包和桌面安装包分开识别。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C25",
+      "name": "OpenClash",
+      "platforms": [
+        "OpenWrt"
+      ],
+      "primaryQuestion": "OpenClash安装前要检查哪些依赖？",
+      "checkAnswer": "先记录固件、包管理器、架构、空间和必要依赖，确认可恢复再考虑变更。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C26",
+      "name": "PassWall2",
+      "platforms": [
+        "OpenWrt"
+      ],
+      "primaryQuestion": "PassWall2插件和核心需要分别更新吗？",
+      "checkAnswer": "界面、插件包和后端核心分别登记，按版本说明核对支持组合。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C27",
+      "name": "Nikki",
+      "platforms": [
+        "OpenWrt"
+      ],
+      "primaryQuestion": "Nikki哪些固件符合要求？",
+      "checkAnswer": "从目标发行版的要求逐项核对固件、内核和防火墙组件，不套用旧文章中的最低版本。",
+      "verificationStatus": "editorial_reference_untested"
+    },
+    {
+      "clientId": "C28",
+      "name": "HomeProxy",
+      "platforms": [
+        "OpenWrt"
+      ],
+      "primaryQuestion": "HomeProxy能否在当前固件上安装？",
+      "checkAnswer": "同架构不能证明软件包跨固件分支兼容，需核对发行分支、仓库和依赖。",
+      "verificationStatus": "editorial_reference_untested"
+    }
+  ]
+}

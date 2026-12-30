@@ -1,0 +1,83 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import rich from '../../../data/approved/client-entities-rich.json';
+
+const list = rich.clients.filter((c) => c.platforms.includes('OpenWrt'));
+const faq = [
+  { question: '同为 arm64 架构的 OpenWrt 固件，插件包一定能通用安装吗？', answer: '不一定。除了 CPU 架构外，还必须核对固件发行分支、内核版本、包管理器类型（opkg 还是新版 apk）以及防火墙组件（iptables 还是 nftables），跨分支硬装极易报错或断网。' },
+  { question: '刷插件前最重要的保命动作是什么？', answer: '保存一份可离线恢复的原始配置备份，确认剩余可用 Overlay 闪存空间充足，并优先在备用旁路由环境里验证重启恢复流程，不要直接改动全家唯一主力拨号路由器。' },
+  { question: '提示空间不足或缺少核心依赖包时该怎么办？', answer: '立即停止安装并清理刚才写入的残缺临时包。老式十几兆闪存路由器本身不适合强行塞入现代多核心规则组件，勉强覆盖系统文件很容易引起配置丢失甚至无法启动。' },
+];
+---
+<TopicLayout
+  title="OpenWrt软路由代理组件选型指南｜架构、固件分支与回滚底线 — VPN指南"
+  h1="OpenWrt 软路由组件选型：先保住全家断网退路"
+  description="面向 OpenWrt 与旁路由玩家梳理 CPU 架构、固件分支、包管理器、Overlay 空间与防火墙组件核对要点，附四大组件独立档案入口。"
+  path="/clients/openwrt/"
+  topicCode="PLT-OWR"
+  groupLabel="客户端平台专题 · 高意图新增入口"
+  ogImage="/images/og/clients.png"
+  shortAnswer="OpenWrt 装代理组件前必须先记牢五项参数：硬件架构、固件分支、包管理器、防火墙体系和剩余 Overlay 空间；一旦出现缺包或空间告警立刻停手并还原备份，绝不拿全家主力路由盲试偏方。"
+  evidenceIds={['EV-OPENWRT', 'EV-CLIENTS-V41']}
+  faq={faq}
+  toc={[
+    { id: 'precheck', label: '动手前必核的五项固件参数表' },
+    { id: 'entities', label: 'OpenWrt 代表组件实体档案' },
+    { id: 'side', label: '为什么更推荐旁路由隔离验证' },
+    { id: 'stop', label: '停止条件与紧急恢复步骤' },
+    { id: 'dns-loop', label: '路由器层域名解析环路与内网管理避坑' },
+  ]}
+  relatedLinks={[
+    { label: '返回全部客户端选型总览', href: '/clients/' },
+    { label: '家庭网络与路由器权衡', href: '/use/home/' },
+    { label: 'DNS 解析与双栈核查', href: '/learn/dns-leak/' },
+    { label: '连接失败排查', href: '/help/connect/' },
+  ]}
+>
+  <section id="precheck">
+    <h2>动手装任何插件前，先把这五项硬件与固件参数抄下来</h2>
+    <p>软路由生态之所以翻车率最高，正是因为不同玩家手里的机器千差万别：有老旧家用硬路由，也有性能充沛的小主机。同一个插件名字在不同分支固件上的依赖清单完全不同，盲目复制网上的“一行安装命令”往往瞬间把全家断网。</p>
+    <div tabindex="0" role="region" aria-label="OpenWrt 前置核对参数表" class="table-wrapper">
+      <table>
+        <caption>缺任一项未确认时均应暂缓变更</caption>
+        <thead><tr><th>核对参数</th><th>影响什么</th><th>风险表现</th><th>建议做法</th></tr></thead>
+        <tbody>
+          <tr><th>CPU 架构</th><td>内核二进制文件是否匹配</td><td>安装后启动报格式错误</td><td>查看系统架构输出再对应官方包</td></tr>
+          <tr><th>固件发行分支</th><td>官方源地址与依赖库版本</td><td>软件源搜不到对应插件</td><td>不套用过时教程的旧源地址</td></tr>
+          <tr><th>包管理器类型</th><td>安装命令与索引格式</td><td>opkg 与新版 apk 混用失败</td><td>核实当前大版本默认工具</td></tr>
+          <tr><th>防火墙组件</th><td>透明转发规则语法</td><td>fw3 与 fw4 规则互不兼容</td><td>严格按组件文档核对最低版本</td></tr>
+          <tr><th>可用 Overlay 空间</th><td>能否完整放下核心与规则库</td><td>爆满后无法保存配置变砖</td><td>预留充足余量，不足立即停止</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="entities">
+    <h2>OpenWrt 代表代理组件实体档案（共 {list.length} 款）</h2>
+    <p>以下条目均整理自授权参考知识库，未经逐一实机刷写测速；点击组件名直达该组件的独立核对要点与排障档案。</p>
+    <ul>
+      {list.map((c) => (
+        <li><a href={c.canonicalPath}><strong>{c.name}</strong></a>（<code>{c.clientId}</code>）— {c.primaryQuestion}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="side">
+    <h2>为什么新手折腾软路由更该走“旁路由按设备指定”？</h2>
+    <p>把主路由继续保持纯净稳定，只负责光猫拨号、基础无线覆盖和默认网关分配；另外拿一台独立测试设备作为旁路由验证代理规则。只有需要特殊网络出口的那一两台电视盒子或主机，才手动将网关指向旁路由。这样做的好处是故障波及半径几乎为零——哪怕测试规则写崩了，家人的办公电脑、手机视频和智能家居门锁依然纹丝不动，把风险严格锁死在可控小圈子里。</p>
+  </section>
+
+  <section id="stop">
+    <h2>三条明确的停止条件与退回底线</h2>
+    <ul>
+      <li>遇到“空间不足”“依赖版本冲突”或“内核不支持当前防火墙组件”时，立刻停止强行写入，拒绝使用未知来源的覆盖安装脚本。</li>
+      <li>改动配置前务必留好一份可离线读取的初始备份和一根直连光猫排障网线，确保随时能退回干净直连状态。</li>
+      <li>如果你家里其实只有两三台手机与笔记本电脑，完全没必要为了跟风折腾软路由；单设备各自安装客户端更简单、也更容易排查，详见 <a href="/use/home/">家庭网络场景权衡</a>。</li>
+    </ul>
+  </section>
+
+  <section id="dns-loop">
+    <h2>路由器层最常见的隐形故障：解析环路与误拦内网管理</h2>
+    <p>很多玩家好不容易装好了插件并成功拉起节点，却在几分钟后发现所有网页打开都像慢动作，甚至连路由器自己的后台地址都变卡。这十有八九是路由器原本自带的本地缓存服务和代理插件自带的解析模块互相把查询转发给了对方，形成了隐蔽的解析死循环。另外，如果你家里同时架设了网络存储盘、本地监控或远程唤醒主机，启用透明转发前一定要把局域网保留地址段和本地设备域名优先加入绕行名单，否则不仅内网传文件会绕圈掉速，还可能直接阻断家人正常访问家庭影音库。</p>
+  </section>
+</TopicLayout>

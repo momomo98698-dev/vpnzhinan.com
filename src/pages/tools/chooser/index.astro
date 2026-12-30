@@ -1,0 +1,40 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TypeChooser from '../../../components/chooser/TypeChooser.astro';
+import { softwareAppSchema } from '../../../lib/seo/schema';
+
+const faq = [
+  { question: 'VPN 类型向导会不会把所有结果都引导到光速云？', answer: '不会。规则引擎 v1.1.0 完全公开透明且零推广权重，保留「当前无需明确购买」「优先咨询单位提供的网络服务」「信息不足」等独立客观分支。' },
+  { question: '如果我同时勾选“零预算”和“高隐私独立审计”，向导会怎么处理？', answer: '工具会诚实提示条件冲突，指出零预算与定期独立审计、稳定售后成本存在现实矛盾，不会编造违反商业常识的虚假推荐。' },
+  { question: '输入完向导表单后，我的需求记录会被保存到云端吗？', answer: '不会。全部判定逻辑仅在浏览器本地执行，点击重置按钮即可瞬间清空；无 JavaScript 环境下也可查阅下方静态对照表。' },
+];
+---
+<TopicLayout
+  title="VPN类型向导｜我该买商业VPN、机场还是暂不购买？— VPN指南"
+  h1="VPN 类型向导"
+  description="通过 10 项需求与环境问题，判断当前最合适的是暂不购买、优先使用单位网络、个人商业 VPN、代理订阅还是特定用途加速器。"
+  path="/tools/chooser/"
+  topicCode="TOOL-01"
+  groupLabel="需求判断工具"
+  ogImage="/images/og/chooser.png"
+  shortAnswer="本向导公开全部判断规则（v1.1.0），不引入任何推广或佣金权重，并保留“无需购买 / 暂缓购买 / 信息不足”三种独立结果。"
+  badgeVariant="approved"
+  badgeLabel="零商业权重 · 本地运算"
+  evidenceIds={['EV-CALC-V1.1', 'EV-EFF-SSD', 'EV-METHOD-V1']}
+  faq={faq}
+  schemas={[
+    softwareAppSchema({
+      name: 'VPN指南类型向导',
+      description: '面向全球中文用户的透明规则式 VPN 服务类型判断工具，本地运行，无推广权重。',
+      path: '/tools/chooser/',
+    }),
+  ]}
+  relatedLinks={[
+    { label: 'VPN 费用试算器', href: '/tools/cost/' },
+    { label: 'VPN 与机场区别', href: '/vpn-vs-airport/' },
+    { label: '万字选购完全指南', href: '/guide/how-to-choose-vpn/' },
+    { label: '评测与判断依据', href: '/methodology/' },
+  ]}
+>
+  <TypeChooser />
+</TopicLayout>

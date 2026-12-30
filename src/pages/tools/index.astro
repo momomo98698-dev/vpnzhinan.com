@@ -1,0 +1,77 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+
+const faq = [
+  { question: '工具中心的测算结果会把我的预算或网络配置上传到服务器吗？', answer: '不会。类型向导与费用试算器完全在你的浏览器本地内存中运算，不发起任何网络回传，也不收集邮箱、账号密码或订阅地址。' },
+  { question: '关闭推广合作后，这两个工具的输出结果会发生变化吗？', answer: '不会。两个工具均不读取任何佣金比例或推广权重，在 PROMO_ENABLED=false 无推广构建下的判定分支与计算结果与正式版完全一致。' },
+  { question: '如果浏览器禁用了 JavaScript 还能查参考结论吗？', answer: '可以。每个工具页面底部均内嵌静态 HTML 判断对照表与算式示例，无脚本环境下依然能够完成基础选型与成本核验。' },
+];
+---
+<TopicLayout
+  title="工具中心｜VPN指南（VPN Compass）"
+  h1="选购与复算工具中心"
+  description="汇集 VPN 类型向导与费用倍率试算器两套纯本地交互工具，不收集账号密码或订阅地址，不受商业推广合作或佣金排序影响。"
+  path="/tools/"
+  topicCode="TOOLS"
+  groupLabel="交互工具聚合"
+  ogImage="/images/og/chooser.png"
+  shortAnswer="不确定该买哪种服务先用「VPN类型向导」；已经看到具体套餐价格、担心“折算月均”误导时，用「VPN费用试算器」。"
+  badgeVariant="approved"
+  badgeLabel="本地运行 · 零推广权重"
+  evidenceIds={['EV-CALC-V1.1', 'EV-METHOD-V1', 'EV-GOOGLE-HELPFUL']}
+  faq={faq}
+  toc={[
+    { id: 'tool-list', label: '核心工具列表' },
+    { id: 'workflow', label: '推荐的组合使用顺序' },
+    { id: 'principles', label: '独立性与隐私承诺' },
+    { id: 'limits', label: '工具适用边界与不会替你做的事' },
+  ]}
+  relatedLinks={[
+    { label: 'VPN 类型向导', href: '/tools/chooser/' },
+    { label: 'VPN 费用试算器', href: '/tools/cost/' },
+    { label: '使用频率与成本研究', href: '/research/usage-cost/' },
+    { label: '评测与判断依据', href: '/methodology/' },
+  ]}
+>
+  <section id="tool-list">
+    <h2>核心工具列表</h2>
+    <p>与其在数十篇主观榜单之间反复犹豫，不如直接用公开规则和确定性算式把“是否需要购买、适合哪类工具、实际要掏多少现金”一步步算清楚。本站目前开放两款免费工具，后续扩建也仅以真实可验证规则为前提。</p>
+    <div class="grid-12" style="gap:18px;">
+      <div class="card" style="grid-column:span 6;">
+        <span class="badge badge-approved">v1.1.0 · 已上线</span>
+        <h3 style="margin-top:8px;">VPN 类型向导</h3>
+        <p>结合使用目的、场景、频率、设备数、隐私要求及单位网络状态，输出 6 类透明结论（含「当前无需明确购买」和「优先咨询单位网络」）。</p>
+        <a href="/tools/chooser/" class="btn btn-primary">打开类型向导 →</a>
+      </div>
+      <div class="card" style="grid-column:span 6;">
+        <span class="badge badge-approved">v1.1.0 · 已上线</span>
+        <h3 style="margin-top:8px;">VPN 费用试算器</h3>
+        <p>拆解首付现金、折算月均、单月可购资格、实际使用月份成本、闲置预付成本及流量倍率防重复计算。</p>
+        <a href="/tools/cost/" class="btn btn-secondary">打开费用试算器 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <h2>新手建议按这三步串联使用工具与专题</h2>
+    <ol>
+      <li><strong>先定品类不谈品牌：</strong>打开类型向导回答十项客观情况，先排除“不需要买”与“应走单位信息部门授权”的情形，再看自己偏向商业加密工具、规则代理订阅还是特定游戏加速。</li>
+      <li><strong>再算现金流临界点：</strong>手里有了候选套餐后，把币种、首付总额、包含月份、实际使用月份、节点倍率与是否已计费填进费用试算器，重点核对“未使用月份的闲置预付损失”。</li>
+      <li><strong>最后核对条款与设备：</strong>确认对应系统是否兼容（前往客户端专题），并截图核验付款渠道退款条件、次期续费价和隐私审计披露程度，再决定是否以最小可停周期试错。</li>
+    </ol>
+  </section>
+
+  <section id="principles">
+    <h2>独立性与隐私承诺</h2>
+    <ul>
+      <li><strong>零商业权重：</strong>关闭全部推广后，向导判断结果与费用计算结果保持百分之百一致。</li>
+      <li><strong>纯前端本地计算：</strong>所有表单输入仅在浏览器内存运算，不向任何服务器发送请求，也不写入追踪 Cookie。</li>
+      <li><strong>无脚本优雅降级：</strong>两个工具均内嵌静态对照表与算式样例，禁用脚本仍可查阅核心结论。</li>
+    </ul>
+  </section>
+
+  <section id="limits">
+    <h2>工具边界说明：我们刻意不做什么</h2>
+    <p>这两款工具只处理确定性规则分支与成本复算，<strong>不会</strong>自动替你登录服务商收银台抓实时价格，<strong>不会</strong>虚构任何“综合性价比总评分”，也<strong>不会</strong>在缺乏多地区授权探针时预测你家晚高峰的实际网速或稳定率。碰到输入缺口、除数为零、首付未知或资料冲突时，程序一律返回“待核验”，绝不把未知静默当成零元处理。</p>
+  </section>
+</TopicLayout>

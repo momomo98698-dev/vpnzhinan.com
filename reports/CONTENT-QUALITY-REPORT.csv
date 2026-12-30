@@ -1,0 +1,157 @@
+pageId,url,group,effectiveHan,minHan,depthStatus,h1Count,dupH2,unparsedBold,titleLen,descLen,faqCount,evidenceCount,originalContribution,reviewStatus
+PAGE-HOME,/,HOME,273,0,PASS,1,0,0,27,58,0,0,Plan A V1.1 绿色地图探索首页与五维判断起点,needs_human_review
+PAGE-404-HTML,/404.html,TOOL_SYS,39,0,PASS,1,0,0,31,60,0,0,原创结构化选购与核验内容,needs_human_review
+PAGE-ABOUT,/about/,TOOL_SYS,333,0,PASS,1,0,0,36,57,0,1,区分 vpnzhinan.my 同名风险声明,needs_human_review
+PAGE-AIRPORT,/airport/,SA_HUB,2498,2200,PASS,1,0,0,32,63,3,3,先确认是否适合代理订阅模型，再区分首付与折算月均、流量倍率与未实测边界,needs_human_review
+PAGE-BILLING,/billing/,SA_HUB,2369,2200,PASS,1,0,0,34,61,3,2,量化 1–12 个月实际使用期限下的现金流出与未使用月份预付成本,needs_human_review
+PAGE-BRANDS,/brands/,ENTITY,929,0,PASS,1,0,0,22,87,3,3,79 家私有入库治理与公开边界说明,needs_human_review
+PAGE-BRANDS-GUANGSUYUN,/brands/guangsuyun/,ENTITY,758,0,PASS,1,0,0,32,71,3,3,JC-001 7 档套餐、AMM 排除规则与未知项披露,needs_human_review
+PAGE-BRANDS-JC-002,/brands/jc-002/,ENTITY,568,0,PASS,1,0,0,27,115,3,3,JC-002 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-003,/brands/jc-003/,ENTITY,535,0,PASS,1,0,0,26,109,3,3,JC-003 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-004,/brands/jc-004/,ENTITY,532,0,PASS,1,0,0,27,115,3,3,JC-004 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-005,/brands/jc-005/,ENTITY,543,0,PASS,1,0,0,26,106,3,3,JC-005 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-006,/brands/jc-006/,ENTITY,546,0,PASS,1,0,0,26,112,3,3,JC-006 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-007,/brands/jc-007/,ENTITY,623,0,PASS,1,0,0,26,100,3,3,JC-007 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-008,/brands/jc-008/,ENTITY,506,0,PASS,1,0,0,25,96,3,3,JC-008 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-009,/brands/jc-009/,ENTITY,490,0,PASS,1,0,0,26,115,3,3,JC-009 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-010,/brands/jc-010/,ENTITY,505,0,PASS,1,0,0,27,108,3,3,JC-010 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-011,/brands/jc-011/,ENTITY,570,0,PASS,1,0,0,26,106,3,3,JC-011 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-012,/brands/jc-012/,ENTITY,569,0,PASS,1,0,0,26,103,3,3,JC-012 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-013,/brands/jc-013/,ENTITY,470,0,PASS,1,0,0,25,104,3,3,JC-013 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-014,/brands/jc-014/,ENTITY,495,0,PASS,1,0,0,26,105,3,3,JC-014 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-015,/brands/jc-015/,ENTITY,488,0,PASS,1,0,0,27,109,3,3,JC-015 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-016,/brands/jc-016/,ENTITY,480,0,PASS,1,0,0,30,111,3,3,JC-016 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-017,/brands/jc-017/,ENTITY,566,0,PASS,1,0,0,27,109,3,3,JC-017 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-018,/brands/jc-018/,ENTITY,467,0,PASS,1,0,0,30,111,3,3,JC-018 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-019,/brands/jc-019/,ENTITY,480,0,PASS,1,0,0,26,111,3,3,JC-019 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-020,/brands/jc-020/,ENTITY,571,0,PASS,1,0,0,27,108,3,3,JC-020 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-021,/brands/jc-021/,ENTITY,551,0,PASS,1,0,0,26,104,3,3,JC-021 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-022,/brands/jc-022/,ENTITY,576,0,PASS,1,0,0,28,117,3,3,JC-022 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-023,/brands/jc-023/,ENTITY,516,0,PASS,1,0,0,26,113,3,3,JC-023 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-024,/brands/jc-024/,ENTITY,528,0,PASS,1,0,0,25,96,3,3,JC-024 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-025,/brands/jc-025/,ENTITY,594,0,PASS,1,0,0,26,109,3,3,JC-025 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-026,/brands/jc-026/,ENTITY,539,0,PASS,1,0,0,26,102,3,3,JC-026 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-027,/brands/jc-027/,ENTITY,526,0,PASS,1,0,0,26,95,3,3,JC-027 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-028,/brands/jc-028/,ENTITY,560,0,PASS,1,0,0,26,100,3,3,JC-028 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-029,/brands/jc-029/,ENTITY,557,0,PASS,1,0,0,27,105,3,3,JC-029 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-030,/brands/jc-030/,ENTITY,592,0,PASS,1,0,0,26,104,3,3,JC-030 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-031,/brands/jc-031/,ENTITY,583,0,PASS,1,0,0,26,106,3,3,JC-031 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-032,/brands/jc-032/,ENTITY,541,0,PASS,1,0,0,26,106,3,3,JC-032 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-033,/brands/jc-033/,ENTITY,519,0,PASS,1,0,0,34,121,3,3,JC-033 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-034,/brands/jc-034/,ENTITY,488,0,PASS,1,0,0,27,111,3,3,JC-034 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-035,/brands/jc-035/,ENTITY,396,0,PASS,1,0,0,25,80,3,3,JC-035 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-036,/brands/jc-036/,ENTITY,394,0,PASS,1,0,0,26,91,3,3,JC-036 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-037,/brands/jc-037/,ENTITY,379,0,PASS,1,0,0,32,91,3,3,JC-037 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-038,/brands/jc-038/,ENTITY,319,0,PASS,1,0,0,28,85,3,3,JC-038 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-039,/brands/jc-039/,ENTITY,313,0,PASS,1,0,0,29,86,3,3,JC-039 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-040,/brands/jc-040/,ENTITY,454,0,PASS,1,0,0,26,115,3,3,JC-040 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-041,/brands/jc-041/,ENTITY,381,0,PASS,1,0,0,35,90,3,3,JC-041 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-042,/brands/jc-042/,ENTITY,409,0,PASS,1,0,0,27,91,3,3,JC-042 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-043,/brands/jc-043/,ENTITY,314,0,PASS,1,0,0,28,93,3,3,JC-043 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-044,/brands/jc-044/,ENTITY,370,0,PASS,1,0,0,38,99,3,3,JC-044 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-045,/brands/jc-045/,ENTITY,429,0,PASS,1,0,0,33,97,3,3,JC-045 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-046,/brands/jc-046/,ENTITY,378,0,PASS,1,0,0,26,98,3,3,JC-046 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-047,/brands/jc-047/,ENTITY,400,0,PASS,1,0,0,30,88,3,3,JC-047 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-048,/brands/jc-048/,ENTITY,379,0,PASS,1,0,0,27,87,3,3,JC-048 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-049,/brands/jc-049/,ENTITY,335,0,PASS,1,0,0,33,104,3,3,JC-049 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-050,/brands/jc-050/,ENTITY,400,0,PASS,1,0,0,32,95,3,3,JC-050 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-051,/brands/jc-051/,ENTITY,373,0,PASS,1,0,0,26,78,3,3,JC-051 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-052,/brands/jc-052/,ENTITY,316,0,PASS,1,0,0,31,82,3,3,JC-052 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-053,/brands/jc-053/,ENTITY,339,0,PASS,1,0,0,32,100,3,3,JC-053 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-054,/brands/jc-054/,ENTITY,417,0,PASS,1,0,0,35,98,3,3,JC-054 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-055,/brands/jc-055/,ENTITY,322,0,PASS,1,0,0,31,96,3,3,JC-055 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-056,/brands/jc-056/,ENTITY,327,0,PASS,1,0,0,29,91,3,3,JC-056 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-057,/brands/jc-057/,ENTITY,360,0,PASS,1,0,0,26,82,3,3,JC-057 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-058,/brands/jc-058/,ENTITY,401,0,PASS,1,0,0,26,90,3,3,JC-058 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-059,/brands/jc-059/,ENTITY,381,0,PASS,1,0,0,33,108,3,3,JC-059 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-060,/brands/jc-060/,ENTITY,310,0,PASS,1,0,0,34,99,3,3,JC-060 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-061,/brands/jc-061/,ENTITY,351,0,PASS,1,0,0,34,102,3,3,JC-061 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-062,/brands/jc-062/,ENTITY,323,0,PASS,1,0,0,32,97,3,3,JC-062 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-063,/brands/jc-063/,ENTITY,397,0,PASS,1,0,0,26,92,3,3,JC-063 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-064,/brands/jc-064/,ENTITY,409,0,PASS,1,0,0,41,96,3,3,JC-064 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-065,/brands/jc-065/,ENTITY,363,0,PASS,1,0,0,27,79,3,3,JC-065 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-066,/brands/jc-066/,ENTITY,306,0,PASS,1,0,0,35,95,3,3,JC-066 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-067,/brands/jc-067/,ENTITY,330,0,PASS,1,0,0,26,84,3,3,JC-067 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-068,/brands/jc-068/,ENTITY,445,0,PASS,1,0,0,34,100,3,3,JC-068 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-069,/brands/jc-069/,ENTITY,370,0,PASS,1,0,0,26,81,3,3,JC-069 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-070,/brands/jc-070/,ENTITY,413,0,PASS,1,0,0,31,95,3,3,JC-070 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-071,/brands/jc-071/,ENTITY,335,0,PASS,1,0,0,33,105,3,3,JC-071 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-072,/brands/jc-072/,ENTITY,372,0,PASS,1,0,0,27,89,3,3,JC-072 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-073,/brands/jc-073/,ENTITY,293,0,PASS,1,0,0,34,91,3,3,JC-073 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-074,/brands/jc-074/,ENTITY,314,0,PASS,1,0,0,29,90,3,3,JC-074 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-075,/brands/jc-075/,ENTITY,386,0,PASS,1,0,0,25,87,3,3,JC-075 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-076,/brands/jc-076/,ENTITY,347,0,PASS,1,0,0,33,98,3,3,JC-076 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-077,/brands/jc-077/,ENTITY,402,0,PASS,1,0,0,26,89,3,3,JC-077 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-078,/brands/jc-078/,ENTITY,388,0,PASS,1,0,0,33,91,3,3,JC-078 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-BRANDS-JC-079,/brands/jc-079/,ENTITY,356,0,PASS,1,0,0,26,85,3,3,JC-079 套餐快照、周期跨度、冲突冻结与核对要点,needs_human_review
+PAGE-CLIENTS,/clients/,SA_HUB,2522,2200,PASS,1,0,0,38,92,3,4,按六大平台整理软件与服务分离原则、架构核对与官方分发查证清单,needs_human_review
+PAGE-CLIENTS-ANDROID,/clients/android/,TOPIC,1028,900,PASS,1,0,0,42,70,3,1,Android 系统兼容客户端汇总,needs_human_review
+PAGE-CLIENTS-CLASH-META-FOR-ANDROID,/clients/clash-meta-for-android/,ENTITY,405,0,PASS,1,0,0,45,54,3,2,Clash Meta for Android 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-CLASH-MI,/clients/clash-mi/,ENTITY,400,0,PASS,1,0,0,33,60,3,2,Clash Mi 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-CLASH-NYANPASU,/clients/clash-nyanpasu/,ENTITY,413,0,PASS,1,0,0,32,56,3,2,Clash Nyanpasu 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-CLASH-PARTY,/clients/clash-party/,ENTITY,409,0,PASS,1,0,0,30,55,3,2,Clash Party 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-CLASH-VERGE-REV,/clients/clash-verge-rev/,ENTITY,415,0,PASS,1,0,0,39,66,3,2,Clash Verge Rev 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-FLCLASH,/clients/flclash/,ENTITY,409,0,PASS,1,0,0,28,57,3,2,FlClash 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-HIDDIFY,/clients/hiddify/,ENTITY,410,0,PASS,1,0,0,29,53,3,2,Hiddify 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-HOMEPROXY,/clients/homeproxy/,ENTITY,403,0,PASS,1,0,0,29,52,3,2,HomeProxy 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-IOS,/clients/ios/,TOPIC,1010,900,PASS,1,0,0,44,65,3,2,iOS 系统兼容客户端汇总,needs_human_review
+PAGE-CLIENTS-KARING,/clients/karing/,ENTITY,391,0,PASS,1,0,0,24,50,3,2,Karing 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-LINUX,/clients/linux/,TOPIC,961,900,PASS,1,0,0,29,74,3,1,Linux 系统兼容客户端汇总,needs_human_review
+PAGE-CLIENTS-MACOS,/clients/macos/,TOPIC,945,900,PASS,1,0,0,28,62,3,1,macOS 系统兼容客户端汇总,needs_human_review
+PAGE-CLIENTS-NEKOBOX-ANDROID,/clients/nekobox-android/,ENTITY,427,0,PASS,1,0,0,34,58,3,2,NekoBox for Android 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-NIKKI,/clients/nikki/,ENTITY,411,0,PASS,1,0,0,23,63,3,2,Nikki 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-ONECLICK,/clients/oneclick/,ENTITY,400,0,PASS,1,0,0,26,55,3,2,OneClick 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-OPENCLASH,/clients/openclash/,ENTITY,396,0,PASS,1,0,0,29,50,3,2,OpenClash 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-OPENWRT,/clients/openwrt/,TOPIC,978,900,PASS,1,0,0,39,70,3,2,OpenWrt 路由端插件汇总,needs_human_review
+PAGE-CLIENTS-PASSWALL2,/clients/passwall2/,ENTITY,394,0,PASS,1,0,0,31,57,3,2,PassWall2 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-POTATSO,/clients/potatso/,ENTITY,411,0,PASS,1,0,0,26,55,3,2,Potatso 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-QUANTUMULT-X,/clients/quantumult-x/,ENTITY,411,0,PASS,1,0,0,32,56,3,2,Quantumult X 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-SHADOWROCKET,/clients/shadowrocket/,ENTITY,420,0,PASS,1,0,0,31,57,3,2,Shadowrocket 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-SING-BOX-ANDROID,/clients/sing-box-android/,ENTITY,396,0,PASS,1,0,0,40,55,3,2,sing-box for Android 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-SING-BOX-DESKTOP,/clients/sing-box-desktop/,ENTITY,408,0,PASS,1,0,0,38,52,3,2,sing-box for Desktop 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-SING-BOX-IOS,/clients/sing-box-ios/,ENTITY,408,0,PASS,1,0,0,37,58,3,2,sing-box for iOS 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-SING-BOX-MACOS,/clients/sing-box-macos/,ENTITY,399,0,PASS,1,0,0,41,59,3,2,sing-box for macOS 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-STASH,/clients/stash/,ENTITY,408,0,PASS,1,0,0,27,53,3,2,Stash 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-STREISAND,/clients/streisand/,ENTITY,408,0,PASS,1,0,0,27,60,3,2,Streisand 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-SURGE-IOS,/clients/surge-ios/,ENTITY,413,0,PASS,1,0,0,29,56,3,2,Surge 5 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-SURGE-MAC,/clients/surge-mac/,ENTITY,421,0,PASS,1,0,0,30,59,3,2,Surge Mac 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-V2RAYA,/clients/v2raya/,ENTITY,404,0,PASS,1,0,0,30,60,3,2,v2rayA 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-V2RAYN,/clients/v2rayn/,ENTITY,413,0,PASS,1,0,0,26,54,3,2,v2rayN 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-V2RAYNG,/clients/v2rayng/,ENTITY,407,0,PASS,1,0,0,29,63,3,2,v2rayNG 官方出处核验与平台兼容档案,needs_human_review
+PAGE-CLIENTS-WINDOWS,/clients/windows/,TOPIC,960,900,PASS,1,0,0,44,75,3,1,Windows 系统兼容客户端汇总,needs_human_review
+PAGE-CONTACT,/contact/,TOOL_SYS,148,0,PASS,1,0,0,26,40,0,1,Telegram @XXFF555333 纠错渠道,needs_human_review
+PAGE-DISCLOSURE,/disclosure/,TOOL_SYS,217,0,PASS,1,0,0,29,58,0,1,推广隔离与非推广永久保护,needs_human_review
+PAGE-FREE-VS-PAID,/free-vs-paid/,SA_HUB,2518,2200,PASS,1,0,0,35,71,3,2,拆解免费额度、使用资格、商业变现方式与零预算冲突场景,needs_human_review
+PAGE-GUIDE-HOW-TO-CHOOSE-VPN,/guide/how-to-choose-vpn/,PILLAR,12017,10000,PASS,1,0,0,39,92,4,8,"十章原创万字核心支柱（独立验收 ≥10,000 有效汉字）",needs_human_review
+PAGE-HELP-CONNECT,/help/connect/,TOPIC,1290,900,PASS,1,0,0,37,66,3,1,每条排障分支明确症状、判断步骤、预期结果、停止条件与回退方法,needs_human_review
+PAGE-HELP-IMPORT-SUBSCRIPTION,/help/import-subscription/,TOPIC,1227,900,PASS,1,0,0,29,59,3,3,通用客户端订阅导入与秘密保护说明,needs_human_review
+PAGE-LEARN-AUDIT,/learn/audit/,TOPIC,1127,900,PASS,1,0,0,37,63,3,3,提供审计报告 5 项核查清单：委托方、时间点、范围边界、是否公开原文、是否覆盖变更后版本,needs_human_review
+PAGE-LEARN-BANDWIDTH-MULTIPLIER,/learn/bandwidth-multiplier/,TOPIC,1346,900,PASS,1,0,0,36,59,3,3,实传流量与计费流量防重复乘倍计算,needs_human_review
+PAGE-LEARN-DNS-LEAK,/learn/dns-leak/,TOPIC,1441,900,PASS,1,0,0,39,60,3,3,系统级与浏览器级 DNS 泄漏排查流程,needs_human_review
+PAGE-LEARN-PRIVACY,/learn/privacy/,TOPIC,1224,900,PASS,1,0,0,33,66,3,3,拆解服务商声明 vs 第三方验证，指出账号邮箱与支付方式留下的关联痕迹,needs_human_review
+PAGE-LEARN-PROTOCOLS,/learn/protocols/,TOPIC,1473,900,PASS,1,0,0,47,96,3,4,主流代理与 VPN 协议适用场景与风险对比,needs_human_review
+PAGE-LEARN-PROXY,/learn/proxy/,SA_HUB,2566,2200,PASS,1,0,0,41,71,3,4,对比 VPN、代理订阅、HTTP/SOCKS5、住宅/机房 IP 与加速器的协议层及适用边界,needs_human_review
+PAGE-LEARN-SPEED,/learn/speed/,TOPIC,1183,900,PASS,1,0,0,36,74,3,1,区分延迟、抖动、吞吐量、丢包与失败样本，明确标称峰值≠实际速度,needs_human_review
+PAGE-LEARN-SPLIT,/learn/split/,TOPIC,1325,900,PASS,1,0,0,33,60,3,1,解释系统代理 vs TUN vs 规则分流的流量接管差异及误配风险,needs_human_review
+PAGE-LEARN-VPN,/learn/vpn/,SA_HUB,3043,2200,PASS,1,0,0,33,81,3,1,用原创分层 SVG 原理示意解释「加密隧道≠绝对匿名」，明确信任从 ISP 转移至服务商,needs_human_review
+PAGE-METHODOLOGY,/methodology/,SA_HUB,2406,2200,PASS,1,0,0,36,67,3,3,公开来源属性、核验状态、未测边界、计算公式版本与商业推广防火墙,needs_human_review
+PAGE-PRICING,/pricing/,SA_HUB,2386,2200,PASS,1,0,0,34,71,3,4,严格分离首付、折算月均与单月购买资格，并汇总私有库无冲突 CNY 报价分布,needs_human_review
+PAGE-PRIVACY,/privacy/,TOOL_SYS,239,0,PASS,1,0,0,25,43,0,1,纯静态零收集说明,needs_human_review
+PAGE-REFUND,/refund/,TOPIC,1377,900,PASS,1,0,0,32,75,3,1,按网页直购、Apple App Store、Google Play 及 USDT 等渠道区分取消与退款路径,needs_human_review
+PAGE-RESEARCH,/research/,TOPIC,1314,900,PASS,1,0,0,28,66,3,3,可复算研究与性能未测声明,needs_human_review
+PAGE-RESEARCH-USAGE-COST,/research/usage-cost/,SA_HUB,2706,2200,PASS,1,0,0,44,79,3,3,RES-2026-USAGE-COST-01 含 CSV 与复算图 G13/G15,needs_human_review
+PAGE-SEARCH,/search/,TOOL_SYS,16,0,PASS,1,0,0,23,51,0,0,原创结构化选购与核验内容,needs_human_review
+PAGE-SITEMAP,/sitemap/,TOOL_SYS,1287,0,PASS,1,0,0,29,68,0,1,全站结构化链接目录,needs_human_review
+PAGE-TOOLS,/tools/,TOOL_SYS,813,0,PASS,1,0,0,23,58,3,3,纯本地运行、零商业权重工具集,needs_human_review
+PAGE-TOOLS-CHOOSER,/tools/chooser/,TOOL_SYS,166,0,PASS,1,0,0,33,61,3,3,透明规则引擎 v1.1.0，支持暂不购买与企业授权分支,needs_human_review
+PAGE-TOOLS-COST,/tools/cost/,TOOL_SYS,151,0,PASS,1,0,0,35,60,3,2,首付/折算/实际月成本/流量倍率防重复计算,needs_human_review
+PAGE-USE-DEVICES,/use/devices/,TOPIC,1135,900,PASS,1,0,0,37,59,3,1,严格区分允许安装设备数、同时在线数、并发公网 IP 与共享许可,needs_human_review
+PAGE-USE-HOME,/use/home/,TOPIC,1213,900,PASS,1,0,0,42,69,3,1,比较单设备客户端与路由器统一接入的维护复杂度、故障波及面和覆盖范围,needs_human_review
+PAGE-USE-LIGHT,/use/light/,SA_HUB,2398,2200,PASS,1,0,0,37,66,3,3,内嵌低频使用频率成本对比表与试算器入口，量化周期包与总量包临界区间,needs_human_review
+PAGE-USE-MEETING,/use/meeting/,TOPIC,1202,900,PASS,1,0,0,32,62,3,1,解释吞吐量≠通话流畅，重点拆解抖动、丢包与分流直连策略,needs_human_review
+PAGE-USE-MOBILE,/use/mobile/,TOPIC,1345,900,PASS,1,0,0,41,69,3,2,说明系统 VPN 权限槽位冲突、省电杀后台、商店地区与应用购买/服务订阅分离,needs_human_review
+PAGE-USE-PUBLIC-WIFI,/use/public-wifi/,TOPIC,1209,900,PASS,1,0,0,35,72,3,1,区分 HTTPS 已解决的问题与 VPN 额外保护的链路层元数据，避免焦虑式购买,needs_human_review
+PAGE-USE-TRAVEL,/use/travel/,TOPIC,1315,900,PASS,1,0,0,35,63,3,2,核算 7–30 天短期场景下的最小付款期、忘记退订风险与备选方案,needs_human_review
+PAGE-USE-WORK,/use/work/,TOPIC,1209,900,PASS,1,0,0,34,61,3,1,明确企业授权边界，严禁用个人代理擅自代替单位内网安全接入,needs_human_review
+PAGE-VPN-VS-AIRPORT,/vpn-vs-airport/,SA_HUB,2226,2200,PASS,1,0,0,38,67,3,4,从服务方式、客户端、覆盖范围、隐私审计、费用与管理责任六维度做可核对比较,needs_human_review
+PAGE-VPN,/vpn/,SA_HUB,2248,2200,PASS,1,0,0,32,69,3,3,按使用目的、隐私审计与付款条件筛选，并保留暂缓购买与不适用条件,needs_human_review

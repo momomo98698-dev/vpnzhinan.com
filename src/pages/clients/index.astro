@@ -1,0 +1,184 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import { itemListSchema } from '../../lib/seo/schema';
+import clientsData from '../../data/approved/clients-public.json';
+import richClients from '../../data/approved/client-entities-rich.json';
+
+const profiles = clientsData.clientProfiles || [];
+const slugById = new Map(richClients.clients.map((c) => [c.clientId, c.canonicalPath]));
+const clientItemList = itemListSchema({
+  name: '28 款代理与 VPN 客户端选型档案列表',
+  description: '覆盖 Windows、macOS、Android、iOS/iPadOS、Linux 与 OpenWrt 六大平台的 28 款常见客户端核查档案。',
+  path: '/clients/',
+  items: richClients.clients.map((c) => ({ name: `${c.clientId} ${c.name}`, path: c.canonicalPath })),
+});
+const platformHref = new Map([
+  ['windows', '/clients/windows/'],
+  ['macos', '/clients/macos/'],
+  ['android', '/clients/android/'],
+  ['ios', '/clients/ios/'],
+  ['linux', '/clients/linux/'],
+  ['openwrt', '/clients/openwrt/'],
+]);
+const faq = [
+  { question: '客户端软件收费就一定包含节点服务或流量吗？', answer: '不包含。尤其是 iOS App Store 上的代理客户端（如 Shadowrocket、Stash、Quantumult X、Surge），应用费用只是购买本地软件工具授权，网络服务订阅需另行获取或自建。' },
+  { question: '同一款客户端有多个下载包怎么选？', answer: '优先核对处理器架构与系统版本（Windows 区分 x64/ARM64，macOS 区分 Apple Silicon 与 Intel，Android 核对 CPU ABI 与签名包名，Linux 核对 DEB/RPM/AppImage）。' },
+  { question: '换新手机或升级新版客户端前一定要备份什么？', answer: '分开备份“原始订阅地址/来源标识”与“本地自定义覆写规则/策略组”，不要把全部配置混在一个临时缓存文件里。' },
+];
+---
+<TopicLayout
+  title="VPN与代理客户端选型指南｜六大平台与 28 款实体核对清单 — VPN指南"
+  h1="客户端选型：软件只是播放器，不包含服务"
+  description="按 Windows、macOS、Android、iOS/iPadOS、Linux 与 OpenWrt 六大平台整理 28 款常见客户端的选型关键问题、架构核对、迁移备份与官方查证底线。"
+  path="/clients/"
+  topicCode="C03"
+  groupLabel="知识导读 · S / P1"
+  ogImage="/images/og/clients.png"
+  shortAnswer="安装客户端前先确认三件事：你的设备系统与处理器架构、已有服务提供的订阅格式是否兼容、以及客户端是否需单独向应用商店付费。本站不提供来历不明的镜像安装包下载。"
+  evidenceIds={['EV-CLIENTS-V41', 'EV-SINGBOX', 'EV-MIHOMO-RULES', 'EV-OPENWRT']}
+  schemas={[clientItemList]}
+  faq={faq}
+  toc={[
+    { id: 'separation', label: '先分清软件、内核与服务三层' },
+    { id: 'platforms', label: '六大平台选型核对' },
+    { id: 'arch-guide', label: '架构与安装包后缀辨识指南' },
+    { id: 'directory', label: '28 款客户端实体核查表' },
+    { id: 'migration', label: '跨端迁移、升级与回退纪律' },
+    { id: 'verify-official', label: '辨别官方分发与山寨李鬼包' },
+    { id: 'safety', label: '官方获取四条底线' },
+    { id: 'permissions', label: '系统代理与虚拟网卡权限理解' },
+    { id: 'audit-habit', label: '客户端维护中的三个常见故障源' },
+  ]}
+  relatedLinks={[
+    { label: '分流规则与 TUN 模式', href: '/learn/split/' },
+    { label: '连接失败排查', href: '/help/connect/' },
+    { label: '手机端限制说明', href: '/use/mobile/' },
+    { label: '家庭路由器权衡', href: '/use/home/' },
+    { label: '首次导入订阅防泄露避坑', href: '/help/import-subscription/' },
+  ]}
+>
+  <section id="separation">
+    <h2>安装前先建立一条核心认知：软件、内核与服务彼此独立</h2>
+    <p>很多第一次接触代理工具或跨平台客户端的新手，常常误以为只要上网下载到了某款界面漂亮的客户端软件，或者在苹果应用商店花了几美元买了工具，打开开关就能直接上网。实际上，一套完整的连接体验至少由三个彼此独立的层组成：最外层是负责按钮、界面、列表管理和规则导入的图形客户端；中间层是负责真正执行协议封装与流量转发的核心程序（例如常见的开源路由核心）；最里层才是你需要自行准备、按周期或按流量向对应服务商购买或自建的节点与订阅配置。</p>
+    <p>把这三层拆开之后，很多常见困惑会瞬间迎刃而解：某款软件“免费开源”只说明图形外壳不收软件授权费，不代表里面送流量；某款商业服务声称“提供官方客户端”也不代表它自动支持你在开源工具里随意导入配置；界面升级后突然提示连接失败，往往不是服务器全部停运，而是图形界面与底层核心版本之间的配置文件字段发生了不兼容变化。</p>
+  </section>
+
+  <section id="platforms">
+    <h2>六大平台选型与核对清单</h2>
+    <p style="font-size:0.88rem;color:var(--ink-muted);">来源说明：{clientsData.sourceRef}。下列名单仅作选型与排查核对，不证明实时版本或与某特定套餐百分百兼容。</p>
+    <div tabindex="0" role="region" aria-label="六大平台客户端核对表" class="table-wrapper">
+      <table>
+        <caption>平台、候选实体与常见排查提示</caption>
+        <thead><tr><th>平台</th><th>安装前关键核对</th><th>常见候选客户端</th><th>排查起点</th></tr></thead>
+        <tbody>
+          {clientsData.platforms.map((pl) => (
+            <tr>
+              <th><a href={platformHref.get(pl.id) || '/clients/'}>{pl.name}</a></th>
+              <td>{pl.keyCheck}</td>
+              <td>{pl.candidates.join('、')}</td>
+              <td>{pl.troubleHint}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="arch-guide">
+    <h2>桌面、移动与软路由安装包后缀辨识指南</h2>
+    <p>面对开源发布页里动辄十几个长得极像的下载文件，千万别靠猜或者随便点最大的那个。正确的做法是先打开自己设备的“关于本机”页面，看清处理器架构和系统大版本，再逐段核对发行资产文件名。</p>
+    <p>在微软桌面系统上，绝大多数传统笔记本和台式机属于常规六十四位英特尔或超威架构；只有搭载高通骁龙等精简指令集处理器的较新轻薄本才需要选择对应的精简架构版本。打包方式上，标准安装版适合长期固定使用的主力电脑，升级相对规范；便携压缩包适合免管理员权限的临时环境，但解压时必须放在固定且有写入权限的文件夹，避免杀毒软件误隔离里面的核心组件。</p>
+    <p>在苹果桌面电脑上，区分自研芯片与早期英特尔处理器最为关键。选错版本虽然部分机型能靠系统转译勉强打开，但后台网络守护服务的稳定性、耗电与内存占用都会明显变差。安卓手机同样需要注意应用包名和处理器指令集：优先选择与你旧版本完全一致的官方签名包，遇到覆盖安装报错时务必停下来核验来源签名，绝不要为了图省事卸载旧版覆盖成来历不明的修改包。至于软路由与桌面 Linux 用户，不仅要核对打包格式，还应确认剩余可写存储空间和基础动态库依赖，缺一项都应先停手排查。</p>
+  </section>
+
+  <section id="directory">
+    <h2>28 款常见客户端实体核查表（支持按平台筛选）</h2>
+    <p>以下二十八条核查卡汇总了选型中最常卡住用户的真实排障与兼容问题，点击上方平台按钮即可在本地快速筛选；禁用脚本时完整表格依然清晰可读。</p>
+    <div id="client-filters" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;" role="group" aria-label="按平台筛选客户端">
+      {['全部', 'Windows', 'macOS', 'Android', 'iOS', 'Linux', 'OpenWrt'].map((pl, i) => (
+        <button
+          type="button"
+          class={i === 0 ? 'btn btn-secondary client-filter-btn' : 'btn btn-outline client-filter-btn'}
+          data-platform={pl}
+          style="min-height:36px;padding:4px 14px;font-size:0.86rem;"
+        >
+          {pl}
+        </button>
+      ))}
+    </div>
+    <div tabindex="0" role="region" aria-label="28款客户端实体核查表" class="table-wrapper">
+      <table id="client-table">
+        <caption>全部 28 条编辑参考档案（未逐一实机安装测速，升级与下载请回官方渠道）</caption>
+        <thead>
+          <tr><th>编号 / 客户端</th><th>主要平台</th><th>选型首要问法</th><th>核对结论要点</th></tr>
+        </thead>
+        <tbody>
+          {profiles.map((c) => (
+            <tr data-platforms={c.platforms.join(',')}>
+              <th><code>{c.clientId}</code> <a href={slugById.get(c.clientId) || '/clients/'}>{c.name}</a></th>
+              <td>{c.platforms.join(' / ')}</td>
+              <td>{c.primaryQuestion}</td>
+              <td>{c.checkAnswer}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="migration">
+    <h2>跨端迁移、大版本升级与回退纪律</h2>
+    <p>许多用户习惯看到更新提示就顺手点下去，结果重启发现原本调得顺手的策略组和分流规则全部失效。成熟的使用习惯是把配置分为“原始订阅来源”与“本地增强覆写”两部分分别保存。手机配置和电脑配置虽然有时看起来都是同一种文本格式，但路径变量、系统代理权限、虚拟网卡开关和规则集引用方式往往存在平台差异，所以能成功导入读取，并不等于在另一端一定能顺畅转发流量。</p>
+    <p>在准备进行跨大版本升级或更换新软件之前，请提前留出五分钟做三件小事：先导出当前能正常上网的完整配置文件并注明软件版本号；查看维护者发布的迁移公告，确认是否出现项目更名、仓库归档或废弃旧字段提示；如果条件允许，保留旧版安装包副本直到新版在常用网络环境里稳定运行数天。遇到新版校验报错时，能够立刻退回上一版才是真正省心的保障。</p>
+  </section>
+
+  <section id="verify-official">
+    <h2>如何辨别官方分发入口与高风险李鬼软件？</h2>
+    <p>由于代理客户端本身需求集中且部分地区应用商店不可直接检索，搜索引擎里长期混杂着大量伪造下载站、捆绑安装器和高仿山寨应用。核验下载源头时至少执行双向对照：不要仅仅在搜出来的某篇博客里点陌生网盘链接，而应该交叉核对对应开源项目主页、正式开发者署名、历史版本更新时间以及发行说明的一致性。如果某个网站声称提供“官方破解免费永久会员版”，或者安装包大小、权限申请明显异常（例如普通网络工具却索取读取短信与通讯录），必须果断关闭页面。</p>
+    <p>特别需要提醒苹果移动生态读者：某款应用在你当前登录的商店地区搜索不到，仅代表分发区域或审核状态差异，绝不能据此轻信网页弹窗里的“企业签名直装包”——陌生描述文件与未核验签名存在较高的隐私窃取与随时掉签失效风险。</p>
+  </section>
+
+  <section id="safety">
+    <h2>获取客户端的四条安全底线</h2>
+    <ol>
+      <li>仅从官方文档、原始代码仓库或对应平台官方应用商店获取安装包，拒绝第三方未知网盘搬运镜像。</li>
+      <li>逐段核对开发者名称、包名标识、校验哈希与设备处理器架构，不混装不同架构版本。</li>
+      <li>严格区分软件授权费（例如商店一次买断或独立订阅）与网络服务订阅费，同时留意桌面与移动授权是否各自独立。</li>
+      <li>升级前先备份原始配置与本地自定义覆写规则，防止升级后配置丢失或无法回退。</li>
+    </ol>
+  </section>
+
+  <section id="permissions">
+    <h2>为什么同样是客户端，有的只需开关代理，有的却要管理员权限？</h2>
+    <p>许多新手安装客户端后，会被系统弹出的权限提示吓一跳。其实这取决于你选用的接管层级：普通浏览器或系统代理模式只需要修改操作系统里的一个本地转发地址，不涉及底层驱动变更，所以常规普通账户就能启停；但一旦开启虚拟网卡接管模式，软件就需要在系统内核层面创建一张虚拟网络接口、接管全局路由表并托管域名解析查询，在桌面系统上往往必须授予管理员授权或安装受信任的守护组件，在手机端则会触发系统级网络扩展配置确认。</p>
+    <p>正因为权限级别更高，才更要求你在授权之前核验软件来源。对于来源不明、甚至没有公开源代码或正式企业签名的工具，不要轻易批准其安装系统级网络扩展或根证书；如果确实只需要给单一浏览器或命令行工具转发连接，优先使用最小权限的本地代理参数即可。</p>
+  </section>
+
+  <section id="audit-habit">
+    <h2>日常维护中最容易被误判成“节点挂了”的三个客户端问题</h2>
+    <ul>
+      <li><strong>多款代理工具同时抢占端口：</strong>电脑里同时留着旧版桌面客户端、新版代理软件以及某款游戏加速器时，它们经常会互相覆盖系统代理设置或监听同一个本地端口，导致界面显示绿色已连接但网页打不开。排障第一步永远是确认同一时间只运行一套主接管程序。</li>
+      <li><strong>本地系统时间偏移过大：</strong>现代加密握手协议对时间戳非常敏感，如果设备主板电池没电或双系统切换导致时钟快慢偏差超过数分钟，几乎所有节点都会同时超时报错。</li>
+      <li><strong>订阅更新失败覆盖了原有配置：</strong>在网络不通畅的环境下强行点击强制刷新订阅，少数客户端会直接用空内容或报错网页覆盖旧节点列表。稳妥的做法是先开启“更新失败保留旧配置”开关，必要时手动保留一份离线备份。</li>
+    </ul>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const btns = document.querySelectorAll('.client-filter-btn');
+      const rows = document.querySelectorAll('#client-table tbody tr');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.platform || '全部';
+          btns.forEach((b) => {
+            b.className = b === btn ? 'btn btn-secondary client-filter-btn' : 'btn btn-outline client-filter-btn';
+          });
+          rows.forEach((r) => {
+            const list = (r.dataset.platforms || '').split(',');
+            r.style.display = target === '全部' || list.includes(target) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</TopicLayout>

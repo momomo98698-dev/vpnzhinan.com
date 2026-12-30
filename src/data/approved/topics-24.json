@@ -1,0 +1,242 @@
+[
+  {
+    "topicId": "A01", "groupId": "A", "groupOrder": 1, "displayName": "VPN推荐", "canonicalURL": "/vpn/",
+    "desktopRegion": "purchase_index", "desktopOrder": 1, "mobileRegion": "purchase_index", "mobileOrder": 1,
+    "primaryKeyword": "VPN推荐", "secondaryKeywords": ["VPN哪个好", "个人VPN怎么选"],
+    "intent": "commercial_selection", "entities": ["VPN", "商业VPN", "需求筛选"], "evidenceIds": ["EV-EFF-SSD", "EV-METHOD-V1"],
+    "pageType": "topic_selection", "depthLevel": "S+", "priority": "P0",
+    "originalContribution": "按使用目的、隐私审计与付款条件筛选，并保留暂缓购买与不适用条件",
+    "relatedTools": ["/tools/chooser/", "/tools/cost/"], "relatedPages": ["/vpn-vs-airport/", "/free-vs-paid/", "/pricing/"],
+    "commercialPath": "/brands/guangsuyun/", "reviewStatus": "draft", "acceptanceMethod": "static_dom_and_link_check"
+  },
+  {
+    "topicId": "A02", "groupId": "A", "groupOrder": 2, "displayName": "机场推荐", "canonicalURL": "/airport/",
+    "desktopRegion": "purchase_index", "desktopOrder": 2, "mobileRegion": "purchase_index", "mobileOrder": 2,
+    "primaryKeyword": "机场推荐", "secondaryKeywords": ["机场选购", "代理订阅怎么选"],
+    "intent": "commercial_selection", "entities": ["机场", "代理订阅", "光速云"], "evidenceIds": ["EV-DB-JC-001", "EV-DB-SUMMARY"],
+    "pageType": "topic_selection", "depthLevel": "S", "priority": "P0",
+    "originalContribution": "先确认是否适合代理订阅模型，再区分首付与折算月均、流量倍率与未实测边界",
+    "relatedTools": ["/tools/chooser/", "/tools/cost/"], "relatedPages": ["/vpn-vs-airport/", "/pricing/", "/brands/guangsuyun/"],
+    "commercialPath": "/brands/guangsuyun/", "reviewStatus": "draft", "acceptanceMethod": "static_dom_and_disclosure_check"
+  },
+  {
+    "topicId": "A03", "groupId": "A", "groupOrder": 3, "displayName": "VPN与机场", "canonicalURL": "/vpn-vs-airport/",
+    "desktopRegion": "purchase_index", "desktopOrder": 3, "mobileRegion": "purchase_index", "mobileOrder": 3,
+    "primaryKeyword": "VPN和机场区别", "secondaryKeywords": ["VPN和机场哪个好", "代理订阅和VPN"],
+    "intent": "comparison", "entities": ["VPN", "机场", "代理订阅", "WireGuard", "Mihomo"], "evidenceIds": ["EV-REF-CLASH", "EV-METHOD-V1"],
+    "pageType": "comparison_guide", "depthLevel": "S+", "priority": "P0",
+    "originalContribution": "从服务方式、客户端、覆盖范围、隐私审计、费用与管理责任六维度做可核对比较",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/vpn/", "/free-vs-paid/", "/learn/proxy/"],
+    "commercialPath": "/brands/guangsuyun/", "reviewStatus": "draft", "acceptanceMethod": "responsive_table_and_aeo_check"
+  },
+  {
+    "topicId": "A04", "groupId": "A", "groupOrder": 4, "displayName": "免费与付费", "canonicalURL": "/free-vs-paid/",
+    "desktopRegion": "purchase_index", "desktopOrder": 4, "mobileRegion": "purchase_index", "mobileOrder": 4,
+    "primaryKeyword": "免费VPN", "secondaryKeywords": ["付费VPN", "免费VPN安全吗"],
+    "intent": "comparison", "entities": ["免费VPN", "付费VPN", "Proton VPN", "隐私模式"], "evidenceIds": ["EV-EFF-SSD", "EV-REF-PROTON"],
+    "pageType": "comparison_guide", "depthLevel": "S", "priority": "P0",
+    "originalContribution": "拆解免费额度、使用资格、商业变现方式与零预算冲突场景",
+    "relatedTools": ["/tools/chooser/", "/tools/cost/"], "relatedPages": ["/vpn/", "/pricing/", "/learn/privacy/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "static_dom_and_no_fake_guarantee"
+  },
+  {
+    "topicId": "A05", "groupId": "A", "groupOrder": 5, "displayName": "套餐价格", "canonicalURL": "/pricing/",
+    "desktopRegion": "purchase_index", "desktopOrder": 5, "mobileRegion": "purchase_index", "mobileOrder": 5,
+    "primaryKeyword": "VPN价格", "secondaryKeywords": ["VPN多少钱", "VPN一个月多少钱"],
+    "intent": "pricing_cost", "entities": ["首付总额", "月均折算", "实际月付", "CNY", "USD"], "evidenceIds": ["EV-CALC-V1.1", "EV-DB-JC-001"],
+    "pageType": "pricing_hub", "depthLevel": "T", "priority": "P0",
+    "originalContribution": "严格分离首付、折算月均与单月购买资格，并汇总私有库无冲突 CNY 报价分布",
+    "relatedTools": ["/tools/cost/"], "relatedPages": ["/billing/", "/use/light/", "/research/usage-cost/"],
+    "commercialPath": "/brands/guangsuyun/", "reviewStatus": "draft", "acceptanceMethod": "currency_group_and_calc_check"
+  },
+  {
+    "topicId": "A06", "groupId": "A", "groupOrder": 6, "displayName": "月付与年付", "canonicalURL": "/billing/",
+    "desktopRegion": "purchase_index", "desktopOrder": 6, "mobileRegion": "purchase_index", "mobileOrder": 6,
+    "primaryKeyword": "VPN月付", "secondaryKeywords": ["VPN年付", "月付还是年付划算"],
+    "intent": "pricing_cost", "entities": ["月付", "年付", "预付款闲置成本", "续费"], "evidenceIds": ["EV-CALC-V1.1", "EV-RES-COST"],
+    "pageType": "decision_guide", "depthLevel": "S", "priority": "P0",
+    "originalContribution": "量化 1–12 个月实际使用期限下的现金流出与未使用月份预付成本",
+    "relatedTools": ["/tools/cost/"], "relatedPages": ["/use/light/", "/pricing/", "/research/usage-cost/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "breakeven_table_verification"
+  },
+  {
+    "topicId": "A07", "groupId": "A", "groupOrder": 7, "displayName": "退款条件", "canonicalURL": "/refund/",
+    "desktopRegion": "purchase_index", "desktopOrder": 7, "mobileRegion": "purchase_index", "mobileOrder": 7,
+    "primaryKeyword": "VPN退款", "secondaryKeywords": ["取消续费", "应用商店退款"],
+    "intent": "post_purchase_risk", "entities": ["退款保证", "App Store", "Google Play", "自动续费"], "evidenceIds": ["EV-REF-APPLE"],
+    "pageType": "guide", "depthLevel": "A", "priority": "P1",
+    "originalContribution": "按网页直购、Apple App Store、Google Play 及 USDT 等渠道区分取消与退款路径",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/billing/", "/disclosure/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "source_link_and_channel_split"
+  },
+  {
+    "topicId": "A08", "groupId": "A", "groupOrder": 8, "displayName": "评测方法", "canonicalURL": "/methodology/",
+    "desktopRegion": "purchase_index", "desktopOrder": 8, "mobileRegion": "purchase_index", "mobileOrder": 8,
+    "primaryKeyword": "VPN评测方法", "secondaryKeywords": ["独立评测标准", "数据口径"],
+    "intent": "methodology_trust", "entities": ["样本定义", "证据分级", "未实测声明", "商业独立性"], "evidenceIds": ["EV-METHOD-V1", "EV-CALC-V1.1"],
+    "pageType": "methodology", "depthLevel": "S", "priority": "P0",
+    "originalContribution": "公开来源属性、核验状态、未测边界、计算公式版本与商业推广防火墙",
+    "relatedTools": ["/tools/chooser/", "/tools/cost/"], "relatedPages": ["/disclosure/", "/research/usage-cost/", "/learn/audit/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "status_taxonomy_and_formula_audit"
+  },
+  {
+    "topicId": "B01", "groupId": "B", "groupOrder": 1, "displayName": "公共网络", "canonicalURL": "/use/public-wifi/",
+    "desktopRegion": "scenario_map", "desktopOrder": 1, "mobileRegion": "scenario_map", "mobileOrder": 1,
+    "primaryKeyword": "公共WiFi使用VPN", "secondaryKeywords": ["酒店WiFi安全", "咖啡厅上网保护"],
+    "intent": "scenario_guide", "entities": ["公共Wi-Fi", "HTTPS", "DNS", "加密隧道"], "evidenceIds": ["EV-EFF-SSD"],
+    "pageType": "scenario", "depthLevel": "A", "priority": "P1",
+    "originalContribution": "区分 HTTPS 已解决的问题与 VPN 额外保护的链路层元数据，避免焦虑式购买",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/learn/vpn/", "/learn/privacy/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "scenario_card_link_check"
+  },
+  {
+    "topicId": "B02", "groupId": "B", "groupOrder": 2, "displayName": "远程办公", "canonicalURL": "/use/work/",
+    "desktopRegion": "scenario_map", "desktopOrder": 2, "mobileRegion": "scenario_map", "mobileOrder": 2,
+    "primaryKeyword": "远程办公VPN", "secondaryKeywords": ["企业VPN和个人VPN区别", "内网访问"],
+    "intent": "scenario_guide", "entities": ["企业VPN", "SSO", "零信任", "单位授权"], "evidenceIds": ["EV-METHOD-V1"],
+    "pageType": "scenario", "depthLevel": "S", "priority": "P1",
+    "originalContribution": "明确企业授权边界，严禁用个人代理擅自代替单位内网安全接入",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/learn/vpn/", "/use/meeting/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "employer_priority_check"
+  },
+  {
+    "topicId": "B03", "groupId": "B", "groupOrder": 3, "displayName": "视频会议", "canonicalURL": "/use/meeting/",
+    "desktopRegion": "scenario_map", "desktopOrder": 3, "mobileRegion": "scenario_map", "mobileOrder": 3,
+    "primaryKeyword": "视频会议VPN", "secondaryKeywords": ["开会卡顿延迟抖动", "实时通话网络"],
+    "intent": "scenario_guide", "entities": ["延迟", "抖动", "丢包", "分流规则"], "evidenceIds": ["EV-METHOD-V1"],
+    "pageType": "scenario", "depthLevel": "A", "priority": "P1",
+    "originalContribution": "解释吞吐量≠通话流畅，重点拆解抖动、丢包与分流直连策略",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/learn/speed/", "/learn/split/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "metric_distinction_check"
+  },
+  {
+    "topicId": "B04", "groupId": "B", "groupOrder": 4, "displayName": "多台设备", "canonicalURL": "/use/devices/",
+    "desktopRegion": "scenario_map", "desktopOrder": 4, "mobileRegion": "scenario_map", "mobileOrder": 4,
+    "primaryKeyword": "多台设备VPN", "secondaryKeywords": ["手机和电脑共用VPN", "同时在线数量"],
+    "intent": "scenario_guide", "entities": ["安装设备数", "同时在线", "并发IP", "账号共享"], "evidenceIds": ["EV-DB-JC-001"],
+    "pageType": "scenario", "depthLevel": "A", "priority": "P1",
+    "originalContribution": "严格区分允许安装设备数、同时在线数、并发公网 IP 与共享许可",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/use/home/", "/clients/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "limit_distinction_check"
+  },
+  {
+    "topicId": "B05", "groupId": "B", "groupOrder": 5, "displayName": "手机使用", "canonicalURL": "/use/mobile/",
+    "desktopRegion": "scenario_map", "desktopOrder": 5, "mobileRegion": "scenario_map", "mobileOrder": 5,
+    "primaryKeyword": "手机使用VPN", "secondaryKeywords": ["iPhone VPN", "Android VPN"],
+    "intent": "scenario_guide", "entities": ["iOS", "Android", "后台保活", "商店地区"], "evidenceIds": ["EV-CLIENTS-V41", "EV-REF-APPLE"],
+    "pageType": "scenario", "depthLevel": "A", "priority": "P1",
+    "originalContribution": "说明系统 VPN 权限槽位冲突、省电杀后台、商店地区与应用购买/服务订阅分离",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/clients/", "/refund/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "mobile_constraints_check"
+  },
+  {
+    "topicId": "B06", "groupId": "B", "groupOrder": 6, "displayName": "家庭网络", "canonicalURL": "/use/home/",
+    "desktopRegion": "scenario_map", "desktopOrder": 6, "mobileRegion": "scenario_map", "mobileOrder": 6,
+    "primaryKeyword": "家庭网络VPN", "secondaryKeywords": ["路由器VPN", "OpenWrt代理"],
+    "intent": "scenario_guide", "entities": ["家庭网络", "路由器", "OpenWrt", "局域网分流"], "evidenceIds": ["EV-CLIENTS-V41"],
+    "pageType": "scenario", "depthLevel": "A", "priority": "P1",
+    "originalContribution": "比较单设备客户端与路由器统一接入的维护复杂度、故障波及面和覆盖范围",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/use/devices/", "/clients/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "scope_tradeoff_check"
+  },
+  {
+    "topicId": "B07", "groupId": "B", "groupOrder": 7, "displayName": "短期出行", "canonicalURL": "/use/travel/",
+    "desktopRegion": "scenario_map", "desktopOrder": 7, "mobileRegion": "scenario_map", "mobileOrder": 7,
+    "primaryKeyword": "短期出行VPN", "secondaryKeywords": ["出差VPN", "旅行短期网络"],
+    "intent": "scenario_guide", "entities": ["短期周期", "自动续费", "漫游", "一次性流量"], "evidenceIds": ["EV-CALC-V1.1"],
+    "pageType": "scenario", "depthLevel": "A", "priority": "P1",
+    "originalContribution": "核算 7–30 天短期场景下的最小付款期、忘记退订风险与备选方案",
+    "relatedTools": ["/tools/cost/", "/tools/chooser/"], "relatedPages": ["/billing/", "/refund/", "/use/light/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "short_term_calc_link_check"
+  },
+  {
+    "topicId": "B08", "groupId": "B", "groupOrder": 8, "displayName": "轻度使用", "canonicalURL": "/use/light/",
+    "desktopRegion": "scenario_map", "desktopOrder": 8, "mobileRegion": "scenario_map", "mobileOrder": 8,
+    "primaryKeyword": "轻度使用VPN", "secondaryKeywords": ["一年只用几次VPN怎么买", "不限时流量套餐"],
+    "intent": "pricing_scenario", "entities": ["周期套餐", "一次性套餐", "闲置成本", "光速云"], "evidenceIds": ["EV-RES-COST", "EV-DB-JC-001"],
+    "pageType": "scenario_calculator", "depthLevel": "S", "priority": "P0",
+    "originalContribution": "内嵌低频使用频率成本对比表与试算器入口，量化周期包与总量包临界区间",
+    "relatedTools": ["/tools/cost/"], "relatedPages": ["/billing/", "/research/usage-cost/", "/pricing/"],
+    "commercialPath": "/brands/guangsuyun/", "reviewStatus": "draft", "acceptanceMethod": "embedded_calc_and_table_check"
+  },
+  {
+    "topicId": "C01", "groupId": "C", "groupOrder": 1, "displayName": "VPN原理", "canonicalURL": "/learn/vpn/",
+    "desktopRegion": "knowledge_guide", "desktopOrder": 1, "mobileRegion": "knowledge_guide", "mobileOrder": 1,
+    "primaryKeyword": "VPN工作原理", "secondaryKeywords": ["VPN是什么", "VPN能保护什么"],
+    "intent": "informational", "entities": ["加密隧道", "WireGuard", "OpenVPN", "信任转移"], "evidenceIds": ["EV-EFF-SSD"],
+    "pageType": "knowledge", "depthLevel": "S", "priority": "P0",
+    "originalContribution": "用原创分层 SVG 原理示意解释「加密隧道≠绝对匿名」，明确信任从 ISP 转移至服务商",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/learn/proxy/", "/learn/privacy/", "/learn/audit/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "diagram_alt_and_accuracy_check"
+  },
+  {
+    "topicId": "C02", "groupId": "C", "groupOrder": 2, "displayName": "代理区别", "canonicalURL": "/learn/proxy/",
+    "desktopRegion": "knowledge_guide", "desktopOrder": 2, "mobileRegion": "knowledge_guide", "mobileOrder": 2,
+    "primaryKeyword": "VPN和代理区别", "secondaryKeywords": ["SOCKS5", "HTTP代理", "加速器区别"],
+    "intent": "informational_comparison", "entities": ["HTTP代理", "SOCKS5", "系统代理", "TUN模式", "加速器"], "evidenceIds": ["EV-CLIENTS-V41"],
+    "pageType": "knowledge", "depthLevel": "S", "priority": "P0",
+    "originalContribution": "对比 VPN、代理订阅、HTTP/SOCKS5、住宅/机房 IP 与加速器的协议层及适用边界",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/vpn-vs-airport/", "/learn/vpn/", "/learn/split/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "layer_comparison_table_check"
+  },
+  {
+    "topicId": "C03", "groupId": "C", "groupOrder": 3, "displayName": "客户端", "canonicalURL": "/clients/",
+    "desktopRegion": "knowledge_guide", "desktopOrder": 3, "mobileRegion": "knowledge_guide", "mobileOrder": 3,
+    "primaryKeyword": "VPN客户端", "secondaryKeywords": ["机场客户端有哪些", "Clash Verge Rev", "sing-box"],
+    "intent": "client_selection", "entities": ["Windows", "macOS", "Android", "iOS", "Linux", "OpenWrt"], "evidenceIds": ["EV-CLIENTS-V41"],
+    "pageType": "knowledge_hub", "depthLevel": "S", "priority": "P1",
+    "originalContribution": "按六大平台整理软件与服务分离原则、架构核对与官方分发查证清单",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/learn/split/", "/help/connect/", "/use/mobile/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "six_platform_coverage_check"
+  },
+  {
+    "topicId": "C04", "groupId": "C", "groupOrder": 4, "displayName": "分流规则", "canonicalURL": "/learn/split/",
+    "desktopRegion": "knowledge_guide", "desktopOrder": 4, "mobileRegion": "knowledge_guide", "mobileOrder": 4,
+    "primaryKeyword": "VPN分流", "secondaryKeywords": ["全局代理", "系统代理", "TUN模式"],
+    "intent": "informational", "entities": ["分流规则", "全局模式", "系统代理", "TUN", "DNS"], "evidenceIds": ["EV-REF-NORD-SPLIT"],
+    "pageType": "knowledge", "depthLevel": "A", "priority": "P1",
+    "originalContribution": "解释系统代理 vs TUN vs 规则分流的流量接管差异及误配风险",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/clients/", "/help/connect/", "/use/meeting/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "mode_matrix_check"
+  },
+  {
+    "topicId": "C05", "groupId": "C", "groupOrder": 5, "displayName": "隐私政策", "canonicalURL": "/learn/privacy/",
+    "desktopRegion": "knowledge_guide", "desktopOrder": 5, "mobileRegion": "knowledge_guide", "mobileOrder": 5,
+    "primaryKeyword": "VPN隐私政策", "secondaryKeywords": ["VPN能完全匿名吗", "数据收集条款"],
+    "intent": "trust_privacy", "entities": ["隐私政策", "元数据", "司法辖区", "付款痕迹"], "evidenceIds": ["EV-EFF-SSD", "EV-REF-VPNHU"],
+    "pageType": "knowledge", "depthLevel": "A", "priority": "P1",
+    "originalContribution": "拆解服务商声明 vs 第三方验证，指出账号邮箱与支付方式留下的关联痕迹",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/learn/audit/", "/free-vs-paid/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "claim_vs_evidence_check"
+  },
+  {
+    "topicId": "C06", "groupId": "C", "groupOrder": 6, "displayName": "日志审计", "canonicalURL": "/learn/audit/",
+    "desktopRegion": "knowledge_guide", "desktopOrder": 6, "mobileRegion": "knowledge_guide", "mobileOrder": 6,
+    "primaryKeyword": "VPN无日志", "secondaryKeywords": ["VPN安全审计", "无日志声明可信吗"],
+    "intent": "trust_privacy", "entities": ["无日志", "第三方审计", "审计范围", "时效性"], "evidenceIds": ["EV-REF-VPNHU", "EV-METHOD-V1"],
+    "pageType": "knowledge", "depthLevel": "A", "priority": "P1",
+    "originalContribution": "提供审计报告 5 项核查清单：委托方、时间点、范围边界、是否公开原文、是否覆盖变更后版本",
+    "relatedTools": ["/tools/chooser/"], "relatedPages": ["/learn/privacy/", "/methodology/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "vendor_vs_independent_check"
+  },
+  {
+    "topicId": "C07", "groupId": "C", "groupOrder": 7, "displayName": "连接失败", "canonicalURL": "/help/connect/",
+    "desktopRegion": "knowledge_guide", "desktopOrder": 7, "mobileRegion": "knowledge_guide", "mobileOrder": 7,
+    "primaryKeyword": "VPN连接失败", "secondaryKeywords": ["VPN连不上怎么办", "DNS解析异常"],
+    "intent": "troubleshooting", "entities": ["故障诊断", "DNS", "系统时间", "防火墙", "停止条件"], "evidenceIds": ["EV-REF-VQVPN"],
+    "pageType": "troubleshooting", "depthLevel": "A", "priority": "P1",
+    "originalContribution": "每条排障分支明确症状、判断步骤、预期结果、停止条件与回退方法",
+    "relatedTools": [], "relatedPages": ["/clients/", "/learn/split/", "/learn/speed/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "stop_condition_and_rollback_check"
+  },
+  {
+    "topicId": "C08", "groupId": "C", "groupOrder": 8, "displayName": "速度判断", "canonicalURL": "/learn/speed/",
+    "desktopRegion": "knowledge_guide", "desktopOrder": 8, "mobileRegion": "knowledge_guide", "mobileOrder": 8,
+    "primaryKeyword": "VPN速度慢", "secondaryKeywords": ["VPN延迟", "VPN丢包", "速度怎么看"],
+    "intent": "informational_measurement", "entities": ["延迟", "抖动", "吞吐量", "丢包率", "失败样本"], "evidenceIds": ["EV-METHOD-V1"],
+    "pageType": "knowledge", "depthLevel": "A", "priority": "P1",
+    "originalContribution": "区分延迟、抖动、吞吐量、丢包与失败样本，明确标称峰值≠实际速度",
+    "relatedTools": ["/tools/cost/"], "relatedPages": ["/methodology/", "/use/meeting/", "/help/connect/"],
+    "commercialPath": "none", "reviewStatus": "draft", "acceptanceMethod": "metric_unit_separation_check"
+  }
+]

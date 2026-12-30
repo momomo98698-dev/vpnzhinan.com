@@ -1,0 +1,134 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import SourceBox from '../components/articles/SourceBox.astro';
+import FaqSection from '../components/articles/FaqSection.astro';
+import StatusBadge from '../components/brand/StatusBadge.astro';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../lib/seo/schema';
+import { SITE_META } from '../lib/evidence/status';
+
+interface TocItem {
+  id: string;
+  label: string;
+}
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+interface Props {
+  title: string;
+  h1: string;
+  description: string;
+  path: string;
+  topicCode?: string;
+  groupLabel?: string;
+  shortAnswer: string;
+  updatedAt?: string;
+  toc?: TocItem[];
+  faq?: FaqItem[];
+  evidenceIds?: string[];
+  limitations?: string[];
+  relatedLinks?: Array<{ label: string; href: string }>;
+  schemas?: Record<string, unknown>[];
+  pagefindIgnore?: boolean;
+  noindex?: boolean;
+  badgeVariant?: 'approved' | 'warn' | 'neutral' | 'info';
+  badgeLabel?: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  h1,
+  description,
+  path,
+  topicCode,
+  groupLabel = '专题指南',
+  shortAnswer,
+  updatedAt = SITE_META.updatedAt,
+  toc = [],
+  faq = [],
+  evidenceIds = ['EV-METHOD-V1'],
+  limitations,
+  relatedLinks = [],
+  schemas = [],
+  pagefindIgnore = false,
+  noindex = false,
+  badgeVariant = 'neutral',
+  badgeLabel = '资料已核验 · 公开出处',
+  ogImage,
+} = Astro.props;
+
+const crumbs = [
+  { name: '首页', path: '/' },
+  { name: h1, path },
+];
+
+const builtSchemas: Record<string, unknown>[] = [
+  breadcrumbSchema(crumbs),
+  articleSchema({ title: h1, description, path, datePublished: updatedAt, dateModified: updatedAt }),
+  ...schemas,
+];
+if (faq.length > 0) {
+  builtSchemas.push(faqSchema(faq));
+}
+---
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  schemas={builtSchemas}
+  pagefindIgnore={pagefindIgnore}
+  noindex={noindex}
+  ogImage={ogImage}
+>
+  <Breadcrumbs items={crumbs} />
+  <div class="container page-shell">
+    <header class="page-hero">
+      <div class="page-meta-row">
+        {topicCode && <span class="badge badge-info">{topicCode} · {groupLabel}</span>}
+        <StatusBadge variant={badgeVariant} label={badgeLabel} />
+        <span>更新：<span class="tabular">{updatedAt}</span></span>
+      </div>
+      <h1>{h1}</h1>
+      <p style="font-size:1.05rem;color:var(--ink-body);max-width:48em;margin-bottom:0;">{description}</p>
+      <div class="short-answer-box">
+        <strong>先看结论：</strong>{shortAnswer}
+      </div>
+    </header>
+
+    <div class={toc.length > 0 || relatedLinks.length > 0 ? 'content-grid' : ''}>
+      <article class="article-prose">
+        <slot />
+        {faq.length > 0 && <FaqSection items={faq} />}
+        <SourceBox evidenceIds={evidenceIds} updatedAt={updatedAt} limitations={limitations} />
+      </article>
+
+      {(toc.length > 0 || relatedLinks.length > 0) && (
+        <aside class="side-toc" aria-label="页面目录与延伸阅读" data-pagefind-ignore="all">
+          {toc.length > 0 && (
+            <div style="margin-bottom:18px;">
+              <h3>本页目录</h3>
+              <ul>
+                {toc.map((t) => (
+                  <li><a href={`#${t.id}`}>{t.label}</a></li>
+                ))}
+                {faq.length > 0 && <li><a href="#faq">常见问题</a></li>}
+              </ul>
+            </div>
+          )}
+          {relatedLinks.length > 0 && (
+            <div>
+              <h3>下一步阅读与工具</h3>
+              <ul>
+                {relatedLinks.map((l) => (
+                  <li><a href={l.href}>{l.label} →</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </aside>
+      )}
+    </div>
+  </div>
+</BaseLayout>

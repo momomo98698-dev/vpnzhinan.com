@@ -1,0 +1,5 @@
+queueId,url,priority,reason,status
+UP-01,/pricing/,P1,补充 USD 与 CNY 分币种真实核验后扩展报价样本,queued
+UP-02,/clients/,P1,按官方仓库发布记录补证六平台独立实机核验表,queued
+UP-03,/brands/guangsuyun/,P1,如获授权测试环境，补入可比晚高峰实测样本并复核退款政策,blocked_no_env
+UP-04,/use/light/,P2,待有授权 SERP 后补充台湾繁体术语对照版本,queued
